@@ -2506,6 +2506,28 @@ END:VCARD`;
   nowModeEl.textContent = modeText();
 })();
 </script>
-  
+  <style>
+.eai-hot{position:relative!important;color:#2b1200!important;font-weight:800!important;padding:8px 16px!important;border-radius:999px!important;
+background:linear-gradient(135deg,#ffe27a,#ffb02e 55%,#ff6a1a)!important;box-shadow:0 0 0 1px #fff4,0 0 14px #ff8a2acc,0 0 34px #ff5a0088;
+animation:eaiP 1.5s ease-in-out infinite;isolation:isolate;overflow:visible!important;text-decoration:none!important}
+.eai-hot .fl{position:absolute;bottom:70%;width:12px;height:20px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;pointer-events:none;z-index:-1;
+background:radial-gradient(circle at 50% 80%,#fff6b0,#ffb02e 45%,#ff4d00 80%,transparent);filter:blur(.6px);transform-origin:50% 100%;animation:eaiF .85s ease-in-out infinite}
+.eai-hot .fl:nth-child(1){left:8%;height:16px;animation-delay:-.2s}.eai-hot .fl:nth-child(2){left:30%;height:26px;animation-delay:-.5s}
+.eai-hot .fl:nth-child(3){left:52%;height:32px}.eai-hot .fl:nth-child(4){left:74%;height:24px;animation-delay:-.35s}.eai-hot .fl:nth-child(5){left:88%;height:15px;animation-delay:-.7s}
+.eai-hot::after{content:"🔥";position:absolute;top:-13px;right:-6px;font-size:16px;animation:eaiF .9s ease-in-out infinite}
+@keyframes eaiF{0%,100%{transform:scale(1,.85) rotate(-4deg);opacity:.9}50%{transform:scale(1.15,1.3) rotate(5deg);opacity:1}}
+@keyframes eaiP{50%{box-shadow:0 0 0 2px #fff6,0 0 20px #ffb02e,0 0 50px #ff5a00}}
+</style>
+<script>
+(function(){function go(){document.querySelectorAll("a,button").forEach(function(a){
+ if(a.dataset.eai||a.children.length>1)return;
+ if((a.textContent||"").trim().toLowerCase()!=="english ai")return;
+ a.dataset.eai=1;a.classList.add("eai-hot");
+ for(var i=0;i<5;i++){var f=document.createElement("i");f.className="fl";a.prepend(f)}
+ var p=a.parentElement;while(p&&p!==document.body){var o=getComputedStyle(p).overflow;if(/hidden|auto|scroll/.test(o)){p.style.overflow="visible";p.style.paddingTop="12px"}p=p.parentElement}
+});}
+document.addEventListener("DOMContentLoaded",go);go();setTimeout(go,800);setTimeout(go,2500);
+})();
+</script>
 </body>
 </html>
