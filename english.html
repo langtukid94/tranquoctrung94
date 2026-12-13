@@ -3,7 +3,14 @@ var P=Storage.prototype;W.__R={g:P.getItem,s:P.setItem};P.getItem=function(k){re
 P.setItem=function(k,v){k=String(k);v=String(v);M.set(k,v);if(W.__mode==="vip")W.__dirty(k,v)};
 P.removeItem=function(k){M.delete(k);if(W.__mode==="vip")W.__dirty(k,null)};
 P.clear=function(){M.clear()};P.key=function(i){return Array.from(M.keys())[i]||null};
-try{Object.defineProperty(P,"length",{get:function(){return M.size}})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>English AI – Trần Quốc Trung</title><meta name="description" content="English learning studio: speaking, listening, reading, writing, vocabulary, IELTS and TOEIC practice. Optional Vietnamese interface."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%97%A3%EF%B8%8F%3C/text%3E%3C/svg%3E"><script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+try{Object.defineProperty(P,"length",{get:function(){return M.size}})}catch(e){}})();</script><script id="eapersist">(function(){var W=window,R=W.__R,M=W.__M;if(!R||!M)return;var KEY="eaPersist1",WL={ai:1,aikeys:1,theme:1,lang:1,i18n:1,eaCAIauto:1},st={};
+try{st=JSON.parse(R.g.call(localStorage,KEY)||"{}")}catch(e){st={}}
+for(var k in st){if(WL[k])M.set(k,st[k])}
+var P=Storage.prototype,si=P.setItem,ri=P.removeItem;
+function save(){try{R.s.call(localStorage,KEY,JSON.stringify(st))}catch(e){}}
+P.setItem=function(k,v){si.call(this,k,v);k=String(k);if(WL[k]){st[k]=String(v);save()}};
+P.removeItem=function(k){ri.call(this,k);k=String(k);if(WL[k]){delete st[k];save()}};
+W.__eaPersistClear=function(){st={};try{R.s.call(localStorage,KEY,"{}")}catch(e){}};})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>English AI – Trần Quốc Trung</title><meta name="description" content="English learning studio: speaking, listening, reading, writing, vocabulary, IELTS and TOEIC practice. Optional Vietnamese interface."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%97%A3%EF%B8%8F%3C/text%3E%3C/svg%3E"><script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--bg:#f6f6f8;--card:#fff;--tx:#17171c;--mu:#6b6b78;--bd:#dcdce3;--ac:#e5483f;--bl:#2f7cf6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b10;--card:#14141b;--tx:#f3f3f6;--mu:#9a9aa8;--bd:#2c2c38;color-scheme:dark}}
@@ -29,7 +36,7 @@ details{margin:12px 0}summary{cursor:pointer;color:var(--bl);font-weight:600}
 textarea{min-height:140px;resize:vertical}.out{white-space:pre-wrap;min-height:60px;margin-top:10px}
 .bad{color:#e5483f}h3{margin:16px 0 6px;font-size:16px}.more{display:block;margin:12px auto}.ok{color:#2a9d5c}.no{color:#e0873a}.cw{cursor:pointer;border-bottom:1px dotted var(--mu)}.chip{display:inline-block;border:1px solid var(--bd);border-radius:999px;padding:2px 10px;margin:2px;cursor:pointer;font-size:14px}.ipa{color:var(--bl);font-size:14px}.lk{color:var(--bl);margin-right:10px;font-size:14px}.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:50}.pn{background:var(--card);width:min(720px,100%);max-height:80vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px}.bb{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0;max-width:92%}.bb.me{margin-left:auto;background:var(--ac);color:#fff}.okb{background:#2a9d5c!important;color:#fff!important}.nob{background:#e0873a!important;color:#fff!important}label{display:inline-flex;align-items:center;gap:4px}
 </style><style>#gate{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}#gate .bx{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center}#gate h2{margin:6px 0}#gate input{margin:6px 0}#gate .bg{width:100%;margin:6px 0;padding:12px;border-radius:12px;border:0;font:600 16px inherit;font-family:inherit;cursor:pointer}.vp{background:var(--ac);color:#fff}.gp{background:var(--bg);color:var(--tx);border:1px solid var(--bd)!important}#vbar{position:fixed;right:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:60;display:flex;gap:6px;align-items:center}#vbar button{border:0;border-radius:999px;padding:10px 14px;font:600 14px inherit;font-family:inherit;background:var(--ac);color:#fff;box-shadow:0 2px 8px #0005;cursor:pointer}#vbar .gs{background:#6b6b78}#vault .pn textarea{min-height:120px}#vault .fr{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}#vault .fr a{flex:1;color:var(--bl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vault img{max-height:60px;border-radius:8px}</style></head><body><main>
-<div style="margin:6px 0 2px"><a href="./" style="color:var(--mu);text-decoration:none;font-weight:700;font-size:14px">← Về trang chính</a></div>
+<div style="margin:6px 0 2px"><a href="index.html" style="color:var(--mu);text-decoration:none;font-weight:700;font-size:14px">← Về trang chính</a></div>
 <div class="tabs" id="tabs"></div><div id="v"></div>
 <div class="sp"><span>Tốc độ đọc</span><input type="range" id="rate" min="0.5" max="1.4" step="0.05" value="0.9"></div>
 </main><script data-app type="text/plain">
@@ -1300,7 +1307,7 @@ let LG=LS("lang","en");const ORI=new WeakMap(),CA=LS("i18n",{}),Q=new Set(),KEEP
 const lead=(o,t)=>o.match(/^\s*/)[0]+t+o.match(/\s*$/)[0];
 const sch=()=>{clearTimeout(tm);tm=setTimeout(apply,120)};
 const pump=async()=>{if(run>=4||!qq.length||pump.f>6)return;run++;const t=qq.shift();try{const r=await T(t,"vi-en");if(r&&r.trim()&&OKT(r.trim(),t)){CA[t]=r.trim();SV("i18n",CA);pump.f=0}else pump.f=(pump.f||0)+1}catch(e){pump.f=(pump.f||0)+1}run--;sch();pump()};
-const qT=t=>{qq.push(t);pump()};
+const qT=t=>{try{if(!(typeof ai!=="undefined"&&ai&&ai.key))return}catch(e){return}qq.push(t);pump()};
 function apply(){if(LG==="vi"&&!document.querySelector("[data-ph0]")&&!apply.did)return;busy=1;try{apply.did=LG==="en";const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),arr=[];let nd;while(nd=w.nextNode())arr.push(nd);
  for(const nd of arr){const p=nd.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName)||p.closest(KEEP))continue;
   const r=ORI.get(nd),o=r&&nd.nodeValue===r.v?r.o:nd.nodeValue;
@@ -1955,7 +1962,7 @@ window.T=async function(text,d,on){text=String(text||"");if(!text.trim())return"
 
 /* ---------- reliable chat: several free routes, never a dead end ---------- */
 const a0=window.aiChat;
-const poll=async(msgs,onD)=>{const r=await F("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:msgs.map(m=>({role:m.role,content:m.content}))})},25000),j=await r.json(),t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!t)throw 0;onD&&onD(t);return t};
+const poll=async(msgs,onD)=>{let last;for(const mo of["openai-fast","openai"]){try{const r=await F("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:mo,messages:msgs.map(m=>({role:m.role,content:m.content}))})},25000),j=await r.json(),t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(t){onD&&onD(t);return t}}catch(e){last=e}}throw last||0};
 const chr=(msgs,onD)=>window.aiChat0(msgs,onD,{p:"Chrome",url:"chrome",model:"",key:""});
 const withT=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error("timeout")),ms);p.then(x=>{clearTimeout(t);ok(x)},e=>{clearTimeout(t);no(e)})});
 window.aiChat=async function(msgs,onD){
@@ -2784,7 +2791,7 @@ if(tab==="set")b.innerHTML='<div class="tzcard"><b>Your level</b><div class="tzs
 async function send(t){t=(t||"").trim();if(!t||busy)return;busy=1;S.chat.push({r:"u",t:t});var b=root.querySelector("#tzb");b.insertAdjacentHTML("beforeend",bub({r:"u",t:t})+'<div class="tzb" id="tzt"><span class="tzdot"><i></i><i></i><i></i></span></div>');var i=root.querySelector("#tzi");if(i)i.value="";end();
 var sys="You are Teddy, a warm, funny, encouraging English tutor for a Vietnamese learner at CEFR "+S.lvl+". "+(S.sc||"")+" Format: (1) only if the learner made a mistake, first line: ✏️ Better: <corrected sentence>"+(S.vi?" — <very short reason in Vietnamese>":"")+"; (2) reply naturally in max 3 short sentences at "+S.lvl+" level; (3) end with ONE follow-up question. No markdown.";
 var ms=[{role:"system",content:sys}].concat(S.chat.slice(-10).map(function(m){return{role:m.r==="u"?"user":"assistant",content:m.t}})),out="";
-try{var c=new AbortController();setTimeout(function(){c.abort()},25000);var r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:ms}),signal:c.signal}),j=await r.json();out=j.choices[0].message.content}catch(e){out="I can't reach the AI right now 🌐 Please open this file in Chrome/Safari with internet. Meanwhile: what did you do today?"}
+try{out=await window.aiChat(ms);if(!out||!String(out).trim())throw 0}catch(e){out="I can't reach the AI right now 🌐 Please open this page on https:// in Chrome, or tap 🤖 Connect AI and paste a free Gemini/Groq key. Meanwhile: what did you do today?"}
 S.chat.push({r:"a",t:out});S.chat=S.chat.slice(-40);busy=0;xp(3);if(tab==="chat"){var ty=root.querySelector("#tzt");if(ty)ty.outerHTML=bub({r:"a",t:out});end()}
 say(out.replace(/^✏️[^\n]*\n?/,""),function(){if(S.loop&&root.classList.contains("on")&&tab==="chat")listen(function(x){send(x)})})}
 function listen(cb){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast("This browser does not support speech recognition");if(rec){try{rec.stop()}catch(e){}rec=null;return view()}rec=new R();rec.lang="en-US";rec.onresult=function(e){cb(e.results[0][0].transcript)};rec.onend=function(){rec=null;view()};rec.onerror=function(){rec=null;view()};try{rec.start()}catch(e){rec=null}view()}
@@ -2867,8 +2874,9 @@ if(d.a==="theme"){var h=document.documentElement,n=h.getAttribute("data-theme")=
 var tm=setInterval(function(){try{if($("#vbar")&&typeof TB!=="undefined"&&$("#tabs")&&$("#tabs").children.length){clearInterval(tm);hb.classList.add("rd");show()}}catch(e){}},400);
 })();
 </script>
+<script type="text/plain" id="v43-disabled">
   /* English AI — Chrome Built-in AI (Gemini Nano) patch v43
-   Dán trong <script>…</script> ngay trước </body>. Không sửa code cũ.
+   Dán trong the script ngay truoc body. Không sửa code cũ.
    - Chặn các lệnh gọi AI của Teddy (Pollinations) và trả lời bằng Chrome AI chạy trên máy
    - Tự ẩn banner "Connect AI" / "No internet" khi Chrome AI sẵn sàng
    - Nút trạng thái thật: Ready / Tap to enable / Downloading % / Unavailable (kèm lý do) */
@@ -2990,4 +2998,298 @@ var tm=setInterval(function(){try{if($("#vbar")&&typeof TB!=="undefined"&&$("#ta
   window.__chromeAI = { state: function () { return st; }, enable: enable, chat: chat };
   init(); paint();
 })();
+</script>
+
+<style id="eafix-css">
+/* ===== EAFIX: sửa menu trái, chồng chéo, nút nổi ===== */
+/* 1) Chữ menu không còn bị bẻ từng ký tự (nguyên nhân: overflow-wrap:anywhere trên body) */
+#sb{overflow-x:hidden;overflow-y:auto;padding-top:58px}
+#sb .sbi{width:100%;min-width:0;text-align:left}
+#sb .sbi .ic{flex:0 0 22px}
+#sb .sbi .lb{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.25;text-align:left}
+/* 2) Thanh trên cùng không đè lên menu */
+html body #vbar{padding-right:112px}
+@media(min-width:980px){html body #vbar{left:246px!important;right:14px!important}}
+@media(min-width:700px) and (max-width:979px){html body #vbar{left:90px!important;right:14px!important}}
+#lang-switch{left:auto!important;right:16px!important;top:12px!important;z-index:9600!important}
+/* 3) Nút nổi xếp thành 1 cột gọn bên phải, không chồng nhau */
+:root{--efb:16px}
+@media(max-width:699px){:root{--efb:100px}}
+body>button.b.on:not(.fabai):not(.tzfab){right:14px!important;left:auto!important;top:auto!important;bottom:var(--efb)!important}
+#eai-launch{right:14px!important;left:auto!important;top:auto!important;bottom:calc(var(--efb) + 52px)!important}
+button.tzfab{right:14px!important;left:auto!important;top:auto!important;bottom:calc(var(--efb) + 104px)!important}
+#eahome{right:21px!important;left:auto!important;top:auto!important;bottom:calc(var(--efb) + 176px)!important}
+/* Connect AI: ra khỏi vùng menu */
+body>button.fabai{top:auto!important;bottom:var(--efb)!important;left:12px!important}
+@media(min-width:980px){body>button.fabai{left:246px!important}}
+@media(min-width:700px) and (max-width:979px){body>button.fabai{left:90px!important}}
+/* 4) Nhóm nút Home / Back / Portfolio trên thanh trên cùng */
+#eafix-nav{display:inline-flex;gap:6px;align-items:center;margin-left:6px;flex:0 0 auto}
+html body #vbar #eafix-nav>*{border:0;border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;line-height:1;font-family:inherit;background:linear-gradient(135deg,#6c7bff,#8b5cf6);color:#fff;box-shadow:0 2px 8px #0005;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+html body #vbar #eafix-nav>.eafix-pf{background:#3b3f66}
+html body #vbar #eafix-nav>*:hover{filter:brightness(1.12)}
+@media(max-width:699px){#eafix-nav>*>span,#eafix-nav>.eafix-pf{display:none!important}html body #vbar #eafix-nav>*{padding:9px 12px}}
+</style>
+
+<script id="eafix-js">
+/* ===== EAFIX: Home / Back hoạt động ===== */
+(function(){
+  if(window.__eafix)return;window.__eafix=1;
+  var $=function(s,r){return(r||document).querySelector(s)};
+  function isHome(){var d=$('#eadash');return !!(d&&d.classList.contains('on'))}
+  function cur(){if(isHome())return '@home';var t=$('#tabs .on');return t?t.textContent.trim():'@none'}
+  var stack=[],last=null,busy=false,tm;
+  function snap(){var c=cur();if(c==='@none')return;if(last===null){last=c;return}
+    if(c!==last){if(!busy){stack.push(last);if(stack.length>40)stack.shift()}last=c}}
+  function hideDash(){var d=$('#eadash');if(d)d.classList.remove('on');document.body.classList.remove('eaon')}
+  function goHome(){var h=$('#eahome');if(h)h.click();else{var d=$('#eadash');if(d){d.classList.add('on');document.body.classList.add('eaon')}}window.scrollTo(0,0)}
+  function openKey(k){busy=true;
+    if(k==='@home')goHome();
+    else{hideDash();var t=[].slice.call(document.querySelectorAll('#tabs>*')).filter(function(b){return b.textContent.trim()===k})[0];if(t)t.click();else goHome()}
+    setTimeout(function(){var c=cur();if(c!=='@none')last=c;busy=false},350)}
+  function back(){var k=stack.pop();
+    if(k===undefined){if(isHome()){location.href='index.html';return}k='@home'}
+    openKey(k)}
+  function mount(){var v=$('#vbar');if(!v||$('#eafix-nav',v))return;
+    var g=document.createElement('span');g.id='eafix-nav';
+    g.innerHTML='<button type="button" class="gs" data-eafix="home" title="Home">🏠<span>Home</span></button><button type="button" class="gs" data-eafix="back" title="Back">←<span>Back</span></button><a class="eafix-pf" href="index.html" title="Về Portfolio">🌐<span>Portfolio</span></a>';
+    v.appendChild(g)}
+  /* Thẻ Listening / Writing ở màn hình chính: mở tab 4 kỹ năng (1,040 bài) đúng kỹ năng */
+  function openSkill(k){
+    hideDash();
+    try{goTab('sk4')}catch(x){var sb=$('#sb .sbi[data-k="sk4"]');if(sb)sb.click()}
+    var want=k==='listen'?'🎧 Nghe':'✍️ Viết',tries=0;
+    (function pick(){var bt=[].slice.call(document.querySelectorAll('#v button')).filter(function(b){return b.textContent.trim().indexOf(want)===0})[0];
+      if(bt)bt.click();else if(tries++<12)setTimeout(pick,150)})();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('#eafix-nav button,#sb .sbi[data-k="home"],#bn [data-k="home"],main a[href="index.html"],#eask [data-k="listen"],#eask [data-k="write"]'):null;
+    if(!t)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var sk=t.closest('#eask')?t.getAttribute('data-k'):null;
+    if(sk){openSkill(sk);return}
+    var a=t.getAttribute('data-eafix');
+    if(a==='back')back();else{if(!isHome()){busy=false}goHome()}
+  },true);
+  new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(snap,120)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  setInterval(function(){mount();snap()},700);mount();snap();
+  window.eaHome=goHome;window.eaBack=back;
+})();
+</script>
+
+<style id="eaui-css">
+/* ===== EAUI: nâng cấp giao diện màn hình chính ===== */
+html body #eadash{--b:#070a1c;--c:rgba(21,27,68,.66);--c2:rgba(28,35,88,.5);--bd:rgba(135,155,255,.17);--m:#9ca7da;--t:#f5f7ff;--ac:#7a8bff;font-family:Inter,"Nunito","Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(900px 540px at 88% -8%,rgba(122,92,255,.4),transparent 65%),radial-gradient(720px 520px at -5% 105%,rgba(38,140,255,.28),transparent 65%),radial-gradient(520px 380px at 48% 42%,rgba(255,110,200,.07),transparent 70%),var(--b)}
+html[data-theme=light] body #eadash{background:radial-gradient(900px 540px at 88% -8%,rgba(122,92,255,.22),transparent 65%),radial-gradient(720px 520px at -5% 105%,rgba(38,140,255,.16),transparent 65%),var(--b)}
+html[data-theme=light] body #eadash .ea-c:not(.ea-hero):not([style*="gradient"]){background:linear-gradient(160deg,#fff,#f3f5ff)!important;box-shadow:0 14px 40px -22px rgba(60,70,150,.35)}
+html[data-theme=light] body #eadash .ea-logo{background:linear-gradient(90deg,#1b2260,#5a4bd8);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] body #eadash .ea-ai b{color:#a86b00}html[data-theme=light] body #eadash .ea-c[style*="gradient"],html[data-theme=light] body #eadash .ea-c[style*="gradient"] .ea-m{color:#fff}html[data-theme=light] body #eadash .ea-search input{color:#171a3a}
+html body #eadash .ea-c{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015)),var(--c);border:1px solid var(--bd);border-radius:26px;padding:20px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 50px -26px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;animation-delay:calc(var(--n,0)*.06s)}
+html body #eadash .ea-c:hover{transform:translateY(-3px);border-color:rgba(150,170,255,.4);box-shadow:0 26px 60px -26px rgba(90,100,255,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+html body #eadash .ea-g>:nth-child(2){--n:1}html body #eadash .ea-g>:nth-child(3){--n:2}html body #eadash .ea-g>:nth-child(4){--n:3}html body #eadash .ea-g>:nth-child(5){--n:4}html body #eadash .ea-g>:nth-child(6){--n:5}html body #eadash .ea-g>:nth-child(7){--n:6}html body #eadash .ea-g>:nth-child(8){--n:7}html body #eadash .ea-g>:nth-child(9){--n:8}
+/* hero */
+html body #eadash .ea-hero{min-height:230px;padding:30px;color:#fff;border-color:rgba(165,180,255,.5);background:radial-gradient(circle at 80% 38%,rgba(255,205,130,.38),transparent 40%),radial-gradient(circle at 96% 0,rgba(170,125,255,.75),transparent 55%),linear-gradient(120deg,#1d3bd0,#5a3ad8 55%,#8c40d2)}
+html body #eadash .ea-hero h1{font-size:32px;letter-spacing:-.6px;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+html body #eadash .ea-hero p{font-size:19px;font-weight:700;max-width:54%;line-height:1.4}
+html body #eadash .ea-bear{font-size:150px;right:30px;bottom:-6px;isolation:isolate;line-height:1}
+html body #eadash .ea-bear::before{content:"";position:absolute;inset:8% -6% 4%;z-index:-1;background:radial-gradient(circle,rgba(255,235,190,.55),transparent 65%);filter:blur(10px)}
+html body #eadash .ea-cta{border-radius:20px;padding:14px 26px;font-size:17px;box-shadow:0 14px 28px -12px rgba(255,190,60,.7)}
+/* thống kê */
+html body #eadash .ea-st b{font-size:28px;letter-spacing:-.5px}
+html body #eadash .ea-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);flex:none}
+html body #eadash .ea-ring{box-shadow:0 0 22px -4px rgba(61,220,132,.55)}
+html body #eadash .ea-big{filter:drop-shadow(0 6px 18px rgba(255,170,50,.45))}
+html body #eadash .ea-str .ea-ic{background:none;border:0;font-size:38px;filter:drop-shadow(0 0 14px rgba(255,120,40,.8))}
+/* kỹ năng */
+html body #eadash .ea-sk{gap:14px}
+html body #eadash .ea-sk button{position:relative;border:0;border-radius:24px;padding:22px 8px 20px;font-size:16px;background-image:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%)!important;box-shadow:0 16px 32px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+html body #eadash .ea-sk i{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html body #eadash .ea-sk button::after{content:"→";position:absolute;right:10px;bottom:9px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font-size:13px}
+html body #eadash .ea-sk button:hover{transform:translateY(-5px) scale(1.02)}
+/* nút, chip, thanh tiến độ */
+html body #eadash .ea-btn{padding:13px 26px;box-shadow:0 14px 28px -12px rgba(122,92,255,.85);transition:transform .2s,box-shadow .2s}
+html body #eadash .ea-btn:hover{transform:translateY(-2px)}
+html body #eadash .ea-chip{background:rgba(255,255,255,.07);border:1px solid var(--bd);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body #eadash .ea-top .ea-chip{box-shadow:0 0 18px -6px rgba(255,130,40,.6)}
+html body #eadash .ea-av{border-color:#ffcf5c;box-shadow:0 0 0 4px rgba(255,207,92,.18),0 8px 20px -8px #000}
+html body #eadash .ea-pr{height:14px;background:rgba(255,255,255,.1)}html body #eadash .ea-pr i{box-shadow:0 0 14px rgba(255,170,60,.7)}
+html body #eadash .ea-tg button{background:rgba(255,255,255,.06);border-color:var(--bd);transition:.2s}html body #eadash .ea-tg button:hover{background:rgba(122,139,255,.25);border-color:#8fa0ff}
+/* tìm kiếm */
+html body #eadash .ea-search{display:none;align-items:center;gap:10px;flex:1;max-width:560px;padding:0 16px;height:46px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--bd);transition:.2s}
+html body #eadash .ea-search:focus-within{border-color:#8fa0ff;box-shadow:0 0 0 4px rgba(122,139,255,.2)}
+html body #eadash .ea-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--t);font:600 15px inherit;font-family:inherit}
+html body #eadash .ea-search input::placeholder{color:var(--m)}
+@media(min-width:700px){html body #eadash .ea-search{display:flex}html body #eadash .ea-top .ea-sp{flex:0 0 auto;margin-right:14px}}
+/* sidebar desktop */
+@media(min-width:900px){
+ html body #eadash{padding-left:270px}
+ html body #eadash .ea-side{width:246px;gap:6px;background:linear-gradient(180deg,rgba(14,19,54,.94),rgba(7,10,30,.97));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-right:1px solid var(--bd);padding:calc(66px + env(safe-area-inset-top)) 14px 18px}
+ html[data-theme=light] body #eadash .ea-side{background:linear-gradient(180deg,#fff,#eef0ff)}
+ html body #eadash .ea-logo{display:block;margin:0 0 14px;padding:0 6px;font-size:22px;font-weight:900;background:linear-gradient(90deg,#fff,#b9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+ html body #eadash .ea-logo::before{content:"EA";display:grid;place-items:center;width:46px;height:46px;margin-bottom:8px;border-radius:15px;font-size:20px;color:#fff;-webkit-text-fill-color:#fff;background:linear-gradient(135deg,#3fa2ff,#7a5cff 60%,#c04bff);box-shadow:0 10px 24px -8px #6a6bff}
+ html body #eadash .ea-side button{border:0;background:transparent;border-radius:16px;padding:12px 14px;font-size:15px;color:#cbd2ff;gap:12px;transition:.18s}
+ html[data-theme=light] body #eadash .ea-side button{color:#33406f}
+ html body #eadash .ea-side button:hover{background:rgba(255,255,255,.08)}
+ html body #eadash .ea-side button.on{background:linear-gradient(135deg,#4d6bff,#8a5cff);color:#fff;box-shadow:0 12px 28px -10px #6a6bff}
+ html body #eadash .ea-ai{display:flex}
+}
+html body #eadash .ea-ai{display:none;margin-top:auto;flex-direction:column;gap:6px;padding:16px;border-radius:20px;text-align:center;font-size:12px;color:var(--m);background:linear-gradient(160deg,rgba(255,200,90,.14),rgba(122,92,255,.14));border:1px solid rgba(255,207,92,.3)}
+html body #eadash .ea-ai b{font-size:15px;color:#ffd978}html body #eadash .ea-aiic{font-size:30px}
+html body #eadash .ea-ai button{margin-top:6px;border:0;border-radius:99px;padding:10px;font-weight:900;color:#2a1d00!important;background:linear-gradient(#ffe08a,#f2b52c);box-shadow:0 10px 22px -10px rgba(255,190,60,.8);cursor:pointer}
+@media(min-width:900px){html body #eadash .ea-ai{display:flex}}
+html body #eadash .ea-st b{overflow-wrap:normal;word-break:normal}
+@media(min-width:900px) and (max-height:960px){html body #eadash .ea-side button{padding:9px 14px}html body #eadash .ea-logo{margin-bottom:6px}html body #eadash .ea-logo::before{width:38px;height:38px;margin-bottom:4px}}
+@media(max-width:699px){html body #eadash .ea-c{padding:14px;border-radius:22px}html body #eadash .ea-st{gap:9px}html body #eadash .ea-st b{font-size:21px}html body #eadash .ea-ic{width:44px;height:44px;font-size:24px;border-radius:14px}html body #eadash .ea-ring{width:46px;height:46px}html body #eadash .ea-ring span{width:34px;height:34px}html body #eadash .ea-big{font-size:46px}}
+html body #eadash h1,html body #eadash h2,html body #eadash h3{font-family:inherit}
+@media(prefers-reduced-motion:reduce){html body #eadash .ea-c,html body #eadash .ea-bear{animation:none!important;transition:none}}
+@media(max-width:699px){html body #eadash .ea-hero{padding:22px;min-height:200px}html body #eadash .ea-hero h1{font-size:25px}html body #eadash .ea-hero p{font-size:16px;max-width:60%}html body #eadash .ea-bear{font-size:110px;right:10px}html body #eadash .ea-sk{gap:8px}html body #eadash .ea-sk button{padding:16px 4px;font-size:13px}html body #eadash .ea-sk i{width:46px;height:46px;font-size:24px}html body #eadash .ea-sk button::after{display:none}}
+</style>
+
+<script id="eaui-js">
+(function(){
+  var r=document.getElementById("eadash");if(!r||window.__eaui)return;window.__eaui=1;
+  function search(v){
+    r.classList.remove("on");document.body.classList.remove("eaon");
+    var t=[].slice.call(document.querySelectorAll("#tabs>*")).filter(function(b){return /lib|thư viện|vocab/i.test(b.textContent)})[0];
+    if(t)t.click();var n=0;
+    (function f(){var i=document.querySelector('#v input[type=search],#v input[placeholder*="Tìm"],#v input[placeholder*="Search"]');
+      if(i){i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()}else if(n++<12)setTimeout(f,150)})();
+  }
+  function enh(){
+    var top=r.querySelector(".ea-top");
+    if(top&&!top.querySelector(".ea-search")){
+      var f=document.createElement("label");f.className="ea-search";
+      f.innerHTML='<span aria-hidden="true">🔎</span><input type="search" placeholder="Tìm bài học, từ vựng, hội thoại…" aria-label="Tìm kiếm">';
+      top.insertBefore(f,top.querySelector(".ea-chip"));
+      var inp=f.querySelector("input");
+      inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&inp.value.trim())search(inp.value.trim())});
+    }
+    var sd=r.querySelector(".ea-side");
+    if(sd&&!sd.querySelector(".ea-ai")){
+      var c=document.createElement("div");c.className="ea-ai";
+      c.innerHTML='<div class="ea-aiic">🤖</div><b>Kết nối AI</b><span>Dán key Gemini / Groq miễn phí để chat ổn định</span><button type="button">Kết nối ngay</button>';
+      c.querySelector("button").onclick=function(){var b=document.querySelector("button.fabai");if(b)b.click()};
+      sd.appendChild(c);if(window.__eaCardInit)window.__eaCardInit(c);
+    }
+  }
+  new MutationObserver(enh).observe(r,{childList:true});enh();
+})();
+</script>
+
+<style id="eaboost-css">
+html body #eadash .ea-cai{font-size:12px;font-weight:800;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--bd);color:var(--t);line-height:1.35;text-align:left}
+html body #eadash .ea-cai[data-s=ready]{border-color:#3ddc84;color:#7dffb0}
+html body #eadash .ea-cai[data-s=downloading]{border-color:#ffb938;color:#ffd978}
+html body #eadash .ea-cai[data-s=error],html body #eadash .ea-cai[data-s=unavailable],html body #eadash .ea-cai[data-s=nosupport]{color:#ffb4b4}
+html body #eadash .ea-cai i{display:block;height:5px;border-radius:9px;margin-top:6px;background:rgba(255,255,255,.15);overflow:hidden}
+html body #eadash .ea-cai i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf5c,#3ddc84);transition:width .3s}
+html body #eadash .ea-tl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+html body #eadash .ea-ai .ea-tl button{margin:0;padding:8px 6px;font-size:11.5px;color:var(--t)!important;background:rgba(255,255,255,.09);border:1px solid var(--bd);box-shadow:none}
+html body #eadash .ea-ai .ea-tl button.w2{grid-column:1/-1}
+html body #eadash .ea-ai label{font-size:11px;display:flex;gap:6px;align-items:center;justify-content:center;cursor:pointer}
+@media(min-width:900px) and (max-height:1100px){html body #eadash .ea-ai{padding:10px;gap:5px}html body #eadash .ea-ai>span,html body #eadash .ea-aiic{display:none}html body #eadash .ea-ai b{font-size:14px}html body #eadash .ea-ai>button{margin-top:2px;padding:8px}html body #eadash .ea-side{gap:3px}html body #eadash .ea-side button{padding:7px 12px}}
+#eatoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:min(560px,92vw);padding:12px 16px;border-radius:14px;background:#2a1450;color:#fff;border:1px solid #b66dff;font:700 13px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6);display:none}
+#eatoast.on{display:block}
+</style>
+
+<script id="eaboost-js">
+(function(){
+  if(window.__eaboost)return;window.__eaboost=1;
+  var $=function(s,r){return(r||document).querySelector(s)};
+  /* ---- thông báo ---- */
+  var tt,toastEl;
+  function toast(m,ms){if(!toastEl){toastEl=document.createElement("div");toastEl.id="eatoast";toastEl.setAttribute("role","status");document.body.appendChild(toastEl)}
+    toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on")},ms||7000)}
+  /* ---- MICRO: báo lỗi rõ ràng cho mọi nơi dùng nhận dạng giọng nói ---- */
+  var lastMic=0;
+  function micHelp(code){
+    var now=Date.now();if(now-lastMic<3500)return;var f=location.protocol==="file:";
+    var m={"not-allowed":"Micro đang bị chặn. Bấm biểu tượng 🔒 cạnh thanh địa chỉ → Micro → Cho phép, rồi thử lại."+(f?" (Bạn đang mở file trực tiếp nên Chrome hỏi lại mỗi lần; hãy mở qua link https://.)":""),
+      "service-not-allowed":"Chrome chưa cho phép nhận dạng giọng nói. Hãy mở trang qua https:// và cho phép micro.",
+      "network":"Nhận dạng giọng nói của Chrome cần Internet (âm thanh được gửi tới Google). Kiểm tra mạng rồi thử lại.",
+      "audio-capture":"Không tìm thấy micro. Hãy cắm micro hoặc chọn micro trong Cài đặt âm thanh của Windows.",
+      "no-speech":"Chưa nghe thấy giọng nói. Hãy nói gần micro hơn rồi thử lại.",
+      "language-not-supported":"Trình duyệt chưa hỗ trợ ngôn ngữ này cho nhận dạng giọng nói."}[code];
+    if(m){lastMic=now;toast("🎙️ "+m,8000)}
+  }
+  var SRN=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SRN){var Wrap=function(){var r=new SRN();r.addEventListener("error",function(e){micHelp(e.error)});return r};
+    Wrap.prototype=SRN.prototype;try{window.SpeechRecognition=Wrap;window.webkitSpeechRecognition=Wrap}catch(e){}}
+  function testMic(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("🎙️ Trình duyệt này không hỗ trợ micro. Hãy dùng Chrome hoặc Edge, mở qua https://.");return}
+    toast("🎙️ Hãy bấm “Cho phép” nếu trình duyệt hỏi quyền micro…",6000);
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});
+      toast("✅ Micro hoạt động. "+(SRN?"Nhận dạng giọng nói sẵn sàng (cần Internet).":"Nhưng trình duyệt này chưa có nhận dạng giọng nói — hãy dùng Chrome/Edge."),7000)})
+    .catch(function(e){micHelp(e&&e.name==="NotFoundError"?"audio-capture":"not-allowed")})
+  }
+  /* ---- CHROME AI (Gemini Nano) miễn phí: tự cài + dùng làm nguồn ưu tiên ---- */
+  var LM=window.LanguageModel||(window.ai&&window.ai.languageModel)||null;
+  var OPT={expectedInputs:[{type:"text",languages:["en"]}],expectedOutputs:[{type:"text",languages:["en"]}]};
+  var S={state:LM?"checking":"nosupport",text:"",pct:0},MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),INF=false;
+  try{INF=window.top!==window.self}catch(e){INF=true}
+  function why(){
+    if(MOBILE)return"Chrome AI chưa có trên điện thoại. Hãy mở bằng Chrome trên máy tính.";
+    if(INF)return"Đang chạy trong khung xem trước nên Chrome AI bị chặn. Hãy mở trang trực tiếp bằng Chrome.";
+    if(!LM)return"Cần Chrome 138+ trên máy tính. Vào chrome://flags bật “Prompt API for Gemini Nano” và “Optimization Guide On Device Model”, rồi khởi động lại Chrome.";
+    return"Máy chưa đủ điều kiện (cần ~22GB ổ trống, RAM 16GB hoặc GPU ≥4GB VRAM).";
+  }
+  var cards=[];
+  function paint(){cards.forEach(function(c){var p=c.querySelector(".ea-cai");if(!p)return;p.dataset.s=S.state;
+    p.innerHTML="🧠 "+S.text+(S.state==="downloading"?'<i><b style="width:'+Math.round(S.pct*100)+'%"></b></i>':"");p.title=S.state==="ready"?"":why();
+    var b=c.querySelector('[data-t="cai"]');if(b)b.style.display=(S.state==="needs"||S.state==="error")?"":"none"})}
+  function set(st,t,pct){S.state=st;S.text=t;S.pct=pct||0;paint()}
+  async function avail(){if(!LM)return"nosupport";try{return await LM.availability(OPT)}catch(e){try{return await LM.availability()}catch(e2){return"unavailable"}}}
+  async function make(init,onP){var o={};for(var k in OPT)o[k]=OPT[k];if(init&&init.length)o.initialPrompts=init;
+    if(onP)o.monitor=function(m){m.addEventListener("downloadprogress",function(e){onP(e.loaded)})};
+    try{return await LM.create(o)}catch(e){if(e&&/abort|notallowed|activation/i.test(e.name+" "+e.message))throw e;delete o.expectedInputs;delete o.expectedOutputs;return await LM.create(o)}}
+  var enabling=false;
+  async function enable(){
+    if(!LM){set("unavailable","Chrome AI: "+why());return}
+    if(enabling||S.state==="ready")return;enabling=true;set("downloading","Đang tải mô hình… 0%",0);
+    try{var s=await make([],function(p){set("downloading","Đang tải mô hình… "+Math.round(p*100)+"%",p)});try{s.destroy()}catch(e){}
+      set("ready","Chrome AI sẵn sàng · miễn phí · chạy trên máy");toast("✅ Chrome AI đã sẵn sàng — Teddy sẽ trả lời ngay trên máy bạn, không cần mạng hay API key.",7000)}
+    catch(e){set("error","Chưa bật được Chrome AI ("+(e.name||"lỗi")+"). Bấm lại để thử.")}
+    enabling=false}
+  async function init(){var a=await avail();
+    if(a==="available"){set("ready","Chrome AI sẵn sàng · miễn phí · chạy trên máy");try{(await make([])).destroy()}catch(e){}}
+    else if(a==="downloadable"||a==="after-download"){set("needs","Chưa cài Chrome AI. "+(autoOn()?"Chạm vào trang để tự tải (1 lần).":"Bấm “Bật Chrome AI”."));armAuto()}
+    else if(a==="downloading"){armAuto();set("needs","Đang tải dở. Chạm vào trang để tiếp tục.")}
+    else set(a==="nosupport"?"nosupport":"unavailable","Chrome AI: "+why().split(".")[0]+".")}
+  function autoOn(){try{return localStorage.getItem("eaCAIauto")!=="0"}catch(e){return true}}
+  function armAuto(){var f=function(){if(!autoOn()||S.state!=="needs")return;document.removeEventListener("pointerdown",f,true);document.removeEventListener("keydown",f,true);enable()};
+    document.addEventListener("pointerdown",f,true);document.addEventListener("keydown",f,true)}
+  function merge(a){var o=[];a.forEach(function(m){var r=m.role==="assistant"?"assistant":"user",l=o[o.length-1];if(l&&l.role===r)l.content+="\n"+m.content;else o.push({role:r,content:String(m.content)})});return o}
+  async function chat(msgs,onD){
+    var sys=msgs.filter(function(m){return m.role==="system"}).map(function(m){return m.content}).join("\n").slice(0,6000)||"You are a friendly English tutor.";
+    var rest=merge(msgs.filter(function(m){return m.role!=="system"&&m.content}));if(!rest.length)throw new Error("empty");
+    var last=rest.pop();if(last.role!=="user"){rest.push(last);last={role:"user",content:"Please continue."}}
+    var init=[{role:"system",content:sys}].concat(rest.slice(-6).map(function(m){return{role:m.role,content:m.content.slice(0,2000)}}));
+    var ses=await make(init);try{var t=await ses.prompt(last.content.slice(0,4000));t=String(t||"").trim();if(t&&onD)onD(t);return t}finally{try{ses.destroy()}catch(e){}}}
+  function hook(){var prev=window.aiChat;if(typeof prev!=="function"||prev.__cai)return;
+    var w=async function(msgs,onD){var key=false;try{key=!!(typeof ai!=="undefined"&&ai&&ai.key)}catch(e){}
+      if(S.state==="ready"&&!key){try{var t=await Promise.race([chat(msgs,onD),new Promise(function(_,no){setTimeout(function(){no(new Error("timeout"))},60000)})]);if(t)return t}catch(e){}}
+      return prev.apply(this,arguments)};w.__cai=1;window.aiChat=w}
+  setTimeout(hook,0);setTimeout(hook,2500);
+  /* ---- thẻ công cụ trong menu trái ---- */
+  window.__eaCardInit=function(c){
+    if(c.querySelector(".ea-cai"))return;cards.push(c);
+    var d=document.createElement("div");d.className="ea-cai";c.insertBefore(d,c.querySelector("button"));
+    var tl=document.createElement("div");tl.className="ea-tl";
+    tl.innerHTML='<button type="button" data-t="cai" class="w2">🧠 Bật Chrome AI miễn phí</button><button type="button" data-t="mic">🎙️ Test micro</button><button type="button" data-t="clr">🔒 Xóa key</button>';
+    c.appendChild(tl);
+    var lb=document.createElement("label");lb.innerHTML='<input type="checkbox"'+(autoOn()?" checked":"")+'> Tự cài Chrome AI';c.appendChild(lb);
+    lb.querySelector("input").onchange=function(e){try{localStorage.setItem("eaCAIauto",e.target.checked?"1":"0")}catch(x){}if(e.target.checked&&S.state==="needs")armAuto()};
+    tl.onclick=function(e){var b=e.target.closest("button");if(!b)return;var t=b.dataset.t;
+      if(t==="cai")enable();else if(t==="mic")testMic();
+      else if(t==="clr"){try{localStorage.removeItem("ai");localStorage.removeItem("aikeys")}catch(x){}try{window.__eaPersistClear()}catch(x){}toast("🔒 Đã xóa API key đã lưu trên máy này. Hãy tải lại trang.",5000)}};
+    paint()};
+  var ex=document.querySelector("#eadash .ea-ai");if(ex)window.__eaCardInit(ex);
+  /* ---- ICON: cờ quốc gia (Windows không có emoji cờ) ---- */
+  try{var ff=document.createElement("style");ff.textContent='@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;src:url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1/dist/TwemojiCountryFlags.woff2") format("woff2");font-display:swap}';
+    var rules="";["body","#eadash","button","input","select","textarea","#lang-switch","#vbar"].forEach(function(sel){var e=document.querySelector(sel);if(e)rules+=sel+'{font-family:"Twemoji Country Flags",'+getComputedStyle(e).fontFamily+'}\n'});
+    ff.textContent+=rules;document.head.appendChild(ff)}catch(e){}
+  init();
+})();
+</script>
 </body></html>
