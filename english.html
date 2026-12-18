@@ -9,13 +9,7 @@ window.eaFresh=function(key,pool,id,n){var seen=[];try{seen=JSON.parse(localStor
  return out};
 </script>
 <style>#ea-stories [hidden]{display:none!important}
-#eaTopBtn{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:44px;height:44px;padding:0;margin:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(109,77,255,.38);color:#fff;font:700 20px/1 system-ui,sans-serif;display:none;align-items:center;justify-content:center;opacity:.32;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:opacity .25s,background .25s,box-shadow .25s,transform .15s}
-#eaTopBtn.show{display:flex}
-#eaTopBtn:focus-visible,#eaTopBtn.lit{opacity:1;background:#6d4dff;box-shadow:0 0 0 4px rgba(109,77,255,.28),0 6px 20px rgba(109,77,255,.55)}
-@media(hover:hover){#eaTopBtn:hover{opacity:1;background:#6d4dff;box-shadow:0 0 0 4px rgba(109,77,255,.28),0 6px 20px rgba(109,77,255,.55)}}
-#eaTopBtn:active{transform:scale(.92)}
-#eaTopBtn.drag{cursor:grabbing;transition:none;transform:scale(1.08)}
-@media(prefers-reduced-motion:reduce){#eaTopBtn{transition:none}}</style>
+#eaTopBtn{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#6d4dff;color:#fff;font-size:22px;display:none}</style>
 
 <script>window.__nsp=window.speechSynthesis&&speechSynthesis.speak.bind(speechSynthesis);</script>
 
@@ -251,8 +245,6 @@ let rp=null,hist=LS("th",[]).filter(m=>m&&m.content),prof=LS("tp",{name:""});
 const P0="Pollinations (miễn phí, không key – thử nghiệm)",PLOC="Chạy ngay trên máy (không key, tải ~1GB lần đầu)",PNO="Chỉ tra cứu (không dùng AI)";
 const AIP={"ChatGPT (OpenAI – cần API key)":["https://api.openai.com/v1","gpt-4o-mini"],"Claude (Anthropic – cần API key)":["anthropic","claude-haiku-5-5"],[P0]:["https://text.pollinations.ai/openai","openai"],"Google Gemini (key miễn phí ở aistudio.google.com/apikey)":["https://generativelanguage.googleapis.com/v1beta/openai","gemini-3.8-flash"],"🧠 Chạy ngay trên máy: Qwen 1.5B (WebLLM, không cần key/tài khoản)":["webllm","Qwen2.5-1.5B-Instruct-q4f16_1-MLC"],"🧠 Chạy ngay trên máy: Qwen 0.5B (nhẹ hơn)":["webllm","Qwen2.5-0.5B-Instruct-q4f16_1-MLC"],"🆓 GPT (Puter – miễn phí, không cần key)":["puter","openai/gpt-5.4-nano"],"🆓 Claude (Puter – miễn phí)":["puter","anthropic/claude-sonnet-5"],"🆓 Gemini (Puter – miễn phí)":["puter","google/gemini-3.8-flash"],"🆓 Grok (Puter – miễn phí)":["puter","x-ai/grok-4.3"],Groq:["https://api.groq.com/openai/v1","llama-3.3-70b-versatile"],OpenRouter:["https://openrouter.ai/api/v1","meta-llama/llama-3.3-70b-instruct:free"],Ollama:["http://localhost:11434/v1","qwen2.5:3b"],"LM Studio":["http://localhost:1234/v1",""],[PLOC]:["local","onnx-community/Qwen2.5-1.5B-Instruct"],[PNO]:["none",""],"Tùy chỉnh":["",""]};
 let ai=LS("ai",null)||{p:P0,url:AIP[P0][0],model:AIP[P0][1],key:""};
-/* Lưu key theo từng nhà cung cấp; chỉ gọi sau khi key mới đã chạy được (hoặc người dùng chủ động bấm "Vẫn lưu") nên không đè key cũ đang tốt */
-function commitKey(c){const n={p:c.p,url:c.url,model:c.model,key:c.key};ai=n;SV("ai",n);const ks=LS("aikeys",{});ks[n.p]={model:n.model,key:n.key};SV("aikeys",ks);return n}
 const GEN=["Interesting! Tell me more.","Could you say that in a different way?","Why do you think so?","That sounds good. What happened next?","I see. How do you feel about it?","Can you give me an example?"];
 /* ---------- AI: Claude (nếu mở trong Claude) / API tương thích OpenAI (có streaming) / chạy trên máy ---------- */
 const LP={};
@@ -262,7 +254,7 @@ async function localLLM(msgs,onD){const L=await(LIBJS=LIBJS||import("https://cdn
  const o=await LP[id]([msgs[0],...msgs.slice(1).slice(-6)],{max_new_tokens:320,do_sample:true,temperature:.7,top_p:.9,repetition_penalty:1.1}),gt=o[0].generated_text,t=(Array.isArray(gt)?gt[gt.length-1].content:String(gt)).trim();onD&&onD(t);return t}
 async function aiChat0(msgs,onD,C=ai){
  if(clOK()&&C.url!=="none"&&C.url!=="local"&&(C.p===P0||!C.key)){try{return await claudeChat(msgs,onD)}catch(e){}}
- if(window.claude&&claude.use&&(!C.key||C.p===P0)){try{const sm=await claude.use("sample");if(sm){const r=await sm(msgs.map(m=>m.role.toUpperCase()+": "+m.content).join("\n")+"\nASSISTANT:");const t=r.text.trim();onD&&onD(t);return t}}catch(e){}}
+ if(window.claude&&claude.use){try{const sm=await claude.use("sample");if(sm){const r=await sm(msgs.map(m=>m.role.toUpperCase()+": "+m.content).join("\n")+"\nASSISTANT:");const t=r.text.trim();onD&&onD(t);return t}}catch(e){}}
  if(C.url==="none")throw new Error("NOAI");if(C.url==="puter")return puterChat(msgs,onD,C.model);if(C.url==="webllm")return webllmChat(msgs,onD,C.model);
  if(C.url==="anthropic")return anthropicChat(msgs,onD,C);
  if(C.url==="local")return localLLM(msgs,onD);
@@ -582,12 +574,12 @@ async function anthropicChat(msgs,onD,C=ai){if(!C.key)throw new Error("Chưa nh�
  else{const j=await r.json();full=(j.content||[]).map(x=>x.text||"").join("");onD&&onD(full)}
  return full.trim()}
 function aiCard(){const H={"ChatGPT (OpenAI – cần API key)":["ChatGPT","https://platform.openai.com/api-keys"],"Claude (Anthropic – cần API key)":["Claude","https://console.anthropic.com/settings/keys"],"Google Gemini (key miễn phí ở aistudio.google.com/apikey)":["Gemini (có gói miễn phí)","https://aistudio.google.com/apikey"],Groq:["Groq (miễn phí, nhanh)","https://console.groq.com/keys"]};
- const sel=$("select",{onchange:()=>{const sv=LS("aikeys",{})[sel.value]||{};mod.value=sv.model||AIP[sel.value][1];key.value=(ai.p===sel.value&&ai.key)||sv.key||"";lk.href=H[sel.value][1]}},Object.keys(H).map(k=>$("option",{value:k,textContent:H[k][0],selected:k===ai.p}))),
- key=$("input",{type:"password",placeholder:"Dán API key vào đây",value:(H[ai.p]?ai.key:((LS("aikeys",{})[Object.keys(H)[0]]||{}).key))||""}),mod=$("input",{placeholder:"Tên model",value:H[ai.p]?ai.model:AIP[sel.value][1]}),st=$("div",{cls:"res"}),lk=$("a",{cls:"lk",textContent:"Lấy API key ở đây ↗",href:H[sel.value][1],target:"_blank",rel:"noopener"}),ok=LLMok()&&ai.key;
+ const sel=$("select",{onchange:()=>{mod.value=AIP[sel.value][1];key.value=ai.p===sel.value?ai.key:"";lk.href=H[sel.value][1]}},Object.keys(H).map(k=>$("option",{value:k,textContent:H[k][0],selected:k===ai.p}))),
+ key=$("input",{type:"password",placeholder:"Dán API key vào đây",value:H[ai.p]?ai.key||"":""}),mod=$("input",{placeholder:"Tên model",value:H[ai.p]?ai.model:AIP[sel.value][1]}),st=$("div",{cls:"res"}),lk=$("a",{cls:"lk",textContent:"Lấy API key ở đây ↗",href:H[sel.value][1],target:"_blank",rel:"noopener"}),ok=LLMok()&&ai.key;
  return $("details",{open:!ok},$("summary",{textContent:ok?"✅ Teddy đang chạy bằng "+(H[ai.p]?H[ai.p][0]:ai.p)+" · bấm để đổi":"⚠️ Teddy đang dùng AI miễn phí thử nghiệm nên hay hiểu sai · Bấm để kết nối ChatGPT / Claude"}),
   $("div",{cls:"res",textContent:"Chọn ChatGPT hoặc Claude, dán API key của bạn rồi bấm Lưu. Teddy sẽ hiểu tiếng Việt và tiếng Anh như chính ChatGPT/Claude. Lưu ý: gói ChatGPT Plus / Claude Pro dùng để chat trên web KHÔNG gồm API; API tính tiền riêng theo lượng dùng. Gemini và Groq có gói miễn phí. Key chỉ lưu trên trình duyệt của bạn, đừng dùng trên máy dùng chung."}),
   $("div",{cls:"res",textContent:"Key đã lưu: "+(Object.keys(LS("aikeys",{})).map(short).join(", ")||"chưa có")+". Bạn có thể lưu nhiều key (ví dụ ChatGPT + Gemini miễn phí): khi một nơi hết credit, app tự chuyển sang nơi còn lại."}),$("div",{cls:"row"},sel),$("div",{cls:"row"},mod),$("div",{cls:"row"},key),$("div",{cls:"row"},lk),
-  $("button",{cls:"b on",textContent:"Lưu & thử",onclick:async()=>{const k=key.value.replace(/[^\x21-\x7e]/g,"");if(!k){st.textContent="Hãy dán API key trước.";return}const cand={p:sel.value,url:AIP[sel.value][0],model:mod.value.trim()||AIP[sel.value][1],key:k,strict:true};st.textContent="Đang thử…";try{const r=await aiChat0([{role:"user",content:"Xin chào! Trả lời ngắn bằng tiếng Việt."}],null,cand);commitKey(cand);st.textContent="✅ Kết nối được và đã lưu: "+String(r).slice(0,80);setTimeout(view,1200)}catch(e){st.textContent="❌ "+nice(cand.p,e)+" — key đang dùng trước đó vẫn được giữ nguyên. ";st.append($("button",{cls:"b",textContent:"Vẫn lưu key này",onclick:()=>{commitKey(cand);st.textContent="💾 Đã lưu key (chưa kiểm tra được)."}}))}}}),st)}
+  $("button",{cls:"b on",textContent:"Lưu & thử",onclick:async()=>{if(!key.value.trim()){st.textContent="Hãy dán API key trước.";return}ai={p:sel.value,url:AIP[sel.value][0],model:mod.value.trim(),key:key.value.trim()};SV("ai",ai);{const ks=LS("aikeys",{});ks[sel.value]={model:ai.model,key:ai.key};SV("aikeys",ks)}st.textContent="Đang thử…";try{st.textContent="✅ Kết nối được: "+(await aiChat0([{role:"user",content:"Xin chào! Trả lời ngắn bằng tiếng Việt."}],null,ai)).slice(0,80);setTimeout(view,1200)}catch(e){st.textContent="❌ "+nice(ai.p,e)}}}),st)}
 /* --- dịch chính xác bằng AI (ChatGPT/Claude/Gemini…); không có AI thì dùng máy dịch thường --- */
 const TSYS=d=>"You are a professional Vietnamese–English translator and English teacher. Translate the user's text from "+(d==="en-vi"?"English into natural, standard Vietnamese":"Vietnamese into natural, grammatical English")+". Be faithful: do not add, omit or summarise anything; keep the meaning, tone, register, paragraphs, lists and line breaks. Use correct grammar, tense, articles and word choice, and translate idioms by meaning. If the input is a single word or short phrase, give its 1-3 most common meanings with part of speech, separated by '; '. Output ONLY the translation.";
 async function T(text,d,on){if(!d||d==="auto")d=VI.test(text)?"vi-en":"en-vi";
@@ -641,7 +633,7 @@ const AIBAD={};let AIST="";
 const short=p=>/ChatGPT/.test(p)?"ChatGPT":/Claude/.test(p)?"Claude":/Gemini/.test(p)?"Gemini":String(p).split(" ")[0];
 const nice=(p,e)=>{const m=(e&&e.message)||String(e);if(/429|credit|quota|billing|insufficient|rate limit/i.test(m))return short(p)+" báo HẾT CREDIT hoặc quá hạn mức. Lưu ý: gói chat ChatGPT Plus / Claude Pro không gồm API. Hãy nạp credit ở trang API của "+short(p)+", hoặc thêm key Gemini/Groq (có gói miễn phí) làm dự phòng.";if(/401|403|invalid|incorrect|unauthor/i.test(m))return "API key của "+short(p)+" không đúng hoặc chưa có quyền. Hãy kiểm tra lại key.";return m};
 async function aiChat(msgs,onD){const ks=LS("aikeys",{}),act={p:ai.p,url:ai.url,model:ai.model,key:ai.key},order=[act];
- const seen=new Set([act.url+"|"+act.key]);Object.keys(ks).forEach(p=>{if(p!==act.p&&AIP[p]&&ks[p]&&ks[p].key){const sig=AIP[p][0]+"|"+ks[p].key;if(seen.has(sig))return;seen.add(sig);order.push({p,url:AIP[p][0],model:ks[p].model||AIP[p][1],key:ks[p].key})}});
+ Object.keys(ks).forEach(p=>{if(p!==act.p&&AIP[p]&&ks[p].key)order.push({p,url:AIP[p][0],model:ks[p].model||AIP[p][1],key:ks[p].key})});
  if(act.p!==P0&&act.url!=="none")order.push({p:P0,url:AIP[P0][0],model:AIP[P0][1],key:""});
  let first=null;
  for(const c of order){if(c!==act&&AIBAD[c.p]&&Date.now()-AIBAD[c.p]<300000)continue;
@@ -1812,7 +1804,7 @@ if(!r.ok)throw new Error("Gemini HTTP "+r.status+" "+(await r.text()).slice(0,14
 const a0=window.aiChat0;window.aiChat0=async function(msgs,onD,C){C=C||ai;try{return await a0.call(this,msgs,onD,C)}catch(e){
 if(!/Không kết nối được AI|Failed to fetch|NetworkError|Load failed/i.test(e.message||""))throw e;
 if(/generativelanguage/.test(C.url||"")&&C.key){try{return await geminiNative(msgs,onD,C)}catch(e2){if(/HTTP (400|401|403)/.test(e2.message))throw new Error("Key Gemini bị từ chối ("+e2.message.slice(0,60)+"). Tạo key mới tại aistudio.google.com/apikey rồi dán lại, không để dấu cách.")}}
-if(C.url!=="puter"&&!C.strict){try{return await puterChat(msgs,onD,"openai/gpt-5.4-nano")}catch(e3){}}
+if(C.url!=="puter"){try{return await puterChat(msgs,onD,"openai/gpt-5.4-nano")}catch(e3){}}
 let h="";try{h=new URL(C.url).host}catch(x){h=C.url||"?"}
 throw new Error("Không gọi được "+h+" từ trình duyệt này (key có ký tự lạ/dấu cách, mạng chặn, hoặc sai Base URL). Thử bật 4G/VPN, hoặc vào Teddy → ⚙️ Kết nối AI → chọn “🆓 GPT (Puter – miễn phí)” → Bật (đăng nhập Puter một lần)")}};
 }catch(e){console.warn("v26",e)}})();
@@ -1913,8 +1905,8 @@ const chk=async()=>{ban.style.display="none";const ok=await probe();if(ok)return
 document.querySelector("main").insertBefore(ban,g("tabs"));chk();
 function panel(){const ov=E("div",{cls:"ov",onclick:e=>{if(e.target===ov)ov.remove()}}),sel=E("select",{},PV.map((x,i)=>E("option",{value:i,textContent:x.n}))),key=E("input",{type:"password",placeholder:"Dán API key (không có dấu cách)"}),st=E("div",{cls:"res",style:"white-space:pre-wrap"}),lk=E("a",{cls:"lk",target:"_blank",rel:"noopener"}),cur=()=>PV[+sel.value];
 const upd=()=>{const x=cur();lk.href=x.k;lk.textContent="Lấy key tại "+x.k.replace("https://","");const ks=LS("aikeys",{});key.value=(ks[x.p]&&ks[x.p].key)||""};sel.onchange=upd;upd();
-const go=async()=>{const x=cur(),k=x.u==="chrome"?"builtin":key.value.replace(/[^\x21-\x7e]/g,"");if(!k){st.textContent="Hãy dán API key trước.";return}const cand={p:x.p,url:x.u,model:x.m,key:k,strict:true};st.textContent="Đang thử "+x.n+"…";
-try{const r=await aiChat0([{role:"user",content:"Reply with exactly: Hello, I am ready."}],null,cand);commitKey(cand);st.textContent="✅ Kết nối thành công và đã lưu: "+r+"\nGiờ Teddy AI, dịch Anh–Anh và tra từ đều dùng AI này."}catch(e){const ok=await probe();st.textContent="❌ "+nice(x.p,e)+"\nKey đang dùng trước đó vẫn được giữ nguyên."+(ok?"":"\n\n⚠️ Trình duyệt này đang chặn mạng ngoài. Hãy mở file bằng Chrome/Edge trực tiếp trên máy (không xem trong khung xem trước).")}};
+const go=async()=>{const x=cur(),k=x.u==="chrome"?"builtin":key.value.replace(/[^\x21-\x7e]/g,"");if(!k){st.textContent="Hãy dán API key trước.";return}ai={p:x.p,url:x.u,model:x.m,key:k};SV("ai",ai);const ks=LS("aikeys",{});ks[x.p]={key:k,model:x.m};SV("aikeys",ks);st.textContent="Đang thử "+x.n+"…";
+try{const r=await aiChat([{role:"user",content:"Reply with exactly: Hello, I am ready."}]);st.textContent="✅ Kết nối thành công: "+r+"\nGiờ Teddy AI, dịch Anh–Anh và tra từ đều dùng AI này."+(AIST?"\n"+AIST:"")}catch(e){const ok=await probe();st.textContent="❌ "+e.message+(ok?"":"\n\n⚠️ Trình duyệt này đang chặn mạng ngoài. Hãy mở file bằng Chrome/Edge trực tiếp trên máy (không xem trong khung xem trước).")}};
 ov.append(E("div",{cls:"pn"},E("div",{cls:"bt"},btn("✕ Đóng",()=>ov.remove())),E("div",{cls:"en",textContent:"🤖 Kết nối nhanh Gemini / Meta Llama"}),E("div",{cls:"res",textContent:"Chọn mô hình, dán key rồi bấm Lưu & thử. Meta AI và Microsoft Copilot (web) không có cổng API cho trang web; Copilot dùng qua GitHub Models (token GitHub, quyền “Models”), nên Meta Llama chạy qua Groq/OpenRouter hoặc Llama API chính thức."}),sel,key,E("div",{cls:"bt",style:"margin:8px 0"},E("button",{cls:"b on",textContent:"Lưu & thử",onclick:go}),lk),st,E("div",{cls:"res",textContent:"Không muốn lấy key? Mở thẳng trên web:"}),E("div",{cls:"bt"},btn("Mở Meta AI",()=>window.open("https://www.meta.ai/","_blank","noopener")),btn("Mở Gemini",()=>window.open("https://gemini.google.com/app","_blank","noopener")),btn("Mở Copilot",()=>window.open("https://copilot.microsoft.com/","_blank","noopener")))));document.body.append(ov)}
 document.querySelectorAll(".fabai").forEach(x=>x.remove());document.body.append(E("button",{cls:"b on fabai",textContent:"🤖 Connect AI",style:"position:fixed;left:12px;bottom:70px;z-index:60;box-shadow:0 4px 14px #0005",onclick:panel}));
 const l0=window.lookup;window.lookup=async function(w,box){await l0.apply(this,arguments);try{if(/Chưa có dữ liệu/.test(box.textContent))box.append(E("div",{cls:"bt",style:"margin:8px 0"},btn("🤖 Kết nối Gemini / Meta Llama để tra từ",()=>panel()),btn("🔄 Kiểm tra mạng",chk)))}catch(e){}};
@@ -3464,8 +3456,8 @@ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],
 const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const logo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" role="img" aria-label="EA"><rect width="64" height="64" rx="18" fill="#4b3fe4"/><path d="M14 20h16M14 32h13M14 44h16M14 20v24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M33 44l9-24 9 24M37 36h10" stroke="#ffd34d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /* API key: nhận diện và tự kết nối */
-const KINDS=[[/^AIza/,"https://generativelanguage.googleapis.com/v1beta/openai","gemini-flash-latest","Gemini"],[/^gsk_/,"https://api.groq.com/openai/v1","llama-3.3-70b-versatile","Groq"],[/^sk-or-/,"https://openrouter.ai/api/v1","meta-llama/llama-3.3-70b-instruct:free","OpenRouter"],[/^sk-ant-/,"anthropic","claude-haiku-5-5","Claude"],[/^(github_pat_|ghp_)/,"https://models.github.ai/inference","openai/gpt-4o-mini","GitHub Models"],[/^sk-(?!ant)/,"https://api.openai.com/v1","gpt-4o-mini","OpenAI"]];
-const connect=k=>{const x=KINDS.find(a=>a[0].test(k));if(!x)return null;const p=Object.keys(AIP).find(n=>AIP[n][0]===x[1])||x[3],sv=LS("aikeys",{})[p];return{p,url:x[1],model:(sv&&sv.model)||x[2],key:k,name:x[3],strict:true}};
+const KINDS=[[/^AIza/,"https://generativelanguage.googleapis.com/v1beta/openai","gemini-flash-latest","Gemini"],[/^gsk_/,"https://api.groq.com/openai/v1","llama-3.3-70b-versatile","Groq"],[/^sk-or-/,"https://openrouter.ai/api/v1","meta-llama/llama-3.3-70b-instruct:free","OpenRouter"],[/^sk-(?!ant)/,"https://api.openai.com/v1","gpt-4o-mini","OpenAI"]];
+const connect=k=>{const x=KINDS.find(a=>a[0].test(k));if(!x)return null;const p=Object.keys(AIP).find(n=>AIP[n][0]===x[1])||x[3];ai={p,url:x[1],model:x[2],key:k};SV("ai",ai);const ks=LS("aikeys",{});ks[p]={key:k,model:x[2]};SV("aikeys",ks);return x[3]};
 const ready=()=>!!(ai&&ai.key);
 const auto=()=>{if(ready())return;const e=Object.entries(LS("aikeys",{})).find(([p,v])=>v.key&&AIP[p]);if(e){ai={p:e[0],url:AIP[e[0]][0],model:e[1].model||AIP[e[0]][1],key:e[1].key};SV("ai",ai)}};
 /* Chat Teddy + tệp/ảnh */
@@ -3509,7 +3501,7 @@ function feed(v){const t=h("textarea",{rows:2,placeholder:"Hôm nay bạn học 
  const post=async()=>{if(!t.value.trim()&&!fi.files[0])return;all.unshift({t:t.value.trim(),i:fi.files[0]?await shrink(fi.files[0]):"",d:new Date().toLocaleString("vi"),l:0,c:[]});if(!store(all)){msg.textContent="Bộ nhớ máy đã đầy. Hãy xóa bớt bài cũ.";all.shift();return}show("feed")};
  v.append(C("📌 Bảng tin này chỉ lưu trên máy của bạn, người khác chưa nhìn thấy.",t,fi,Row(B("Đăng bài",post,"on")),msg),...all.map((p,n)=>{const c=h("input",{placeholder:"Viết bình luận…",onkeydown:e=>{if(e.key==="Enter"&&c.value.trim()){p.c.push(c.value.trim());store(all);show("feed")}}});return C(h("small",{textContent:"🧒 "+p.d}),h("div",{textContent:p.t}),p.i?h("img",{src:p.i,alt:"Ảnh bài đăng"}):"",Row(B("👍 "+p.l,()=>{p.l++;store(all);show("feed")}),B("🔊",()=>say(p.t)),B("🗑 Xóa",()=>{all.splice(n,1);store(all);show("feed")})),p.c.map(x=>h("div",{textContent:"💬 "+x})),c)}))}
 function keys(v){const i=h("input",{type:"password",placeholder:"Dán API key (Gemini, Groq, OpenRouter, OpenAI)",autocomplete:"off"}),s=h("div",{textContent:ready()?"✅ Đã lưu key, tự kết nối mỗi lần mở.":"Chưa có key."});
- v.append(C("🔑 Key được lưu dạng chữ thường trong trình duyệt này. Đừng lưu trên máy dùng chung.",i,Row(B("Lưu và kết nối",async()=>{const c=connect(i.value.replace(/[^\x21-\x7e]/g,""));if(!c){s.textContent="Không nhận ra loại key này.";return}s.textContent="Đang thử "+c.name+"…";try{await aiChat0([{role:"user",content:"Say OK"}],null,c);commitKey(c);i.value="";s.textContent="✅ Đã kết nối và lưu "+c.name}catch(e){s.textContent="⚠️ Chưa kết nối được "+c.name+": "+e.message+" — key đang dùng trước đó vẫn được giữ nguyên. ";s.append(B("Vẫn lưu key này",()=>{commitKey(c);i.value="";s.textContent="💾 Đã lưu key "+c.name+" (chưa kiểm tra được)."}))}},"on"),B("Xóa key",()=>{ai={p:P0,url:AIP[P0][0],model:AIP[P0][1],key:""};localStorage.removeItem("ai");localStorage.removeItem("aikeys");s.textContent="Đã xóa."})),s));i.onpaste=()=>setTimeout(()=>{if(KINDS.some(x=>x[0].test(i.value.trim())))v.querySelector(".er button").click()},0)}
+ v.append(C("🔑 Key được lưu dạng chữ thường trong trình duyệt này. Đừng lưu trên máy dùng chung.",i,Row(B("Lưu và kết nối",async()=>{const n=connect(i.value.trim());if(!n){s.textContent="Không nhận ra loại key này.";return}i.value="";s.textContent="Đang thử "+n+"…";try{await aiChat0([{role:"user",content:"Say OK"}],null,ai);s.textContent="✅ Đã kết nối "+n}catch(e){s.textContent="⚠️ Đã lưu nhưng chưa kết nối được: "+e.message}},"on"),B("Xóa key",()=>{ai={p:P0,url:AIP[P0][0],model:AIP[P0][1],key:""};localStorage.removeItem("ai");localStorage.removeItem("aikeys");s.textContent="Đã xóa."})),s));i.onpaste=()=>setTimeout(()=>{if(KINDS.some(x=>x[0].test(i.value.trim())))v.querySelector(".er button").click()},0)}
 /* phòng phát âm */
 var __PD=null,__PI=0;function pron(v){const pool=D.filter(x=>{const n=x[0].split(" ").length;return n>=3&&n<=9});const x=eaFresh("pron",pool,y=>y[0],1)[0],SR=window.SpeechRecognition||window.webkitSpeechRecognition,au=h("audio",{controls:true,style:"width:100%",hidden:true}),msg=C("1️⃣ Nghe mẫu · 2️⃣ Ghi âm · 3️⃣ Nghe lại · 4️⃣ Chấm điểm");
  let mr=null;const use=blob=>{au.src=URL.createObjectURL(blob);au.hidden=false;msg.textContent="Đã ghi xong. Bấm ▶ để nghe lại giọng của bạn."};
@@ -3679,7 +3671,7 @@ run();setInterval(()=>{if(!document.hidden)run()},1500)})();</script>
 const K="ea-keys",ws=window.storage,read=()=>({ai:localStorage.getItem("ai"),aikeys:localStorage.getItem("aikeys")});
 let last="",ok=false,canSave=true;
 const disk=()=>{try{__R.s.call(localStorage,"eaProbe","1");return __R.g.call(localStorage,"eaProbe")==="1"}catch(e){return false}};
-async function restore(){if(!ws)return;try{const r=await ws.get(K,false),d=JSON.parse(r.value);if(d.aikeys){try{const inc=JSON.parse(d.aikeys),cur=JSON.parse(localStorage.getItem("aikeys")||"{}");let ch=0;for(const q in inc){if(inc[q]&&inc[q].key&&!(cur[q]&&cur[q].key)){cur[q]=inc[q];ch=1}}if(ch)localStorage.setItem("aikeys",JSON.stringify(cur))}catch(e){}}if(!(ai&&ai.key)&&d.ai){localStorage.setItem("ai",d.ai);ai=JSON.parse(d.ai)}last=r.value;ok=true}catch(e){if(e.code==="read_failed")canSave=false}}
+async function restore(){if(!ws)return;try{const r=await ws.get(K,false),d=JSON.parse(r.value);if(!(ai&&ai.key)){if(d.aikeys)localStorage.setItem("aikeys",d.aikeys);if(d.ai){localStorage.setItem("ai",d.ai);ai=JSON.parse(d.ai)}}last=r.value;ok=true}catch(e){if(e.code==="read_failed")canSave=false}}
 async function sync(){if(!ws||!canSave||document.hidden)return;const d=read(),v=JSON.stringify(d);if(v===last||(!d.ai&&!d.aikeys&&!last))return;try{if(await ws.set(K,v,false)){last=v;ok=true}}catch(e){}}
 function note(){const i=document.querySelector("#eah .ec input[type=password]");if(!i||i.parentElement.querySelector(".ea-keep"))return;const d=document.createElement("div");d.className="ea-keep";d.textContent=disk()||ok?"💾 Trình duyệt này lưu được key: mở lại app sẽ tự kết nối.":"⚠️ Khung xem này không cho lưu lâu dài. Hãy mở app bằng Safari/Chrome trên web của bạn.";i.parentElement.append(d)}
 const go=()=>{if(!window.__ran)return setTimeout(go,400);restore().then(()=>{setInterval(sync,2000);setInterval(note,800)})};go()})();</script>
@@ -5701,7 +5693,7 @@ function eaLong(t){var sp=window.speechSynthesis;if(!sp)return alert("Máy này 
  var i=0;(function next(){if(run!==window.__eaRun||i>=parts.length)return;var u=new SpeechSynthesisUtterance(parts[i++]);u.lang="en-US";u.rate=.9;u.onend=u.onerror=function(){setTimeout(next,60)};window.__u=u;(window.__nsp||sp.speak.bind(sp))(u)})()}
 /* Teddy: trong khung xem claude.ai thì gọi Claude trước, lỗi thì dùng cách cũ */
 addEventListener("load",function(){var old=window.aiChat0;if(!old||window.self===window.top)return;
- window.aiChat0=async function(msgs,onD,C){var cfg=C||(typeof ai!=="undefined"?ai:null);if(cfg&&cfg.key&&cfg.url&&cfg.url!=="none"&&cfg.url!=="local")return old.apply(this,arguments);try{
+ window.aiChat0=async function(msgs,onD,C){try{
   var sys=msgs.filter(function(m){return m.role==="system"}).map(function(m){return m.content}).join("\n");
   var text=msgs.filter(function(m){return m.role!=="system"}).slice(-8).map(function(m){return m.role+": "+(typeof m.content==="string"?m.content:JSON.stringify(m.content))}).join("\n");
   var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:sys+"\n\nConversation:\n"+text+"\nassistant:"}]})});
@@ -5734,8 +5726,10 @@ setInterval(function(){var W=innerWidth,H=innerHeight,e=document.elementFromPoin
 </style>
 <script id="ea-v57-js">
 (function(){
-/* nút lên đầu trang dùng chung: #eaTopBtn (kéo được, mờ nhẹ, sáng khi chạm) */
-window.eaTop=function(el){try{window.__eaTopSet&&window.__eaTopSet(el||null)}catch(e){}};
+var b=document.createElement("button");b.id="ea-top";b.textContent="↑ Top";b.hidden=true;b.setAttribute("aria-label","Back to top");document.body.appendChild(b);
+var cur=null;function upd(){b.hidden=!(cur&&cur.scrollTop>250)}
+window.eaTop=function(el){if(cur)cur.removeEventListener("scroll",upd);cur=el||null;if(cur)cur.addEventListener("scroll",upd,{passive:true});upd()};
+b.onclick=function(){if(cur)cur.scrollTo({top:0,behavior:"smooth"})};
 function closeReader(){var r=document.getElementById("ea-reader");if(r){r.remove();try{speechSynthesis.cancel()}catch(e){}window.__eaRun=(window.__eaRun||0)+1;eaTop(null)}}
 window.eaOpenReader=function(title,txt,wc,C,A,i){closeReader();
  var r=document.createElement("section");r.id="ea-reader";
@@ -5747,26 +5741,10 @@ window.eaOpenReader=function(title,txt,wc,C,A,i){closeReader();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#ea-rail"))closeReader()},true);
 })();
 </script>
-<button id="eaTopBtn" type="button" aria-label="Về đầu trang (kéo để đổi vị trí)" title="Về đầu trang · kéo để di chuyển">↑</button>
-<script>(function(){
-var b=document.getElementById("eaTopBtn"),el=null,K="eaTopPos",lt=0,drag=null,moved=false,R=window.__R;
-function rd(){try{return JSON.parse((R?R.g.call(localStorage,K):localStorage.getItem(K))||"null")}catch(e){return null}}
-function wr(v){try{var j=JSON.stringify(v);R?R.s.call(localStorage,K,j):localStorage.setItem(K,j)}catch(e){}}
-function place(x,y){var w=b.offsetWidth||44,h=b.offsetHeight||44;x=Math.max(4,Math.min(x,innerWidth-w-4));y=Math.max(4,Math.min(y,innerHeight-h-4));
- b.style.setProperty("left",x+"px","important");b.style.setProperty("top",y+"px","important");b.style.setProperty("right","auto","important");b.style.setProperty("bottom","auto","important")}
-function restore(){var p=rd();if(p&&typeof p.x==="number"&&typeof p.y==="number")place(p.x*innerWidth,p.y*innerHeight)}
-function chk(){var t=el&&el.isConnected?el:null;b.classList.toggle("show",!!(t&&t.scrollTop>300))}
-function light(ms){b.classList.add("lit");clearTimeout(lt);lt=setTimeout(function(){b.classList.remove("lit")},ms||1800)}
-window.__eaTopSet=function(x){el=x||null;chk()};
-document.addEventListener("scroll",function(e){var t=e.target===document?document.scrollingElement:e.target;if(!t||t===b||t.id==="ea-rail"||!(t.clientHeight>=300))return;el=t;chk()},true);
-setInterval(function(){if(!document.hidden)chk()},1200);
-b.addEventListener("pointerdown",function(e){if(e.button>0)return;var r=b.getBoundingClientRect();drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top};moved=false;clearTimeout(lt);b.classList.add("lit");try{b.setPointerCapture(e.pointerId)}catch(x){}});
-b.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;if(!moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;moved=true;b.classList.add("drag");place(e.clientX-drag.dx,e.clientY-drag.dy);e.preventDefault()});
-function end(e){if(!drag||e.pointerId!==drag.id)return;var was=moved;drag=null;b.classList.remove("drag");if(was){var r=b.getBoundingClientRect();wr({x:r.left/innerWidth,y:r.top/innerHeight})}light(1800);try{b.releasePointerCapture(e.pointerId)}catch(x){}}
-b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
-b.addEventListener("click",function(e){if(moved){moved=false;e.preventDefault();e.stopPropagation();return}
- var t=el&&el.isConnected?el:document.scrollingElement;try{t.scrollTo({top:0,behavior:"smooth"})}catch(x){t.scrollTop=0}light(1600)});
-addEventListener("resize",restore);restore()})();</script>
+<button id="eaTopBtn" aria-label="Back to top">↑</button>
+<script>(function(){var b=document.getElementById("eaTopBtn"),el=null;
+document.addEventListener("scroll",function(e){var t=e.target===document?document.scrollingElement:e.target;if(!t||t.id==="ea-rail"||t.clientHeight<300)return;el=t;b.style.display=t.scrollTop>400?"block":"none"},true);
+b.onclick=function(){if(el)el.scrollTo({top:0,behavior:"smooth"});b.style.display="none"}})();</script>
 <style id="ea-fix-narrow">
 @media(max-width:640px){
  .tdy-chat{padding:4px 0!important;border-radius:22px!important}
@@ -5965,3 +5943,179 @@ var q;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;
 </body></html>
 <style id="ea-read-fix">button.ea-rd{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px;min-height:44px;min-width:128px;padding:10px 16px!important;line-height:1.2!important;white-space:nowrap;text-align:center;vertical-align:middle;box-sizing:border-box}button.ea-rd>*{margin:0!important;position:static!important;transform:none!important;line-height:1!important;vertical-align:middle}</style>
 <script id="ea-read-js">setInterval(function(){if(document.hidden)return;document.querySelectorAll("button:not(.ea-rd)").forEach(function(b){var t=b.textContent.replace(/[^A-Za-z ]/g,"").trim();if(/^(Read|Reading|Read aloud)$/.test(t)&&!b.querySelector("div,p,small,br"))b.classList.add("ea-rd")})},700);</script>
+<style id="ea-v71">
+/* ===== v71: 3 khung chat cùng kiểu Messenger (Teddy AI · Teddy Academy · Speaking) ===== */
+:root{--m71-w:760px;--m71-bg:#0e0b1c;--m71-bar:#120e24;--m71-line:#2b2547}
+
+/* ---------- 1) Teddy AI (.tdy-chat) toàn màn hình ---------- */
+html body .tdy-chat.mz-chat{width:min(100%,var(--m71-w))!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:var(--m71-bg)!important}
+html body .tdy-chat.mz-chat[style*="display: none"]{display:none!important}
+html body .tdy-chat.mz-chat>.tdy-h{flex:none!important;flex-wrap:nowrap!important;gap:10px!important;min-height:60px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px!important;margin:0!important;border-bottom:1px solid var(--m71-line)!important;background:var(--m71-bar)!important}
+html body .tdy-chat.mz-chat>.tdy-h .tdy-av{width:42px!important;height:42px!important;font-size:22px!important}
+html body .tdy-chat.mz-chat>.tdy-h>div:not(.tdy-av):not(.tdy-xp){flex:1 1 auto!important;min-width:0!important}
+html body .tdy-chat.mz-chat>.tdy-h b{font-size:17px!important;line-height:1.2!important}
+html body .tdy-chat.mz-chat>.tdy-h small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tdy-chat.mz-chat>.tdy-h .tdy-xp{flex:none!important;white-space:nowrap}
+/* thanh tab Teddy / Ghi chú / Video / Cài đặt: không bị ép xẹp nữa */
+html body .tdy-chat.mz-chat>.tdy-seg{flex:none!important;display:flex!important;gap:6px!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:6px 10px!important;overflow-x:auto!important;overflow-y:hidden!important;border-bottom:1px solid var(--m71-line)!important;background:transparent!important;scrollbar-width:none}
+html body .tdy-chat.mz-chat>.tdy-seg::-webkit-scrollbar{display:none}
+html body .tdy-chat.mz-chat>.tdy-seg>button{flex:1 0 auto!important;white-space:nowrap!important;padding:8px 12px!important;font-size:13px!important;border-radius:999px!important}
+/* vùng tin nhắn */
+html body .tdy-chat.mz-chat>.list{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;margin:0!important;padding:12px 12px 6px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body .tdy-chat.mz-chat>.tdy-lv,html body .tdy-chat.mz-chat>.tdy-q{display:none!important}
+html body .tdy-chat.mz-chat.mz-tools>.tdy-lv{display:flex!important;flex:none!important;flex-wrap:wrap;justify-content:center;gap:8px;margin:0!important;padding:6px 10px!important}
+/* bong bóng kiểu Messenger */
+html body .tdy-chat.mz-chat .bb{width:fit-content!important;max-width:min(80%,540px)!important;margin:4px 0!important;padding:9px 14px!important;font-size:16px!important;line-height:1.45!important;border-radius:20px 20px 20px 6px!important}
+html body .tdy-chat.mz-chat .bb.me{margin-left:auto!important;border-radius:20px 20px 6px 20px!important}
+html body .tdy-chat.mz-chat .bb .b,html body .tdy-chat.mz-chat .bb button{padding:5px 11px!important;font-size:12.5px!important;min-height:0!important}
+/* ô nhập: 1 hàng duy nhất  🎙  📎  [ nhập tin nhắn… ]  ➤ */
+html body .tdy-chat.mz-chat>.tdy-c{flex:none!important;display:block!important;margin:0!important;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px)!important;border-top:1px solid var(--m71-line)!important;background:var(--m71-bar)!important}
+html body .tdy-chat.mz-chat>.tdy-c>:not(.m71-iw){display:none!important}
+html body .tdy-chat.mz-chat.mz-tools>.tdy-c>.tdy-q{display:flex!important;flex-wrap:wrap;gap:8px;padding:8px 2px 0!important}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw{display:flex!important;flex-flow:row nowrap!important;align-items:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;width:100%}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>:not(.m71-mic):not(.m71-att):not(.m71-ta):not(.m71-send){display:none!important}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>button{display:grid!important;place-items:center;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:50%!important;border:0!important;background:#251f42!important;box-shadow:none!important;font-size:0!important;position:relative;transform:none!important}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>button::after{font-size:20px;line-height:1;content:none}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>.m71-mic::after{content:"🎙️"}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>.m71-att::after{content:"📎"}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>.m71-send{background:#f0c35b!important;color:#201600!important;padding:0!important;word-spacing:0!important}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>.m71-send::after{content:"➤"!important;color:#201600}
+html body .tdy-chat.mz-chat>.tdy-c>.m71-iw>textarea{flex:1 1 0!important;width:0!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:120px!important;margin:0!important;padding:11px 16px!important;border-radius:22px!important;font-size:16px!important;line-height:22px!important;resize:none!important;overflow:hidden}
+.m71-back{display:block;margin:10px auto 0;padding:10px 18px;border-radius:999px;border:1px solid #5b68c4;background:#ffffff12;color:inherit;font:700 14px system-ui,sans-serif;cursor:pointer}
+
+/* ---------- 2) Teddy Academy (#tz) ---------- */
+html body #tz{background:#07050f!important}
+html body #tz>*{width:min(100%,var(--m71-w))!important;align-self:center!important}
+html body #tz .tzh{flex:none!important;gap:10px!important;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px!important;border-bottom:1px solid var(--m71-line)!important;background:var(--m71-bar)!important}
+html body #tz .tzbody{background:var(--m71-bg)!important;padding:12px 12px 8px!important}
+html body #tz .tzb{width:fit-content!important;max-width:min(82%,540px)!important;margin:4px 0!important;padding:9px 14px!important;border-width:1px!important;border-radius:20px 20px 20px 6px!important;font-size:16px!important;line-height:1.45!important}
+html body #tz .tzb.me{margin-left:auto!important;border-radius:20px 20px 6px 20px!important}
+html body #tz #tzf{flex:none!important;background:var(--m71-bar)!important}
+html body #tz .tzin{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 10px!important;background:var(--m71-bar)!important;border-top:1px solid var(--m71-line)!important}
+html body #tz .tzin input{flex:1 1 0!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:0 16px!important;border-radius:22px!important;font-size:16px!important}
+html body #tz .tzin .tzbt{flex:0 0 44px!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center;font-size:18px!important}
+html body #tz .tznav{flex:none!important;padding:2px 6px calc(4px + env(safe-area-inset-bottom))!important;background:var(--m71-bar)!important;border-top:1px solid var(--m71-line)!important}
+html body #tz .tznav button{padding:3px 4px!important;font-size:10.5px!important}
+html body #tz .tznav b{font-size:18px!important}
+@media(min-width:800px){html body #tz .tzh,html body #tz .tzbody,html body #tz #tzf,html body #tz .tznav{border-left:1px solid var(--m71-line)!important;border-right:1px solid var(--m71-line)!important}}
+
+/* ---------- 3) Speaking chat (#spk) ---------- */
+html body #spk .m{width:fit-content!important;max-width:min(80%,540px)!important;margin:4px 0!important;padding:9px 14px!important;border-radius:20px 20px 20px 6px!important;line-height:1.45!important}
+html body #spk .me{margin-left:auto!important;border-radius:20px 20px 6px 20px!important}
+</style>
+<script id="ea-v71-js">
+(function(){
+if(window.__m71)return;window.__m71=1;
+var D=document,FILE=location.protocol==="file:";
+window.__EA_FILE=FILE;
+
+/* ===== A) Không nạp Puter khi mở bằng file:// (Puter không thể đăng nhập ở chế độ này) ===== */
+function isPuterScript(n){return !!n&&n.tagName==="SCRIPT"&&/js\.puter\.com/.test(n.src||"")}
+function denyScript(n){setTimeout(function(){try{n.onerror&&n.onerror(new Event("error"))}catch(e){}},0)}
+if(FILE){
+ ["append","prepend"].forEach(function(k){var o=Element.prototype[k];Element.prototype[k]=function(){var a=[].filter.call(arguments,function(n){if(isPuterScript(n)){denyScript(n);return false}return true});return o.apply(this,a)}});
+ var oc=Node.prototype.appendChild;Node.prototype.appendChild=function(n){if(isPuterScript(n)){denyScript(n);return n}return oc.call(this,n)};
+}
+/* không đọc to các thông báo lỗi bằng giọng nói */
+try{var sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){if(u&&/^\s*⚠️|file:\/\/|localhost:8765/.test(u.text||""))return;return sp(u)}}catch(e){}
+
+/* ===== B) Gọi AI Puter đúng cách ===== */
+function em(e){if(!e)return"";if(typeof e==="string")return e;return e.message||(e.error&&(e.error.message||e.error))||e.code||String(e)}
+function withT(p,ms){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error("quá thời gian chờ"))},ms);p.then(function(x){clearTimeout(t);ok(x)},function(e){clearTimeout(t);no(e)})})}
+var PL;
+function loadPuter(){
+ if(window.puter)return Promise.resolve();
+ return PL||(PL=new Promise(function(ok,no){var s=D.createElement("script");s.src="https://js.puter.com/v2/";s.onload=function(){ok()};s.onerror=function(){PL=null;no(new Error("không tải được js.puter.com (mạng, VPN hoặc adblock đang chặn)"))};D.head.appendChild(s)}));
+}
+async function puterChat71(msgs,onD,model){
+ if(FILE)throw new Error("file-protocol");
+ await loadPuter();
+ var P=window.puter;
+ try{if(P.auth&&P.auth.isSignedIn&&!P.auth.isSignedIn())await P.auth.signIn()}catch(e){throw new Error("chưa đăng nhập Puter (hãy cho phép cửa sổ popup rồi đăng nhập)")}
+ var arr=msgs.map(function(m){return{role:m.role,content:typeof m.content==="string"?m.content:JSON.stringify(m.content)}});
+ var cand=[model,"gpt-5-nano","gpt-4o-mini","gpt-4.1-nano",""].filter(function(x,i,a){return x!==undefined&&x!==null&&a.indexOf(x)===i});
+ var last;
+ for(var i=0;i<cand.length;i++){
+  try{
+   var r=await P.ai.chat(arr,cand[i]?{model:cand[i],stream:true}:{stream:true}),t="";
+   if(r&&r[Symbol.asyncIterator]){for await(var p of r){t+=(p&&(p.text||(p.message&&p.message.content)))||"";onD&&onD(t)}}
+   else{var c=r&&r.message&&r.message.content;t=typeof c==="string"?c:Array.isArray(c)?c.map(function(x){return x.text||""}).join(""):(typeof r==="string"?r:"")}
+   if(String(t).trim())return String(t).trim();
+   last=new Error("Puter trả về rỗng");
+  }catch(e){last=e;if(/sign|auth|login|401|permission/i.test(em(e)))throw e}
+ }
+ throw last||new Error("Puter lỗi")
+}
+window.puterChat=puterChat71;
+
+var MSG_FILE="⚠️ Puter không chạy khi mở file trực tiếp (địa chỉ bắt đầu bằng file:///). Cách sửa: để start-teddy.bat và serve.ps1 cùng thư mục với file HTML này, bấm đúp start-teddy.bat. Trang sẽ mở ở http://localhost:8765 và AI Puter chạy miễn phí (lần đầu Puter mời đăng nhập, hãy cho phép popup).";
+function msgHttp(err){return "⚠️ Chưa gọi được Puter AI"+(err?": "+err:"")+".\nKiểm tra: (1) khi cửa sổ Puter hiện ra, đăng nhập hoặc tạo tài khoản miễn phí (cho phép popup của trang này); (2) tắt adblock/VPN đang chặn js.puter.com; rồi nhắn lại cho Teddy."}
+
+var prev=window.aiChat,mine;
+var HOST=(location.hostname||"");
+var IN_CLAUDE=/claude|anthropic/i.test(HOST)||!!(window.claude&&window.claude.complete);
+async function claudeChat(msgs){
+ var sys=msgs.filter(function(m){return m.role==="system"}).map(function(m){return m.content}).join("\n");
+ var text=msgs.filter(function(m){return m.role!=="system"}).map(function(m){return m.role+": "+(typeof m.content==="string"?m.content:JSON.stringify(m.content))}).join("\n");
+ var p=sys+"\n\n"+text+"\nassistant:";
+ if(window.claude&&window.claude.complete)return String(await window.claude.complete(p));
+ var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:sys||undefined,messages:[{role:"user",content:text+"\nassistant:"}]})});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ var j=await r.json();return j.content.map(function(x){return x.text||""}).join("")
+}
+mine=async function(msgs,onD){
+ var err="";
+ msgs=(msgs||[]).filter(function(m){return !(m&&m.role==="assistant"&&/^\s*⚠️/.test(String(m.content)))});
+ var t;
+ if(IN_CLAUDE){try{t=await withT(claudeChat(msgs),45000);if(t&&t.trim()){onD&&onD(t.trim());return t.trim()}}catch(e){err=em(e)}}
+ if(!FILE&&!IN_CLAUDE){
+  try{t=await withT(puterChat71(msgs,onD),100000);if(t&&String(t).trim())return t}catch(e){err=em(e)}
+ }
+ var r="";
+ try{if(prev&&prev!==mine)r=await withT(Promise.resolve(prev.call(this,msgs,onD)),FILE?25000:40000)}catch(e){r=""}
+ if(r&&!/^\s*⚠️/.test(String(r)))return r;
+ if(!IN_CLAUDE){try{t=await withT(claudeChat(msgs),20000);if(t&&t.trim()){onD&&onD(t.trim());return t.trim()}}catch(e){}}
+ var m=IN_CLAUDE?"⚠️ Khung xem trước của claude.ai không cho gọi AI"+(err?" ("+err+")":"")+". Hãy đưa trang lên một địa chỉ https thật (Netlify Drop / GitHub Pages) rồi dùng Puter.":FILE?MSG_FILE:msgHttp(err);
+ onD&&onD(m);return m;
+};
+function claim(){if(window.aiChat!==mine){prev=window.aiChat;window.aiChat=mine}}
+claim();setInterval(claim,250);
+
+/* ===== C) Sửa bố cục khung Teddy AI (kiểu Messenger) ===== */
+function fixChat(c){
+ var kids=[].slice.call(c.children);
+ kids.forEach(function(x){x.classList.remove("mz-log")});
+ var list=kids.filter(function(x){return x.classList.contains("list")})[0];if(list){list.classList.add("mz-log");if(!list.dataset.m71){list.dataset.m71=1;list.scrollTop=list.scrollHeight}}
+ var comp=kids.filter(function(x){return x.classList.contains("tdy-c")})[0];if(!comp)return;
+ var iw=comp.firstElementChild;if(!iw)return;
+ iw.classList.add("m71-iw");
+ var send=null,btns=[];
+ [].forEach.call(iw.children,function(e){
+  e.classList.remove("m71-mic","m71-att","m71-ta","m71-send");
+  if(e.tagName==="TEXTAREA"){e.classList.add("m71-ta","mz-k")}
+  else if(e.classList.contains("tdy-mic")){e.classList.add("m71-mic","mz-k")}
+  else if(e.classList.contains("eaattb")){e.classList.add("m71-att","mz-k")}
+  else if(e.tagName==="BUTTON"){btns.push(e);if(e.classList.contains("on"))send=e}
+ });
+ if(!send&&btns.length)send=btns[btns.length-1];
+ if(send)send.classList.add("m71-send","mz-k");
+}
+function tick(){
+ var c=D.querySelector(".tdy-chat.mz-chat");
+ if(c){
+  fixChat(c);
+  if(c.style.display==="none"){var x=c.querySelector(".mz-x");if(x)x.click()}   /* chọn Ghi chú/Cài đặt → thoát toàn màn hình để thấy nội dung */
+ }
+ D.querySelectorAll(".tdy-more").forEach(function(m){
+  var b=m.previousElementSibling;
+  if(!b||!b.classList.contains("m71-back")){
+   b=D.createElement("button");b.type="button";b.className="m71-back";b.textContent="← Quay lại Teddy";
+   b.onclick=function(){var ch=D.querySelector(".tdy-chat"),s=ch&&ch.querySelector(".tdy-seg button");if(s)s.click()};
+   m.parentNode.insertBefore(b,m);
+  }
+  b.style.display=m.style.display==="none"?"none":"block";
+ });
+}
+setInterval(tick,400);tick();
+})();
+</script>
