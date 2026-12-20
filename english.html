@@ -34,7 +34,7 @@ var P=Storage.prototype;W.__R={g:P.getItem,s:P.setItem};P.getItem=function(k){re
 P.setItem=function(k,v){k=String(k);v=String(v);M.set(k,v);if(W.__mode==="vip")W.__dirty(k,v)};
 P.removeItem=function(k){M.delete(k);if(W.__mode==="vip")W.__dirty(k,null)};
 P.clear=function(){M.clear()};P.key=function(i){return Array.from(M.keys())[i]||null};
-try{Object.defineProperty(P,"length",{get:function(){return M.size}})}catch(e){}})();</script><script id="eapersist">(function(){var W=window,R=W.__R,M=W.__M;if(!R||!M)return;var KEY="eaPersist1",WL={"ea-chats":1,"ea-spk":1,"ea-nseen":1,ea66news2:1,ai:1,aikeys:1,theme:1,lang:1,i18n:1,eaCAIauto:1,tz42:1,xp:1,hn:1,hnw:1,hnm:1},st={};
+try{Object.defineProperty(P,"length",{get:function(){return M.size}})}catch(e){}})();</script><script id="eapersist">(function(){var W=window,R=W.__R,M=W.__M;if(!R||!M)return;var KEY="eaPersist1",WL={"ea-chats":1,"ea-spk":1,"ea-nseen":1,ea66news2:1,ai:1,aikeys:1,theme:1,lang:1,i18n:1,eaCAIauto:1,tz42:1,xp:1,la1:1,hn:1,hnw:1,hnm:1},st={};
 try{st=JSON.parse(R.g.call(localStorage,KEY)||"{}")}catch(e){st={}}
 for(var k in st){if(WL[k])M.set(k,st[k])}
 var P=Storage.prototype,si=P.setItem,ri=P.removeItem;
@@ -650,7 +650,7 @@ async function aiChat(msgs,onD){const ks=LS("aikeys",{}),act={p:ai.p,url:ai.url,
  throw new Error(nice(first[0],first[1]))}
 /* --- XP, chuỗi ngày, mục tiêu hằng ngày (kiểu Duolingo/Speak) --- */
 const todayS=()=>new Date().toISOString().slice(0,10),XP0=()=>LS("xp",{xp:0,days:{},streak:0,last:""});
-function xpShow(){const b=g("xpbar");if(!b)return;const x=XP0();b.textContent="🔥 "+x.streak+" day streak · ⭐ "+x.xp+" XP · Today’s goal "+Math.min(x.days[todayS()]||0,50)+"/50 XP"}
+function xpShow(){const b=g("xpbar");if(!b)return;const x=XP0();b.textContent="🔥 "+x.streak+" ngày liên tiếp · ⭐ "+x.xp+" XP · Mục tiêu hôm nay "+Math.min(x.days[todayS()]||0,50)+"/50 XP"}
 function xpAdd(n){const x=XP0(),t=todayS();if(x.last!==t){x.streak=x.last===new Date(Date.now()-864e5).toISOString().slice(0,10)?x.streak+1:1;x.last=t}x.xp+=n;x.days[t]=(x.days[t]||0)+n;SV("xp",x);xpShow();dispatchEvent(new CustomEvent("ea-xp",{detail:n}))}
 const goTab=k=>{tab=k;render()};
 /* --- Dịch song ngữ từng câu, giải thích ngữ pháp, soát lại bản dịch, sửa lỗi Anh→Anh có giải thích --- */
@@ -805,7 +805,7 @@ async function localBrain(t){const s=t.trim(),m=s.match(/^(?:dịch|translate)\s
  if(/^(hi|hello|hey|xin chào|chào|alo)\b/i.test(s))return "Chào "+(prof.name||"bạn")+"! 😊 Hôm nay bạn muốn luyện nói, nghe hay chơi game?";
  return await liteTutor(s)}
 /* 1.200 game: 10 dạng × 120 lượt, mỗi game một câu/từ khác nhau */
-const GK=[["Nghe","🎧 Nghe & chọn nghĩa"],["Nghe","✍️ Nghe & gõ lại"],["Đọc","📘 Đọc câu → chọn nghĩa"],["Đọc","📗 Từ vựng: nghĩa → từ"],["Đọc","🧩 Điền từ còn thiếu"],["Viết","🔀 Xếp câu"],["Viết","⌨️ Dịch Việt → Anh"],["Nói","🎤 Đọc theo câu mẫu"],["Nói","🗣 Nghe nghĩa, nói tiếng Anh"],["Đoán","💬 Guess the next sentence"]];
+const GK=[["Nghe","🎧 Nghe & chọn nghĩa"],["Nghe","✍️ Nghe & gõ lại"],["Đọc","📘 Đọc câu → chọn nghĩa"],["Đọc","📗 Từ vựng: nghĩa → từ"],["Đọc","🧩 Điền từ còn thiếu"],["Viết","🔀 Xếp câu"],["Viết","⌨️ Dịch Việt → Anh"],["Nói","🎤 Đọc theo câu mẫu"],["Nói","🗣 Nghe nghĩa, nói tiếng Anh"],["Đoán","💬 Đoán câu tiếp theo"]];
 let GP=null;const gdata=()=>GP=GP||{S:D.concat(custom).filter(x=>{const n=x[0].trim().split(/\s+/).length;return n>=4&&n<=16}),W:VOCAB.concat(D.filter(x=>x[0].trim().split(/\s+/).length<=3)).filter(x=>x[0]&&x[1]&&!/[^A-Za-z'’ .,!?-]/.test(x[0])),L:DLG.filter(d=>d.l.length>=3)};
 const seed=n=>()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function mkGame(g){const d=gdata(),ty=(g-1)%10,k=Math.floor((g-1)/10),R=seed(g*7919),sh=a=>a.map(x=>[R(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),pk=a=>a[(k*97+ty*131)%a.length],
@@ -821,7 +821,7 @@ function mkGame(g){const d=gdata(),ty=(g-1)%10,k=Math.floor((g-1)/10),R=seed(g*7
  else if(ty===8){G.q="Nói câu tiếng Anh có nghĩa: "+s[1];G.target=s[0];G.spk=1;G.hide=1}
  else{const i=1+Math.floor(R()*(L.l.length-1));G.ctx=L.l.slice(0,i);G.q="Hội thoại “"+L.t+"”: câu nào đáp lại tiếp theo?";G.ans=L.l[i][0];G.vi=L.l[i][1];G.opts=sh([G.ans,...more(d.L.flatMap(x=>x.l.map(y=>y[0])),G.ans,3)])}
  return G}
-function gshow(box,g){halt(1);const G=mkGame(g),[sk,tag]=GK[(g-1)%10],st=LS("g1k",{d:{},xp:0}),res=$("div",{cls:"res"}),ptxt=()=>"Completed "+Object.keys(st.d).length+" / 1200 games · "+st.xp+" XP",prog=$("div",{cls:"res",textContent:ptxt()}),
+function gshow(box,g){halt(1);const G=mkGame(g),[sk,tag]=GK[(g-1)%10],st=LS("g1k",{d:{},xp:0}),res=$("div",{cls:"res"}),ptxt=()=>"Hoàn thành "+Object.keys(st.d).length+" / 1200 game · "+st.xp+" XP",prog=$("div",{cls:"res",textContent:ptxt()}),
  done=(ok,xp)=>{if(ok&&!st.d[g]){st.d[g]=1;st.xp+=xp||10;SV("g1k",st);prog.textContent=ptxt()}};
  const el=[$("b",{textContent:"Game #"+g+" · "+tag+" · "+sk+(st.d[g]?" ✅":"")}),prog];
  if(G.ctx)el.push(...G.ctx.map(l=>$("div",{cls:"res",textContent:"• "+l[0]+"  ("+l[1]+")"})));
@@ -838,7 +838,7 @@ function gshow(box,g){halt(1);const G=mkGame(g),[sk,tag]=GK[(g-1)%10],st=LS("g1k
 let gN=LS("g1kn",1),gF="";
 function g1kTab(v){const box=$("div",{cls:"list",style:"padding:14px"}),okF=n=>!gF||GK[(n-1)%10][0]===gF,go=n=>{gN=Math.min(1200,Math.max(1,n|0||1));inp.value=gN;SV("g1kn",gN);gshow(box,gN)},
  step=d=>{let n=gN;for(let i=0;i<1200;i++){n=(n-1+d+1200)%1200+1;if(okF(n))break}go(n)},inp=$("input",{type:"number",min:1,max:1200,value:gN,style:"width:90px",onchange:()=>go(+inp.value)});
- v.append($("div",{cls:"res",textContent:"1,200 games for listening, speaking, reading, writing and guessing dialogues. Each game uses a different sentence or word, and correct answers earn XP."}),
+ v.append($("div",{cls:"res",textContent:"1.200 game nghe, nói, đọc, viết và đoán hội thoại. Mỗi game dùng một câu hoặc từ khác nhau, làm đúng được XP."}),
   $("div",{cls:"bt"},["","Nghe","Nói","Đọc","Viết","Đoán"].map(f=>$("button",{cls:"b",textContent:f||"Tất cả",onclick:()=>{gF=f;okF(gN)?go(gN):step(1)}}))),
   $("div",{cls:"row"},$("button",{cls:"b",textContent:"◀",onclick:()=>step(-1)}),inp,$("button",{cls:"b",textContent:"▶",onclick:()=>step(1)}),$("button",{cls:"b",textContent:"🎲",onclick:()=>go(1+Math.floor(Math.random()*1200))}),
    $("button",{cls:"b",textContent:"⏭ Chưa làm",onclick:()=>{const d=LS("g1k",{d:{}}).d;for(let i=1;i<=1200;i++){const n=(gN+i-1)%1200+1;if(!d[n]&&okF(n)){go(n);return}}}})),box);go(gN)}
@@ -1195,7 +1195,7 @@ function wrongTab(v){const list=$("div"),cnt=$("span",{cls:"cnt"}),sel=$("select
    else{const inp=$("input",{placeholder:"Gõ lại câu đúng…",style:"width:100%"});area.append(inp,$("button",{cls:"b on",textContent:"Kiểm tra",onclick:()=>{const p=Math.round(sim(norm(inp.value).join(" "),norm(x.ans).join(" "))*100);if(p>=90){toast("Đã thuộc ✓ — xóa khỏi sổ");rm(x)}else{score(x.ans,inp.value,out,"Bạn gõ")}}}))}};
   return $("div",{cls:"it"},$("div",{cls:"res",textContent:WL[x.k]+" · sai "+x.n+" lần · "+new Date(x.t).toLocaleDateString("vi-VN")}),$("div",{cls:"en",textContent:x.q||""}),x.ctx?$("div",{cls:"res",textContent:x.ctx}):"",$("div",{cls:"res no",textContent:"❌ Bạn: "+(x.user||"")}),$("div",{cls:"res ok",textContent:"✅ Đúng: "+x.ans}),x.msg?$("div",{cls:"res",style:"white-space:pre-wrap",textContent:x.msg}):"",
    $("div",{cls:"bt"},$("button",{cls:"b",textContent:"🔊",onclick:()=>say(x.ans)}),$("button",{cls:"b",textContent:"🔁 Làm lại",onclick:retry}),$("button",{cls:"b",textContent:"🗑 Xóa",onclick:()=>rm(x)})),area,out)},
- draw=()=>{const a=WR().filter(x=>!sel.value||x.k===sel.value);cnt.textContent=a.length+" saved mistakes";list.replaceChildren(...(a.length?a.map(row):[$("div",{cls:"res",textContent:"No mistakes yet. Sentences you get wrong in games, retyping, sentence order and grammar are kept here until you get them right."})]))};
+ draw=()=>{const a=WR().filter(x=>!sel.value||x.k===sel.value);cnt.textContent=a.length+" câu sai đang giữ";list.replaceChildren(...(a.length?a.map(row):[$("div",{cls:"res",textContent:"Chưa có lỗi nào. Câu làm sai trong game, gõ lại, xếp câu, sửa ngữ pháp sẽ được giữ ở đây cho đến khi bạn làm đúng lại."})]))};
  window.__wref=draw;v.append($("div",{cls:"row"},sel,cnt),list);draw()}
 /* từ loại */
 const POSM={"danh từ":"n","noun":"n","động từ":"v","verb":"v","tính từ":"adj","adjective":"adj","trạng từ":"adv","adverb":"adv","giới từ":"prep","preposition":"prep","liên từ":"conj","conjunction":"conj","đại từ":"pron","pronoun":"pron","mạo từ":"det","determiner":"det","thán từ":"interj","interjection":"interj"};
@@ -2419,7 +2419,7 @@ const home=v=>{
  elsa.append($("button",{cls:"cta2",textContent:"🎙 Luyện ngay",onclick:()=>goTab("pron")}));
  const ted=H("hc",'<h3>🤖 Teddy AI — Trợ lý tiếng Anh</h3><small>Hỏi bất cứ điều gì, Teddy sửa lỗi và giải thích bằng tiếng Việt</small><div style="display:flex;align-items:center;gap:14px;margin:14px 0"><div style="font-size:70px">🧸</div><div style="background:var(--card2);border-radius:18px;padding:12px 16px;font-weight:600">How can I help you?</div></div>');
  ted.append($("button",{cls:"cta2",textContent:"💬 Trò chuyện ngay",onclick:()=>goTab("bot")}));
- const skc=H("hc",'<h3>Học theo kỹ năng</h3><small>Each skill has 260 graded exercises</small>');
+ const skc=H("hc",'<h3>Học theo kỹ năng</h3><small>Mỗi kỹ năng có 260 bài luyện, có chấm đúng sai</small>');
  const sk=$("div",{cls:"sk"},...[["L","🎧","Nghe","#2f7cf6"],["S","🎙","Nói","#22b573"],["R","📖","Đọc","#f08a2c"],["W","✏️","Viết","#8d52f0"]].map(([k,i,n,col])=>$("button",{style:"background:"+col,onclick:()=>goSk(k)},$("span",{textContent:i}),n,$("small",{textContent:sp[k]+"/260 bài"}))));skc.append(sk);
  const cv=H("hc",'<h3>💬 Hội thoại thực tế</h3><small>1.000 hội thoại có dịch tiếng Việt</small><div style="margin:12px 0;line-height:1.9">✅ Nghe từng câu<br>✅ Bản dịch tiếng Việt<br>✅ Luyện nói theo</div>');cv.append($("button",{cls:"cta",textContent:"Khám phá ngay →",onclick:()=>goTab("d1k")}));
  const done=dc.d===t,ok=td>=DCG;
@@ -2651,7 +2651,7 @@ if(!vip){b.append(el("button",{className:"gs",textContent:"Khách – thoát (kh
 b.append(el("button",{onclick:profile,style:"display:flex;gap:6px;align-items:center;padding:4px 12px 4px 4px"},av(P,28),P.role==="vip"?"👑 "+P.name:P.name),el("button",{textContent:"🗄 Tài liệu",onclick:()=>window.__openStore&&window.__openStore()}),el("button",{textContent:"🔐 Kho",onclick:vault}),el("button",{className:"gs",textContent:"Lưu & thoát",onclick:()=>flush().then(()=>location.reload())}))}
 function profile(){const o=el("div",{className:"ov",id:"vault"}),pn=el("div",{className:"pn"});o.append(pn);document.body.append(o);let nm,op,np;
 const draw=()=>{pn.replaceChildren(el("h3",{textContent:"👤 Hồ sơ của bạn"}),el("div",{className:"bt"},av(P,72),el("div",{},el("b",{textContent:P.name}),el("div",{className:"res",textContent:"ID: "+P.id+" · "+(P.role==="vip"?"👑 VIP member":"Member")}))),
-el("div",{className:"res",style:"margin:10px 0",textContent:(()=>{try{const x=XP0();return "🔥 "+x.streak+" day streak · ⭐ "+x.xp+" XP"}catch(e){return ""}})()}),el("div",{className:"bt"},el("button",{className:"b",textContent:"🗄 Mở kho tài liệu",onclick:()=>{o.remove();window.__openStore&&window.__openStore()}}),P.av?el("button",{className:"b",textContent:"🗑 Xóa ảnh đại diện",onclick:async()=>{P.av="";await save();renderBar(1);draw()}}):""),nm=el("input",{value:P.name,placeholder:"Tên hiển thị",style:"margin-top:10px"}),
+el("div",{className:"res",style:"margin:10px 0",textContent:(()=>{try{const x=XP0();return "🔥 "+x.streak+" ngày liên tiếp · ⭐ "+x.xp+" XP"}catch(e){return ""}})()}),el("div",{className:"bt"},el("button",{className:"b",textContent:"🗄 Mở kho tài liệu",onclick:()=>{o.remove();window.__openStore&&window.__openStore()}}),P.av?el("button",{className:"b",textContent:"🗑 Xóa ảnh đại diện",onclick:async()=>{P.av="";await save();renderBar(1);draw()}}):""),nm=el("input",{value:P.name,placeholder:"Tên hiển thị",style:"margin-top:10px"}),
 el("div",{className:"bt",style:"margin:8px 0"},el("button",{className:"b",textContent:"💾 Lưu tên",onclick:async()=>{P.name=nm.value.trim()||P.id;await save();renderBar(1);draw()}}),el("label",{className:"b",textContent:"🖼 Đổi ảnh đại diện"},el("input",{type:"file",accept:"image/*",hidden:true,onchange:async e=>{const a=e.target.files[0]&&await avData(e.target.files[0]);if(a){P.av=a;try{await save()}catch(x){toast("Không lưu được ảnh: bộ nhớ trình duyệt đã đầy.");return}renderBar(1);draw();toast("Đã cập nhật ảnh đại diện ✔")}else toast("Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG.")}}))),
 op=el("input",{type:"password",placeholder:"Mật khẩu hiện tại"}),np=el("input",{type:"password",placeholder:"Mật khẩu mới (≥6 ký tự)"}),
 el("div",{className:"bt",style:"margin-top:8px"},el("button",{className:"b",textContent:"🔑 Đổi mật khẩu",onclick:async()=>{if(np.value.length<6||await dk(P.id,op.value,P.salt)!==P.h)return toast("Sai mật khẩu cũ hoặc mật khẩu mới quá ngắn");const s=rs();P.salt=s;P.h=await dk(P.id,np.value,s);await save();toast("Đã đổi mật khẩu ✔");draw()}}),el("button",{className:"b",textContent:"Đóng",onclick:()=>o.remove()})))};draw()}
@@ -5769,7 +5769,7 @@ var w=window.EAW=window.EAW||{};for(var k in more){w[k]=(w[k]||[]).concat(more[k
 setInterval(function(){var W=innerWidth,H=innerHeight,e=document.elementFromPoint(W*.7,H*.7),open=false;
  while(e&&e!==document.body){var c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.position==="fixed"&&r.width>W*.75&&r.top>H*.1&&r.height>H*.3){open=true;break}e=e.parentElement}
  document.body.classList.toggle("ea19-sheet",open);
- if(window.self!==window.top||!(window.SpeechRecognition||window.webkitSpeechRecognition))document.querySelectorAll("#ea-rail button,.ea-c,button").forEach(function(b){if(/Speaking Chat/.test(b.textContent)&&b.textContent.length<30)b.style.setProperty("display","none","important")})},600);
+ if(false)document.querySelectorAll("#ea-rail button,.ea-c,button").forEach(function(b){if(/Speaking Chat/.test(b.textContent)&&b.textContent.length<30)b.style.setProperty("display","none","important")})},600);
 </script>
 <style id="ea-v57b-css">
 #ea-reader{position:fixed;inset:0 0 0 var(--rail,0px);z-index:9350;overflow-y:auto;padding:0 18px 90px;background:var(--bg,#0d1030);color:var(--tx,#fff)}
@@ -6051,7 +6051,7 @@ function render(){
  var P=$("#ea-academy");if(!P)return;var open=[].map.call(P.querySelectorAll("details[open]"),function(x){return x.dataset.id});
  var done=S.days[today()]||[],cur=STAGES.filter(function(x){return x.id===S.lvl})[0],dow=(new Date().getDay()+6)%7;
  var all=0,tot=0;STAGES.forEach(function(st){st.ms.forEach(function(_,i){tot++;if(S.ms[st.id+"-"+i])all++})});
- var h='<div class="aw"><h2>🎓 Live Academy</h2><p>Your roadmap from beginner to fluent English (A1 to C2). Pick your level, follow the daily live session and tick each milestone.</p>';
+ var h='<div class="aw"><h2>🎓 Study Roadmap</h2><p>Your roadmap from beginner to fluent English (A1 to C2). Pick your level, follow the daily live session and tick each milestone.</p>';
  h+='<div class="ac"><h3>Your starting level</h3><div class="lv" role="group" aria-label="Level">'+STAGES.map(function(st){return'<button data-lv="'+st.id+'" class="'+(st.id===S.lvl?"on":"")+'" aria-pressed="'+(st.id===S.lvl)+'">'+st.id+'</button>'}).join("")+'</div><div class="bar"><i style="width:'+Math.round(all/tot*100)+'%"></i></div><small>'+all+' of '+tot+' milestones complete · 🔥 '+streak()+'-day session streak</small></div>';
  h+='<div class="ac"><h3>Live session today · 30 minutes</h3><p>'+cur.id+' '+cur.name+': '+cur.goal+'</p>';
  if(run){h+='<div class="tm" aria-live="polite">'+fmt(run.left)+'</div>'}
@@ -6076,13 +6076,92 @@ function mount(){
   if(t.dataset.act==="next")return finish();
   if(t.dataset.act==="stop")return stop()});
  P.addEventListener("change",function(e){var k=e.target.dataset.ms;if(k){S.ms[k]=e.target.checked;save();render()}});
- var n=0,iv=setInterval(function(){var rail=$("#ea-rail");if(rail&&!$('#ea-rail [data-v="academy"]')){var b=document.createElement("button");b.className="it";b.dataset.v="academy";b.setAttribute("style","--g:linear-gradient(135deg,#ffd35c,#ff6a3d);--s:#ffd35c");b.innerHTML="<i>🎓</i><span>Live Academy</span>";var a=$('#ea-rail [data-v="plan"]');a?a.after(b):rail.appendChild(b);clearInterval(iv)}if(++n>80)clearInterval(iv)},250);
+ var n=0,iv=setInterval(function(){var rail=$("#ea-rail");if(rail&&!$('#ea-rail [data-v="academy"]')){var b=document.createElement("button");b.className="it";b.dataset.v="academy";b.setAttribute("style","--g:linear-gradient(135deg,#ffd35c,#ff6a3d);--s:#ffd35c");b.innerHTML="<i>🎓</i><span>Study Roadmap</span>";var a=$('#ea-rail [data-v="plan"]');a?a.after(b):rail.appendChild(b);clearInterval(iv)}if(++n>80)clearInterval(iv)},250);
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ea-rail [data-v]");if(!b)return;if(b.dataset.v==="academy"){e.stopImmediatePropagation();e.preventDefault();open()}else close()},true)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 window.eaAcademyOpen=open;
 })();
 </script>
 
+<script id="ea-en-only">(function(){var T={"Trang chủ": "Home", "Luyện phát âm": "Pronunciation", "Hội thoại thực tế": "Real Dialogues", "Từ vựng": "Vocabulary", "4 kỹ năng": "4 Skills", "Thành tích": "Achievements", "Cài đặt": "Settings", "Tất cả": "All", "Học": "Learn", "Đọc hiểu": "Reading", "Truyện ngắn": "Short stories", "Luyện tập": "Practice", "Phát âm": "Pronunciation", "Luyện theo câu": "Sentence practice", "Video hội thoại": "Dialogue videos", "Cuộn video": "Video reel", "Dịch": "Translate", "Viết & sửa lỗi": "Writing & corrections", "Kết nối AI": "Connect AI", "Luyện thi": "Exam prep", "Tiến độ": "Progress", "Xếp hạng": "Leaderboard", "Sổ lỗi sai": "Mistakes", "Đã lưu": "Saved", "Kế hoạch học": "Study plan", "Hệ thống": "System", "Sao lưu & khôi phục": "Backup & restore", "Kho tài liệu": "Documents", "Tài khoản": "Account", "Nói": "Speaking", "Đọc": "Reading", "Viết": "Writing", "Xin chào": "Hello", "Cấp độ": "Level", "Tổng XP": "Total XP", "Mục tiêu CEFR": "CEFR goal", "Mục tiêu hôm nay": "Today's goal", "Câu cần ôn lại": "Sentences to review", "trong sổ lỗi sai": "in your mistakes list", "🔥 Chuỗi ngày học": "🔥 Study streak", "ngày": "days", "🎙 Luyện phát âm": "🎙 Pronunciation practice", "🎙 Luyện ngay": "🎙 Practice now", "💬 Trò chuyện ngay": "💬 Chat now", "Khám phá ngay →": "Explore now →", "Thử thách hôm nay": "Today's challenge", "✔ Đã nhận thưởng": "✔ Reward claimed", "🎁 Nhận +20 XP": "🎁 Claim +20 XP", "Chưa đủ XP": "Not enough XP", "Sao lưu ngay": "Back up now", "⚙️ Cài đặt": "⚙️ Settings", "Giao diện": "Theme", "☀️ Sáng": "☀️ Light", "🌙 Tối": "🌙 Dark", "🖥 Theo máy": "🖥 System", "Tất cả tính năng": "All features", "← Về trang chính": "← Back to home", "Tốc độ đọc": "Reading speed", "Học viên": "Learner", "🤖 Teddy AI — Trợ lý tiếng Anh": "🤖 Teddy AI — English assistant", "Hỏi bất cứ điều gì, Teddy sửa lỗi và giải thích bằng tiếng Việt": "Ask anything — Teddy corrects mistakes and explains in English", "1.000 hội thoại có dịch tiếng Việt": "1,000 real-life dialogues", "✅ Nghe từng câu": "✅ Listen sentence by sentence", "✅ Bản dịch tiếng Việt": "✅ Clear explanations", "✅ Luyện nói theo": "✅ Speak along", "Mỗi kỹ năng có 260 bài luyện, có chấm đúng sai": "260 exercises per skill, auto-graded", "Học theo kỹ năng": "Learn by skill", "/260 bài": "/260 exercises", "✅ Tôi đọc xong": "✅ I finished reading", "🔊 Nghe cả bài": "🔊 Listen to all", "🐢 Nghe chậm": "🐢 Listen slowly", "✨ AI viết bài mới": "✨ AI writes a new text", "📋 Đọc bài của tôi": "📋 My texts", "Bài của tôi": "My texts", "✅ Đúng": "✅ Correct", "⬆ Tải lên": "⬆ Upload", "🗄 Kho hình ảnh & tài liệu": "🗄 Images & documents", "🖼 Hình ảnh": "🖼 Images", "📄 Tài liệu": "📄 Documents", "📎 Khác": "📎 Other", "Ghi âm": "Record", "Lịch sử luyện nói": "Speaking history", "Chọn câu để luyện": "Choose a sentence", "Từ cần luyện thêm": "Words to practice", "Lưu & thoát": "Save & exit", "🗄 Tài liệu": "🗄 Documents", "📝 Ghi chú": "📝 Notes", "⏹ Dừng": "⏹ Stop", "🗑 Xóa chat": "🗑 Clear chat", "Gia sư tiếng Anh AI": "AI English tutor", "● AI sẵn sàng": "● AI ready", "● Chưa kết nối AI · bấm để cài": "● AI not connected · tap to set up", "● Đang kiểm tra AI…": "● Checking AI…", "👤 Hồ sơ của bạn": "👤 Your profile", "Mật khẩu": "Password", "Mật khẩu hiện tại": "Current password", "Đã đổi mật khẩu ✔": "Password changed ✔", "ID (số điện thoại hoặc tên)": "ID (phone number or name)", "Khách – thoát (không lưu)": "Guest – exit (not saved)", "Tạo bản sao lưu": "Create backup", "Không nhắc": "No reminders", "Mỗi 7 ngày": "Every 7 days", "Mỗi 14 ngày": "Every 14 days", "Mỗi 30 ngày": "Every 30 days", "✕ Đóng": "✕ Close", "🔄 Kiểm tra mạng": "🔄 Check connection", "➕ Thêm vào cuộn": "➕ Add to reel", "🔀 Trộn": "🔀 Shuffle", "▶ Bấm để xem": "▶ Tap to watch", "Đang tìm video có phụ đề…": "Finding videos with subtitles…", "Đang viết bài…": "Writing…", "Đang đồng bộ…": "Syncing…", "Chưa có ai trên bảng.": "Nobody on the board yet.", "Tìm tính năng hoặc tra từ… (Enter)": "Search features or look up a word… (Enter)", "Ghi chép mới…": "New note…", "Tìm theo tên tệp…": "Search by file name…", "Lưu & kết nối": "Save & connect", "Lưu ý": "Note"},V=/[àáảãạâăđêôơưèéìíòóùúỳýÀ-ỹ]/;function fix(n){if(n.nodeType==3){var t=n.nodeValue,k=t.trim();if(k&&V.test(k)&&T[k]){n.nodeValue=t.replace(k,T[k])}return}if(n.nodeType!=1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName))return;['placeholder','title','aria-label'].forEach(function(a){var v=n.getAttribute&&n.getAttribute(a);if(v&&T[v.trim()])n.setAttribute(a,T[v.trim()])});for(var c=n.firstChild;c;c=c.nextSibling)fix(c)}var tm=0;function run(){tm=0;try{fix(document.body)}catch(e){}}new MutationObserver(function(){if(!tm)tm=setTimeout(run,200)}).observe(document.body,{childList:true,subtree:true,characterData:true});run();})();</script>
+<style id="vp-css">
+#mvRoot{--c:#141838;--c2:#1b2050;--bd:#2a3170;--t:#f4f6ff;--m:#a3abd6;position:fixed;inset:0;z-index:9450;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(700px 480px at 15% -5%,#ff3b5c38,transparent 70%),#0b0d24;color:var(--t);font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom))}
+html[data-theme=light] #mvRoot{--c:#fff;--c2:#f2f4ff;--bd:#d9ddf5;--t:#171a3a;--m:#667099;background:#eef0fb}
+#mvRoot.on{display:block}#mvRoot *{box-sizing:border-box}.mv-w{max-width:1000px;margin:auto}
+.mv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mv-sp{flex:1}.mv-m{color:var(--m);font-size:13px}
+.mv-btn{border:0;border-radius:14px;padding:11px 18px;font:800 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(90deg,#ff3b5c,#ff8a3d);cursor:pointer;text-decoration:none;display:inline-block}
+.mv-btn.g{background:var(--c2);border:1px solid var(--bd);color:var(--t)}
+.mv-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:14px}
+.mv-card{background:linear-gradient(160deg,var(--c),var(--c2));border:1px solid var(--bd);border-radius:20px;padding:14px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.mv-card:hover{border-color:#ff8a8a}.mv-poster{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:10px}
+.mv-card b{display:block;font-size:17px}.mv-imdb{display:inline-block;background:#f5c518;color:#111;border-radius:6px;padding:1px 7px;font-weight:900;font-size:12px;margin-right:6px}
+.mv-box{background:linear-gradient(160deg,var(--c),var(--c2));border:1px solid var(--bd);border-radius:20px;padding:14px;margin:12px 0}
+.mv-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.mv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vp-lock{opacity:.7}.vp-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b1530;color:#ffe9b0;border:1px solid #ffd978;border-radius:14px;padding:12px 18px;z-index:2147483200;max-width:90vw;font:700 14px/1.4 sans-serif;box-shadow:0 12px 30px #0008}
+</style>
+<script id="vp-js">
+(function(){
+if(window.__vp)return;window.__vp=1;
+var D=document;
+function isVip(){return window.__mode==="vip"}
+function toast(t){var o=D.querySelector(".vp-toast");o&&o.remove();var e=D.createElement("div");e.className="vp-toast";e.textContent=t;D.body.appendChild(e);setTimeout(function(){e.remove()},3600)}
+var MSG="👑 Live Academy, Speaking Chat and Movie Theater are VIP-only. Please sign in with a VIP account.";
+function isSpk(b){return b&&b.textContent&&/Speaking Chat/.test(b.textContent)&&b.textContent.length<40}
+window.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest&&e.target.closest("button,[data-la],[data-v],[data-mv],.ea-c");
+ if(!t)return;
+ var gated=t.hasAttribute("data-la")||t.hasAttribute("data-mv")||t.getAttribute("data-v")==="academy"||isSpk(t)||(t.classList.contains("ea-c")&&isSpk(t));
+ if(!gated)return;
+ if(!isVip()){e.preventDefault();e.stopImmediatePropagation();toast(MSG);return}
+ if(t.hasAttribute("data-mv")){e.preventDefault();e.stopImmediatePropagation();openMV()}
+},true);
+/* ---------- Movie Theater ---------- */
+var F=[
+ {id:"kid",t:"The Kid",y:1921,d:"Charlie Chaplin",r:"8.2",g:"Comedy · Drama",e:"👦",c:"#3a4cff",a:"Brzdac1921",s:"The Kid Chaplin 1921",x:"A tramp raises an abandoned child until the authorities step in."},
+ {id:"gold",t:"The Gold Rush",y:1925,d:"Charlie Chaplin",r:"8.1",g:"Comedy · Adventure",e:"⛏️",c:"#b8860b",s:"The Gold Rush Chaplin 1925",x:"The Tramp joins the Klondike gold rush and dines on a boiled shoe."},
+ {id:"sherlock",t:"Sherlock Jr.",y:1924,d:"Buster Keaton",r:"8.2",g:"Comedy · Fantasy",e:"🎞️",c:"#7a3df0",s:"Sherlock Jr. Buster Keaton 1924",x:"A projectionist dreams himself into the movie he is screening."},
+ {id:"general",t:"The General",y:1926,d:"Buster Keaton",r:"8.1",g:"Action · Comedy",e:"🚂",c:"#2e8b57",s:"The General Buster Keaton 1926",x:"A train engineer chases the Union raiders who stole his locomotive."},
+ {id:"safety",t:"Safety Last!",y:1923,d:"Harold Lloyd",r:"8.1",g:"Comedy · Thriller",e:"🕰️",c:"#e0742a",s:"Safety Last Harold Lloyd 1923",x:"A shop clerk climbs a skyscraper in the most famous clock gag ever."},
+ {id:"circus",t:"The Circus",y:1928,d:"Charlie Chaplin",r:"8.1",g:"Comedy",e:"🎪",c:"#d6336c",s:"The Circus Chaplin 1928",x:"The Tramp becomes the star of a struggling circus by accident."},
+ {id:"steamboat",t:"Steamboat Bill, Jr.",y:1928,d:"Buster Keaton",r:"8.0",g:"Comedy · Action",e:"⛵",c:"#1c7ed6",s:"Steamboat Bill Jr. Keaton 1928",x:"A college boy meets his riverboat-captain father during a cyclone."},
+ {id:"sunrise",t:"Sunrise: A Song of Two Humans",y:1927,d:"F. W. Murnau",r:"8.1",g:"Drama · Romance",e:"🌅",c:"#c2255c",s:"Sunrise A Song of Two Humans Murnau 1927",x:"A farmer is tempted to harm his wife, then tries to win her back."}
+];
+var root=D.createElement("div");root.id="mvRoot";root.setAttribute("translate","no");D.body.appendChild(root);
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function home(){
+ var h='<div class="mv-w"><div class="mv-row"><button class="mv-btn g" data-a="close">← Back</button><span class="mv-sp"></span><span class="mv-m">👑 VIP</span></div>'
+ +'<h1 style="margin:14px 0 4px;font-size:30px">🎬 Movie Theater</h1><p class="mv-m" style="font-size:14px">8 classic American feature films rated about 8.0 or higher on IMDb. All are in the US public domain, so they stream legally. Silent films show their <b>English intertitles</b> on screen, which makes them great reading and vocabulary practice.</p><div class="mv-grid">';
+ F.forEach(function(f){h+='<button class="mv-card" data-a="play" data-i="'+f.id+'"><div class="mv-poster" style="background:linear-gradient(135deg,'+f.c+'cc,#0b0d24)">'+f.e+'</div><b>'+esc(f.t)+'</b><div class="mv-m" style="margin:4px 0"><span class="mv-imdb">IMDb ≈'+f.r+'</span>'+f.y+' · '+esc(f.d)+'</div><div class="mv-m">'+esc(f.g)+'</div></button>'});
+ root.innerHTML=h+'</div><p class="mv-m" style="margin-top:16px">Ratings are approximate and can change. Modern Hollywood films are under copyright, so they cannot be streamed here.</p></div>';root.scrollTop=0}
+function player(f,id){
+ var src=id?'https://archive.org/embed/'+encodeURIComponent(id):'';
+ var link=id?'https://archive.org/details/'+encodeURIComponent(id):'https://archive.org/search?query='+encodeURIComponent(f.s)+'&and[]=mediatype%3A%22movies%22';
+ root.innerHTML='<div class="mv-w"><div class="mv-row"><button class="mv-btn g" data-a="home">← All movies</button><span class="mv-sp"></span></div><h2 style="margin:12px 0 2px">'+esc(f.t)+' <span class="mv-m">('+f.y+')</span></h2><div class="mv-m"><span class="mv-imdb">IMDb ≈'+f.r+'</span>'+esc(f.d)+' · '+esc(f.g)+'</div>'
+ +'<div class="mv-box">'+(id?'<div class="mv-frame"><iframe src="'+src+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen webkitallowfullscreen="true" title="'+esc(f.t)+'"></iframe></div>':'<p>Could not find a stream automatically (you may be offline). Open the Internet Archive search instead.</p>')
+ +'<p style="margin:12px 0 4px">'+esc(f.x)+'</p><p class="mv-m">English subtitles: this silent film has English title cards burned into the picture. Tap the player’s ⛶ button for full screen.</p>'
+ +'<div class="mv-row" style="margin-top:8px"><a class="mv-btn" href="'+link+'" target="_blank" rel="noopener">Open on Internet Archive ↗</a></div></div></div>';root.scrollTop=0}
+function find(f,cb){
+ if(f.a)return cb(f.a);
+ var q=f.s+' AND mediatype:movies',u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl%5B%5D=identifier&sort%5B%5D=downloads+desc&rows=1&output=json';
+ try{fetch(u).then(function(r){return r.json()}).then(function(j){var d=j&&j.response&&j.response.docs&&j.response.docs[0];if(d){f.a=d.identifier}cb(f.a||null)}).catch(function(){cb(null)})}catch(e){cb(null)}}
+root.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+ if(a==="close"){root.classList.remove("on");root.innerHTML=""}
+ else if(a==="home")home();
+ else if(a==="play"){var f=F.filter(function(x){return x.id===b.dataset.i})[0];root.innerHTML='<div class="mv-w"><p class="mv-m" style="padding:40px;text-align:center">⏳ Loading '+esc(f.t)+'…</p></div>';find(f,function(id){player(f,id)})}});
+function openMV(){if(!isVip()){toast(MSG);return}home();root.classList.add("on");try{var bd=D.getElementById("ea-rail-bd");bd&&bd.click()}catch(e){}}
+window.eaMovieOpen=openMV;
+/* ---------- inject buttons + lock badges ---------- */
+var tm=0;
+function badge(){var v=isVip();[].forEach.call(D.querySelectorAll("[data-la],[data-mv],[data-v=academy]"),function(b){b.classList.toggle("vp-lock",!v)});
+ [].forEach.call(D.querySelectorAll("button"),function(b){if(isSpk(b))b.classList.toggle("vp-lock",!v)})}
+function inject(){tm=0;
+ var s=D.querySelector("#eadash .ea-side");if(s&&!s.querySelector("[data-mv]")){var b=D.createElement("button");b.setAttribute("data-mv","1");b.innerHTML="<i>🎬</i>Movie Theater";var la=s.querySelector("[data-la]");s.insertBefore(b,la?la.nextSibling:s.firstChild)}
+ var sb=D.getElementById("sb");if(sb&&!sb.querySelector("[data-mv]")){var c=D.createElement("button");c.className="sbi";c.setAttribute("data-mv","1");c.innerHTML="<span>🎬</span>Movie Theater";var l2=sb.querySelector("[data-la]");sb.insertBefore(c,l2?l2.nextSibling:(sb.children[1]||null))}
+ var rl=D.getElementById("ea-rail");if(rl&&!rl.querySelector("[data-mv]")){var d=D.createElement("button");d.className="it";d.setAttribute("data-mv","1");d.innerHTML='<span>🎬</span> Movie Theater';rl.appendChild(d)}
+ badge()}
+new MutationObserver(function(){if(!tm)tm=setTimeout(inject,200)}).observe(D.body,{childList:true,subtree:true});inject();
+})();
+</script>
 </body></html>
 <style id="ea-read-fix">button.ea-rd{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px;min-height:44px;min-width:128px;padding:10px 16px!important;line-height:1.2!important;white-space:nowrap;text-align:center;vertical-align:middle;box-sizing:border-box}button.ea-rd>*{margin:0!important;position:static!important;transform:none!important;line-height:1!important;vertical-align:middle}</style>
 <script id="ea-read-js">setInterval(function(){if(document.hidden)return;document.querySelectorAll("button:not(.ea-rd)").forEach(function(b){var t=b.textContent.replace(/[^A-Za-z ]/g,"").trim();if(/^(Read|Reading|Read aloud)$/.test(t)&&!b.querySelector("div,p,small,br"))b.classList.add("ea-rd")})},700);</script>
@@ -6980,46 +7059,48 @@ function hero(o){
  return m}
 
 /* ---------- Danh sách (mỗi nhân vật 1 lần duy nhất) ---------- */
-var CATS=[['all','⭐ Tất cả'],['kaiju','🦖 Quái vật'],['cat','🐆 Mèo lớn'],['zoo','🐘 Sở thú'],['sea','🐋 Biển & trời'],['hero','🦸 Siêu anh hùng']];
+var CATS=[['all','⭐ All'],['kaiju','🦖 Monsters'],['cat','🐆 Big cats'],['zoo','🐘 Zoo'],['sea','🐋 Sea & sky'],['hero','🦸 Superheroes']];
 var R=[
  {id:'godzilla',n:'Godzilla',vn:'Smashes the city',e:'🦖',c:'kaiju',b:'kaiju',o:{col:0x3a4348,belly:0x59646a,plates:1,leg:2.3,head:.9,snout:.8,armLen:.9,armUp:.9},mo:'walk',D:8.5,city:1,acts:[['breathBlue',.34,.6],['pound',.2,.3]],tx:'SMASH!'},
- {id:'kong',n:'Giant Gorilla',vn:'Chest pounding that shakes the ground',e:'🦍',c:'kaiju',b:'kaiju',th:.62,o:{col:0x4a3626,face:0x9a7a55,belly:0x5a4533,tail:0,armLen:2.4,armR:.45,armUp:.15,brow:1,leg:1.7,noToes:1,snout:.5,teeth:4,lean:.4,head:.85},mo:'walk',D:8,city:1,acts:[['pound',.25,.6],['roar',.62,.75]],tx:'BOOM!'},
- {id:'trex',n:'T-Rex',vn:'A roar that echoes through the forest',e:'🦖',c:'kaiju',b:'kaiju',o:{col:0x5e8a3a,belly:0xd8d28a,leg:2.3,armLen:.55,armR:.12,head:1.05,snout:1.5,teeth:8,lean:.5},mo:'walk',D:7.5,acts:[['roar',.3,.65]],tx:'ROAR!'},
+ {id:'kong',n:'Giant Gorilla',vn:'Pounds chest, shakes the ground',e:'🦍',c:'kaiju',b:'kaiju',th:.62,o:{col:0x4a3626,face:0x9a7a55,belly:0x5a4533,tail:0,armLen:2.4,armR:.45,armUp:.15,brow:1,leg:1.7,noToes:1,snout:.5,teeth:4,lean:.4,head:.85},mo:'walk',D:8,city:1,acts:[['pound',.25,.6],['roar',.62,.75]],tx:'BOOM!'},
+ {id:'trex',n:'T-Rex',vn:'Roars across the forest',e:'🦖',c:'kaiju',b:'kaiju',o:{col:0x5e8a3a,belly:0xd8d28a,leg:2.3,armLen:.55,armR:.12,head:1.05,snout:1.5,teeth:8,lean:.5},mo:'walk',D:7.5,acts:[['roar',.3,.65]],tx:'ROAR!'},
  {id:'dragonfire',n:'Fire Dragon',vn:'Breathes fire across the sky',e:'🐉',c:'kaiju',b:'dragon',o:{col:0xb8231a,belly:0xe8a33a,spike:0xffc23a,wing:0x8a1612},mo:'fly',fy:1.2,amp:1.4,D:7,acts:[['fire',.3,.7]],tx:'FIRE!'},
- {id:'dragonice',n:'Ice Dragon',vn:'Freezing breath',e:'🐲',c:'kaiju',b:'dragon',o:{col:0x7fc7e8,belly:0xf0fbff,spike:0xffffff,wing:0x4a8fbf},mo:'fly',fy:.8,amp:1.6,D:7,acts:[['ice',.3,.7]],tx:'FREEZE!'},
- {id:'lion',n:'Lion',vn:'The roar of the king of the jungle',e:'🦁',c:'cat',b:'beast',o:{col:0xd99a3d,belly:0xf0d9a0,len:2,hh:.95,leg:1,head:.72,mane:0x7a431a,snout:.9,tuft:0x5a2e10,fangs:1},mo:'walk',D:7,acts:[['roar',.3,.7]],tx:'ROAR!'},
- {id:'tiger',n:'Tiger',vn:'Pounces and slashes through the air',e:'🐅',c:'cat',b:'beast',o:{col:0xee8420,belly:0xfff1dc,stripes:0x1a1208,len:2.1,hh:.9,leg:1,head:.7,fangs:1,snc:0xfff1dc,tuft:0x1a1208},mo:'pounce',D:7,acts:[['claws',.62,.8]],tx:'SLASH!'},
+ {id:'dragonice',n:'Ice Dragon',vn:'Frozen breath',e:'🐲',c:'kaiju',b:'dragon',o:{col:0x7fc7e8,belly:0xf0fbff,spike:0xffffff,wing:0x4a8fbf},mo:'fly',fy:.8,amp:1.6,D:7,acts:[['ice',.3,.7]],tx:'FREEZE!'},
+ {id:'lion',n:'Lion',vn:'King of the jungle roars',e:'🦁',c:'cat',b:'beast',o:{col:0xd99a3d,belly:0xf0d9a0,len:2,hh:.95,leg:1,head:.72,mane:0x7a431a,snout:.9,tuft:0x5a2e10,fangs:1},mo:'walk',D:7,acts:[['roar',.3,.7]],tx:'ROAR!'},
+ {id:'tiger',n:'Tiger',vn:'Pounces and slashes',e:'🐅',c:'cat',b:'beast',o:{col:0xee8420,belly:0xfff1dc,stripes:0x1a1208,len:2.1,hh:.9,leg:1,head:.7,fangs:1,snc:0xfff1dc,tuft:0x1a1208},mo:'pounce',D:7,acts:[['claws',.62,.8]],tx:'SLASH!'},
  {id:'leopard',n:'Leopard',vn:'Lightning speed',e:'🐆',c:'cat',b:'beast',o:{col:0xe3b04b,belly:0xf7e2b0,spots:0x3a2410,spotN:60,len:2.2,hh:.78,leg:1.05,head:.62,fangs:1},mo:'run',sp:12,D:5,acts:[['speed',.05,.95]],tx:'ZOOM!'},
- {id:'panther',n:'Black Panther (animal)',vn:'Shadow with glowing eyes',e:'🐈‍⬛',c:'cat',b:'beast',o:{col:0x17171c,belly:0x1f1f27,len:2.2,hh:.8,leg:1.05,head:.64,eyeGlow:0xffe14a,fangs:1,paw:0x111116},mo:'stalk',D:7,acts:[['purple',.05,.95],['claws',.68,.85]],tx:'SLASH!'},
- {id:'snowleopard',n:'Snow Leopard',vn:'Blizzard hunter',e:'🐆',c:'cat',b:'beast',o:{col:0xdfe3e8,belly:0xffffff,spots:0x4a5560,spotN:50,tailW:1.6,len:2.2,hh:.8,leg:1,head:.62,fangs:1},mo:'run',sp:10,D:5.5,acts:[['ice',.3,.9]],tx:'FREEZE!'},
+ {id:'panther',n:'Panther',vn:'Glowing eyes in the dark',e:'🐈‍⬛',c:'cat',b:'beast',o:{col:0x17171c,belly:0x1f1f27,len:2.2,hh:.8,leg:1.05,head:.64,eyeGlow:0xffe14a,fangs:1,paw:0x111116},mo:'stalk',D:7,acts:[['purple',.05,.95],['claws',.68,.85]],tx:'SLASH!'},
+ {id:'snowleopard',n:'Snow Leopard',vn:'Blizzard storm',e:'🐆',c:'cat',b:'beast',o:{col:0xdfe3e8,belly:0xffffff,spots:0x4a5560,spotN:50,tailW:1.6,len:2.2,hh:.8,leg:1,head:.62,fangs:1},mo:'run',sp:10,D:5.5,acts:[['ice',.3,.9]],tx:'FREEZE!'},
  {id:'cheetah',n:'Cheetah',vn:'Fastest on land',e:'🐆',c:'cat',b:'beast',o:{col:0xe8c060,belly:0xfaf0d0,spots:0x2a1a0a,spotN:70,spotR:.07,len:2.3,hh:.62,leg:1.25,head:.5},mo:'run',sp:15,D:4.5,acts:[['speed',.05,.95]],tx:'WHOOSH!'},
- {id:'elephant',n:'Elephant',vn:'Sprays water with its trunk',e:'🐘',c:'zoo',b:'beast',o:{col:0x8d96a3,len:2.3,hh:1.15,leg:1.2,head:.9,bigEars:1,trunk:1,legR:1.6,heavy:1,snout:.3,tailN:4},mo:'walk',D:7.5,acts:[['spray',.3,.7]],tx:'SPLASH!'},
- {id:'rhino',n:'Rhino',vn:'Charges through anything',e:'🦏',c:'zoo',b:'beast',o:{col:0x8a8f98,len:2.2,hh:1,leg:.9,head:.8,horn:2,legR:1.5,heavy:1,snout:1.1},mo:'charge',sp:9,D:6,acts:[['dustTrail',.1,.9]],tx:'CRASH!'},
- {id:'hippo',n:'Hippo',vn:'Opens a giant mouth',e:'🦛',c:'zoo',b:'beast',o:{col:0x9a7f94,len:2.2,hh:1.05,leg:.55,head:.95,heavy:1,snout:1.4,legR:1.6,tailN:3},mo:'walk',D:7,acts:[['yawn',.3,.65]],tx:'HOAAA!'},
- {id:'giraffe',n:'Giraffe',vn:'Tall enough to touch the clouds',e:'🦒',c:'zoo',b:'beast',o:{col:0xe8b84a,patches:0x8a4b14,len:1.6,hh:.8,leg:2.3,neck:2.2,head:.5,legR:.7,snout:.9},mo:'walk',D:7,acts:[['leaves',.2,.8]],tx:'TALL!'},
- {id:'bear',n:'Bear',vn:'Pounds the ground and growls',e:'🐻',c:'zoo',b:'beast',o:{col:0x6a4025,len:2,hh:1,leg:.9,head:.8,legR:1.4,heavy:1,fangs:1,snout:.7,tailN:2},mo:'walk',D:7,acts:[['claws',.35,.5],['roar',.5,.72]],tx:'GRRR!'},
+ {id:'elephant',n:'Elephant',vn:'Trunk water-spray',e:'🐘',c:'zoo',b:'beast',o:{col:0x8d96a3,len:2.3,hh:1.15,leg:1.2,head:.9,bigEars:1,trunk:1,legR:1.6,heavy:1,snout:.3,tailN:4},mo:'walk',D:7.5,acts:[['spray',.3,.7]],tx:'SPLASH!'},
+ {id:'rhino',n:'Rhino',vn:'Charges through everything',e:'🦏',c:'zoo',b:'beast',o:{col:0x8a8f98,len:2.2,hh:1,leg:.9,head:.8,horn:2,legR:1.5,heavy:1,snout:1.1},mo:'charge',sp:9,D:6,acts:[['dustTrail',.1,.9]],tx:'CRASH!'},
+ {id:'hippo',n:'Hippo',vn:'Giant yawn',e:'🦛',c:'zoo',b:'beast',o:{col:0x9a7f94,len:2.2,hh:1.05,leg:.55,head:.95,heavy:1,snout:1.4,legR:1.6,tailN:3},mo:'walk',D:7,acts:[['yawn',.3,.65]],tx:'HOAAA!'},
+ {id:'giraffe',n:'Giraffe',vn:'Head in the clouds',e:'🦒',c:'zoo',b:'beast',o:{col:0xe8b84a,patches:0x8a4b14,len:1.6,hh:.8,leg:2.3,neck:2.2,head:.5,legR:.7,snout:.9},mo:'walk',D:7,acts:[['leaves',.2,.8]],tx:'TALL!'},
+ {id:'bear',n:'Bear',vn:'Growls and slams the ground',e:'🐻',c:'zoo',b:'beast',o:{col:0x6a4025,len:2,hh:1,leg:.9,head:.8,legR:1.4,heavy:1,fangs:1,snout:.7,tailN:2},mo:'walk',D:7,acts:[['claws',.35,.5],['roar',.5,.72]],tx:'GRRR!'},
  {id:'wolf',n:'Wolf',vn:'Howls at the full moon',e:'🐺',c:'zoo',b:'beast',o:{col:0x8a929c,belly:0xdfe3e8,len:1.9,hh:.7,leg:1,head:.62,snout:1.3,fangs:1},mo:'walk',D:7,acts:[['howl',.2,.85]],tx:'AWOOO!'},
- {id:'croc',n:'Crocodile',vn:'Snaps with a mighty bite',e:'🐊',c:'zoo',b:'beast',o:{col:0x4f7a2b,belly:0xc9d98a,len:3,hh:.55,leg:.45,head:.7,snout:2.4,fangs:1,tailN:9,tailW:2,legR:1.3},mo:'walk',sp:4,D:7,acts:[['snap',.3,.7]],tx:'SNAP!'},
- {id:'panda',n:'Panda',vn:'Bamboo rain and a big heart',e:'🐼',c:'zoo',b:'beast',o:{col:0xf4f4f4,paw:0x151515,earCol:0x151515,len:1.8,hh:1,leg:.8,head:.85,snout:.5,legR:1.3,tailN:2},mo:'walk',D:7,acts:[['bamboo',.2,.8]],tx:'YUM!'},
- {id:'whale',n:'Blue Whale',vn:'Blasts a column of water',e:'🐋',c:'sea',b:'fish',o:{col:0x2f6fb5,belly:0xcfe3f5,len:3.6,hh:1.1},mo:'swim',D:8,acts:[['spout',.2,.8]],tx:'SPLASH!'},
- {id:'shark',n:'Shark',vn:'Leaps out of the sea',e:'🦈',c:'sea',b:'fish',o:{col:0x7d8c99,belly:0xf2f4f6,len:3.2,hh:.8,teeth:1,snout:.5},mo:'jump',D:6.5,acts:[['splash',.05,.95]],tx:'CHOMP!'},
- {id:'dolphin',n:'Dolphin',vn:'Jumps and plays in the waves',e:'🐬',c:'sea',b:'fish',o:{col:0x6fa8d6,belly:0xe8f2fa,len:2.4,hh:.55,snout:.7},mo:'jump',D:6,acts:[['splash',.05,.95]],tx:'WHEE!'},
- {id:'eagle',n:'Eagle',vn:'Dives like an arrow',e:'🦅',c:'sea',b:'bird',o:{col:0x5a3a1f,col2:0x4a2e18,head:0xffffff},mo:'dive',D:6,acts:[['feathers',.1,.9]],tx:'SCREECH!'},
+ {id:'croc',n:'Crocodile',vn:'Thunderous snap',e:'🐊',c:'zoo',b:'beast',o:{col:0x4f7a2b,belly:0xc9d98a,len:3,hh:.55,leg:.45,head:.7,snout:2.4,fangs:1,tailN:9,tailW:2,legR:1.3},mo:'walk',sp:4,D:7,acts:[['snap',.3,.7]],tx:'SNAP!'},
+ {id:'panda',n:'Panda',vn:'Bamboo and hearts rain',e:'🐼',c:'zoo',b:'beast',o:{col:0xf4f4f4,paw:0x151515,earCol:0x151515,len:1.8,hh:1,leg:.8,head:.85,snout:.5,legR:1.3,tailN:2},mo:'walk',D:7,acts:[['bamboo',.2,.8]],tx:'YUM!'},
+ {id:'whale',n:'Blue Whale',vn:'Water spout',e:'🐋',c:'sea',b:'fish',o:{col:0x2f6fb5,belly:0xcfe3f5,len:3.6,hh:1.1},mo:'swim',D:8,acts:[['spout',.2,.8]],tx:'SPLASH!'},
+ {id:'shark',n:'Shark',vn:'Leaps from the sea',e:'🦈',c:'sea',b:'fish',o:{col:0x7d8c99,belly:0xf2f4f6,len:3.2,hh:.8,teeth:1,snout:.5},mo:'jump',D:6.5,acts:[['splash',.05,.95]],tx:'CHOMP!'},
+ {id:'dolphin',n:'Dolphin',vn:'Jumps the waves',e:'🐬',c:'sea',b:'fish',o:{col:0x6fa8d6,belly:0xe8f2fa,len:2.4,hh:.55,snout:.7},mo:'jump',D:6,acts:[['splash',.05,.95]],tx:'WHEE!'},
+ {id:'eagle',n:'Eagle',vn:'Swoops down like an arrow',e:'🦅',c:'sea',b:'bird',o:{col:0x5a3a1f,col2:0x4a2e18,head:0xffffff},mo:'dive',D:6,acts:[['feathers',.1,.9]],tx:'SCREECH!'},
  {id:'ironman',n:'Iron Man',vn:'Jets and repulsor beams',e:'🤖',c:'hero',b:'hero',o:{suit:0xb3171d,suit2:0xe0a823,helm:0xb3171d,face:0xe0a823,eyes:{glow:0xbff6ff},chest:{s:'ring',c:0x7fe8ff},prop:'thrust',pose:'fly'},mo:'fly',fy:.8,amp:1.4,D:7,acts:[['thrust',0,1],['repulsor',.3,.75]],tx:'BLAST!'},
- {id:'spiderman',n:'Spider-Man',vn:'Swings through the city on webs',e:'🕷️',c:'hero',b:'hero',o:{suit:0xd01a24,suit2:0x1f3d9a,legs:0x1f3d9a,mask:0xd01a24,web:1,eyes:{lens:0xffffff},pose:'swing'},mo:'swing',D:7,acts:[['web',0,1]],tx:'THWIP!'},
- {id:'superman',n:'Superman',vn:'Super-speed flight and heat vision',e:'🦸',c:'hero',b:'hero',o:{suit:0x1f4fb5,suit2:0xc4161c,cape:0xc4161c,hair:0x111111,belt:0xf2c230,chest:{s:'dia',c:0xf2c230},pose:'fly'},mo:'fly',fy:1,amp:1.2,D:6.5,acts:[['heat',.3,.7],['gust',0,1]],tx:'WHOOSH!'},
- {id:'batman',n:'Batman',vn:'A swarm of bats in the night',e:'🦇',c:'hero',b:'hero',o:{suit:0x3a404c,suit2:0x15171c,cowl:0x15171c,ears:'bat',cape:0x15171c,capeLen:3,belt:0xe8b830,pose:'fly',gloves:0x15171c,boots:0x15171c},mo:'fly',fy:1.4,amp:1.1,D:7,acts:[['bats',0,.9]],tx:'WHOOSH!'},
+ {id:'spiderman',n:'Spider-Man',vn:'Swings through the city',e:'🕷️',c:'hero',b:'hero',o:{suit:0xd01a24,suit2:0x1f3d9a,legs:0x1f3d9a,mask:0xd01a24,web:1,eyes:{lens:0xffffff},pose:'swing'},mo:'swing',D:7,acts:[['web',0,1]],tx:'THWIP!'},
+ {id:'superman',n:'Superman',vn:'Supersonic flight, heat vision',e:'🦸',c:'hero',b:'hero',o:{suit:0x1f4fb5,suit2:0xc4161c,cape:0xc4161c,hair:0x111111,belt:0xf2c230,chest:{s:'dia',c:0xf2c230},pose:'fly'},mo:'fly',fy:1,amp:1.2,D:6.5,acts:[['heat',.3,.7],['gust',0,1]],tx:'WHOOSH!'},
+ {id:'batman',n:'Batman',vn:'Bat swarm at night',e:'🦇',c:'hero',b:'hero',o:{suit:0x3a404c,suit2:0x15171c,cowl:0x15171c,ears:'bat',cape:0x15171c,capeLen:3,belt:0xe8b830,pose:'fly',gloves:0x15171c,boots:0x15171c},mo:'fly',fy:1.4,amp:1.1,D:7,acts:[['bats',0,.9]],tx:'WHOOSH!'},
  {id:'deadpool',n:'Deadpool',vn:'Swords, guns and tacos',e:'⚔️',c:'hero',b:'hero',o:{suit:0xb5121b,suit2:0x1a1a1a,mask:0xb5121b,eyes:{patch:1},prop:'katana',belt:0x4a2e1a,pose:'run'},mo:'run',sp:9,D:6.5,acts:[['katana',.15,.9]],tx:'BANG!'},
  {id:'wolverine',n:'Wolverine',vn:'Metal claws',e:'🐺',c:'hero',b:'hero',o:{suit:0xf2c21b,suit2:0x1d46a8,legs:0x1d46a8,mask:0x1d46a8,ears:'wolf',prop:'claws',belt:0xf2c21b,pose:'run',w:1.15},mo:'run',sp:9,D:6,acts:[['claws',.4,.75]],tx:'SNIKT!'},
- {id:'cyclops',n:'Cyclops',vn:'Optic blast',e:'👓',c:'hero',b:'hero',o:{suit:0x1d46a8,suit2:0xf2c21b,hair:0x5a3a1f,visor:0xff2020,pose:'fly'},mo:'fly',fy:.6,amp:1.1,D:6.5,acts:[['optic',.25,.75]],tx:'ZAP!'},
- {id:'storm',n:'Storm',vn:'Thunder and gale winds',e:'⛈️',c:'hero',b:'hero',o:{suit:0xf0f0f4,suit2:0xdde0ea,cape:0xf0f0f4,capeLen:3,skin:0x8a5a3a,hair:0xf5f5fa,eyes:{glow:0xffffff},pose:'fly'},mo:'fly',fy:1.8,amp:1.2,D:7,acts:[['bolts',.2,.8]],tx:'KRAKOOM!'},
- {id:'xmen',n:'X-Men',vn:'The whole team charges in',e:'✖️',c:'hero',cast:[['wolverine',-.5,-.2],['cyclops',0,1.2],['storm',.5,-.1]],mo:'fly',D:7,tx:'X-MEN!'},
+ {id:'cyclops',n:'Cyclops',vn:'Tia quang học',e:'👓',c:'hero',b:'hero',o:{suit:0x1d46a8,suit2:0xf2c21b,hair:0x5a3a1f,visor:0xff2020,pose:'fly'},mo:'fly',fy:.6,amp:1.1,D:6.5,acts:[['optic',.25,.75]],tx:'ZAP!'},
+ {id:'storm',n:'Storm',vn:'Thunder and storm winds',e:'⛈️',c:'hero',b:'hero',o:{suit:0xf0f0f4,suit2:0xdde0ea,cape:0xf0f0f4,capeLen:3,skin:0x8a5a3a,hair:0xf5f5fa,eyes:{glow:0xffffff},pose:'fly'},mo:'fly',fy:1.8,amp:1.2,D:7,acts:[['bolts',.2,.8]],tx:'KRAKOOM!'},
+ {id:'xmen',n:'X-Men',vn:'The whole team attacks',e:'✖️',c:'hero',cast:[['wolverine',-.5,-.2],['cyclops',0,1.2],['storm',.5,-.1]],mo:'fly',D:7,tx:'X-MEN!'},
  {id:'hulk',n:'Hulk',vn:'Smashes the ground',e:'💚',c:'hero',b:'hero',o:{skin:0x3aa84a,suit:0x3aa84a,suit2:0x6a3aa0,trunks:0x6a3aa0,belt:0x6a3aa0,hair:0x1a2a1a,w:1.55,pose:'run',boots:0x3aa84a,gloves:0x3aa84a,legs:0x3aa84a},mo:'walk',sp:5,D:7.5,city:1,acts:[['slam',.35,.55]],tx:'SMASH!'},
- {id:'thor',n:'Thor',vn:'The hammer of thunder',e:'🔨',c:'hero',b:'hero',o:{suit:0x4a5360,suit2:0x7a1a1a,cape:0xc0141c,hair:0xe8c860,prop:'hammer',pose:'fly'},mo:'fly',fy:1.5,amp:1.2,D:7,acts:[['bolts',.2,.8]],tx:'KRAKOOM!'},
- {id:'captain',n:'Captain America',vn:'Throws his flying shield',e:'🛡️',c:'hero',b:'hero',o:{suit:0x1d3f9c,suit2:0xc0141c,mask:0x1d3f9c,chest:{s:'star'},prop:'shield',pose:'run',belly:0xffffff},mo:'run',sp:8,D:6.5,acts:[['shield',.2,.9]],tx:'CLANG!'},
- {id:'flash',n:'The Flash',vn:'Speed of light',e:'⚡',c:'hero',b:'hero',o:{suit:0xd01a24,suit2:0xf2c21b,mask:0xd01a24,prop:'bolt',pose:'run'},mo:'run',sp:16,D:4.5,acts:[['speed',.05,.95],['sparks',.05,.95]],tx:'ZOOM!'},
+ {id:'thor',n:'Thor',vn:'Thunder hammer',e:'🔨',c:'hero',b:'hero',o:{suit:0x4a5360,suit2:0x7a1a1a,cape:0xc0141c,hair:0xe8c860,prop:'hammer',pose:'fly'},mo:'fly',fy:1.5,amp:1.2,D:7,acts:[['bolts',.2,.8]],tx:'KRAKOOM!'},
+ {id:'captain',n:'Captain America',vn:'Throws the shield',e:'🛡️',c:'hero',b:'hero',o:{suit:0x1d3f9c,suit2:0xc0141c,mask:0x1d3f9c,chest:{s:'star'},prop:'shield',pose:'run',belly:0xffffff},mo:'run',sp:8,D:6.5,acts:[['shield',.2,.9]],tx:'CLANG!'},
+ {id:'flash',n:'The Flash',vn:'Light speed',e:'⚡',c:'hero',b:'hero',o:{suit:0xd01a24,suit2:0xf2c21b,mask:0xd01a24,prop:'bolt',pose:'run'},mo:'run',sp:16,D:4.5,acts:[['speed',.05,.95],['sparks',.05,.95]],tx:'ZOOM!'},
  {id:'blackpanther',n:'Black Panther',vn:'Panther warrior',e:'🐾',c:'hero',b:'hero',o:{suit:0x16161c,suit2:0x8a8f9a,mask:0x16161c,ears:'wolf',eyes:{glow:0xffffff},prop:'claws',belt:0x8a8f9a,pose:'run',w:1.05},mo:'run',sp:9,D:6,acts:[['purple',.05,.95],['claws',.5,.75]],tx:'SLASH!'}
 ];
+/* 80 extra giant zoo animals */
+(function(){var ZR='Zebra|🦓|dustTrail|Stripes stampede\nCamel|🐪|dustTrail|Desert dust storm\nKangaroo|🦘|dustTrail|Boxing bounce\nGorilla|🦍|roar|Chest-beating roar\nOrangutan|🦧|leaves|Jungle swing\nChimpanzee|🐒|roar|Banana riot\nWild Boar|🐗|dustTrail|Tusk charge\nMoose|🦌|roar|Antler smash\nReindeer|🦌|ice|Frosty gallop\nBull|🐂|dustTrail|Red-flag rampage\nWater Buffalo|🐃|spray|Mud splash\nHorse|🐎|speed|Gallop thunder\nBison|🦬|dustTrail|Prairie stampede\nLlama|🦙|snap|Spit attack\nRam|🐏|dustTrail|Head-butt\nGoat|🐐|dustTrail|Mountain leap\nMammoth|🦣|spray|Ice-age stomp\nSloth|🦥|yawn|Slow-motion chaos\nOtter|🦦|spray|Splash party\nBadger|🦡|claws|Digging frenzy\nSkunk|🦨|purple|Stink cloud\nRaccoon|🦝|claws|Midnight bandit\nFox|🦊|speed|Sly sprint\nHusky|🐕|howl|Snow howl\nPoodle|🐩|snap|Fluffy fury\nTomcat|🐈|claws|Scratch attack\nRabbit|🐇|speed|Super hop\nHedgehog|🦔|claws|Spike roll\nHamster|🐹|dustTrail|Wheel rampage\nBeaver|🦫|snap|Dam breaker\nSeal|🦭|spray|Beach splash\nPig|🐖|dustTrail|Mud rampage\nCow|🐄|dustTrail|Moo stampede\nBactrian Camel|🐫|dustTrail|Sandstorm march\nPolar Bear|🐻\u200d❄️|ice|Arctic blast\nUnicorn|🦄|purple|Rainbow gallop\nBrachiosaurus|🦕|leaves|Treetop muncher\nGiant Tortoise|🐢|yawn|Shell slam\nKomodo Dragon|🦎|snap|Venom bite\nPython|🐍|snap|Giant squeeze\nRooster|🐓|roar|Dawn screech\nTurkey|🦃|speed|Thanksgiving dash\nPeacock|🦚|purple|Rainbow display\nFlamingo|🦩|speed|Pink sprint\nPenguin|🐧|ice|Belly-slide blizzard\nOwl|🦉|roar|Midnight hoot\nFrog|🐸|spray|Giant leap splash\nScorpion|🦂|snap|Stinger strike\nTarantula|🕷️|claws|Web of chaos\nAnt|🐜|dustTrail|Colony march\nBee|🐝|speed|Buzz swarm\nButterfly|🦋|purple|Wing storm\nLadybug|🐞|speed|Spotty dash\nCrab|🦀|snap|Claw clash\nLobster|🦞|snap|Pincer panic\nOctopus|🐙|spray|Ink burst\nSquid|🦑|spray|Tentacle splash\nPufferfish|🐡|spray|Balloon burst\nHyena|🐺|howl|Laughing pack\nJaguar|🐆|claws|Jungle ambush\nLynx|🐈|claws|Snow pounce\nCougar|🐈|claws|Mountain strike\nWarthog|🐗|dustTrail|Savanna charge\nAntelope|🦌|speed|Plains sprint\nGazelle|🦌|speed|Sky-high bounds\nChipmunk|🐿️|speed|Nut-storm dash\nWalrus|🦭|snap|Tusk thunder\nYak|🐂|dustTrail|Himalayan charge\nAlpaca|🦙|snap|Fluffy spit\nDonkey|🐴|yawn|Stubborn kick\nMustang|🐎|dustTrail|Wild gallop\nTapir|🐗|spray|Snorkel splash\nArmadillo|🦔|claws|Armor roll\nAnteater|🐜|claws|Termite raid\nLemur|🐒|howl|Ring-tail riot\nBaboon|🐒|roar|Red-face rage\nCapybara|🐹|spray|Chill splash\nKoala|🐨|bamboo|Eucalyptus chaos\nRed Panda|🦊|bamboo|Bamboo bandit\nDingo|🐕|howl|Outback howl'.split('\n');function hh(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}function hsl(h,s,l){var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return f(0)<<16|f(8)<<8|f(4)}var TX={dustTrail:'CRASH!',roar:'ROAR!',spray:'SPLASH!',speed:'ZOOM!',snap:'SNAP!',claws:'SLASH!',howl:'AWOOO!',yawn:'HOAAA!',leaves:'MUNCH!',ice:'FREEZE!',purple:'WHOOSH!',bamboo:'YUM!'};ZR.forEach(function(r){var p=r.split('|'),n=p[0],h=hh(n),hue=h%360,o={col:hsl(hue,.3+(h>>3)%30/100,.34+(h>>5)%24/100),belly:hsl(hue,.25,.78),len:1.6+(h%9)/10,hh:.6+(h>>4)%6/10,leg:.5+(h>>7)%10/10,head:.55+(h>>9)%4/10,snout:.4+(h>>11)%10/10,tailN:2+(h>>13)%4};if(/Bull|Buffalo|Bison|Ram|Goat|Unicorn|Moose|Reindeer|Yak/.test(n))o.horn=1.2;if(/Mammoth/.test(n)){o.trunk=1;o.bigEars=1;o.legR=1.6;o.heavy=1}if(/Bear|Tortoise|Cow|Bison|Buffalo|Bull|Walrus/.test(n)){o.heavy=1;o.legR=1.3}if(/Zebra|Skunk|Okapi/.test(n))o.stripes=0x151515;if(/Jaguar|Ladybug|Dalmatian/.test(n)){o.spots=0x2a1a0a;o.spotN=50}if(/Fox|Rabbit|Alpaca|Llama/.test(n))o.bigEars=1;if(/Zebra|Gorilla|Tortoise|Mammoth|Hippo/.test(n)){o.len=Math.max(o.len,2)}var a=p[2],mo=a==='speed'?'run':a==='dustTrail'?'charge':a==='claws'?'pounce':'walk';R.push({id:'z_'+n.toLowerCase().replace(/\W+/g,''),n:'Giant '+n,vn:p[3],e:p[1],c:'zoo',b:'beast',o:o,mo:mo,sp:mo==='run'?11:mo==='charge'?8:undefined,D:7,acts:[[a,.25,.75]],tx:TX[a]||'BOOM!'})})})();
 var BY={};R.forEach(function(r,i){r.i=i;BY[r.id]=r});
 var BUILD={beast:beast,kaiju:kaiju,dragon:dragon,fish:fish,bird:bird,hero:hero};
 
@@ -7077,7 +7158,7 @@ var FX={
 var S={on:0,w:0,h:0,shk:0,dt:0,s:0,D:7},busy=false,V3=null,CUR=null;
 var VH=10;
 function stage(){var s=D.getElementById('ez-stage');if(!s){s=D.createElement('div');s.id='ez-stage';D.body.appendChild(s)}return s}
-function who(){var b=D.getElementById('vbar'),t=b?b.textContent.replace(/👑|🗄.*$/g,'').trim():'';return t&&!/Khách|Guest/i.test(t)?t.slice(0,18):'Bạn'}
+function who(){var b=D.getElementById('vbar'),t=b?b.textContent.replace(/👑|🗄.*$/g,'').trim():'';return t&&!/Guest/i.test(t)?t.slice(0,18):'You'}
 function nextIdx(){var bag=J('ea_zoo_bag',[]);if(!Array.isArray(bag))bag=[];bag=bag.filter(function(i){return i>=0&&i<R.length});if(!bag.length){bag=R.map(function(_,i){return i});for(var i=bag.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=bag[i];bag[i]=bag[j];bag[j]=t}}
  var la=ls('ea_zoo_last'),k=bag.length-1;while(k>0&&R[bag[k]].c===la)k--;var i2=bag.splice(k,1)[0];ss('ea_zoo_bag',JSON.stringify(bag));ss('ea_zoo_last',R[i2].c);return i2}
 
@@ -7144,9 +7225,9 @@ function spawn(sel,why){
  T=W.THREE;busy=true;ss('ea_mon_last2',String(Date.now()));
  var seen=J('ea_zoo_seen',[]);if(seen.indexOf(def.id)<0){seen.push(def.id);ss('ea_zoo_seen',JSON.stringify(seen))}
  var st=stage();st.textContent='';st.style.transform='';
- var ban=D.createElement('div');ban.className='ez-ban';ban.innerHTML='<i></i><div><b></b><span></span></div>';ban.querySelector('i').textContent=def.e;ban.querySelector('b').textContent=(who()==='Bạn'?'Teddy':who())+' sent you a gift';ban.querySelector('span').textContent=def.n+' · '+def.vn;st.appendChild(ban);
+ var ban=D.createElement('div');ban.className='ez-ban';ban.innerHTML='<i></i><div><b></b><span></span></div>';ban.querySelector('i').textContent=def.e;ban.querySelector('b').textContent=who()+' sent you a gift';ban.querySelector('span').textContent=def.n+' · '+def.vn;st.appendChild(ban);
  var ti=D.createElement('div');ti.className='ez-tt';ti.textContent=def.n.toUpperCase();st.appendChild(ti);
- var x=D.createElement('button');x.className='ez-x';x.textContent='✕';x.setAttribute('aria-label','Bỏ qua');x.onclick=function(){end()};st.appendChild(x);
+ var x=D.createElement('button');x.className='ez-x';x.textContent='✕';x.setAttribute('aria-label','Skip');x.onclick=function(){end()};st.appendChild(x);
  layout();S.D=still?3.5:def.D;S.s=0;S.shk=0;S.on=1;S.def=def;P.length=0;S.city=null;
  var cv=D.createElement('canvas'),cf=D.createElement('canvas'),dpr=Math.min(W.devicePixelRatio||1,2);cv.className=cf.className='ez-cv';st.appendChild(cv);st.appendChild(cf);
  cf.width=S.w*dpr;cf.height=S.h*dpr;S.cx=cf.getContext('2d');S.cx.setTransform(dpr,0,0,dpr,0,0);S.cf=cf;
@@ -7218,18 +7299,18 @@ function openTray(){
  if(tray){closeTray();return}
  var seen=J('ea_zoo_seen',[]),cat='all',q='';
  tray=D.createElement('div');tray.className='ez-tray';tray.setAttribute('role','dialog');
- var h=D.createElement('div');h.className='ez-h';var t=D.createElement('b');t.textContent='🎁 Sở thú khổng lồ & Siêu anh hùng ('+R.length+')';var x=D.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Đóng');x.onclick=closeTray;h.append(t,x);
+ var h=D.createElement('div');h.className='ez-h';var t=D.createElement('b');t.textContent='🎁 Giant Zoo & Superheroes ('+R.length+')';var x=D.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Close');x.onclick=closeTray;h.append(t,x);
  var tabs=D.createElement('div');tabs.className='ez-tabs';
- var inp=D.createElement('input');inp.type='search';inp.placeholder='Tìm: Godzilla, sư tử, Iron Man…';inp.className='ez-q';
+ var inp=D.createElement('input');inp.type='search';inp.placeholder='Search: Godzilla, lion, Iron Man…';inp.className='ez-q';
  var grid=D.createElement('div');grid.className='ez-g';
- var rb=D.createElement('button');rb.className='ez-r';rb.textContent='🎲 Gọi ngẫu nhiên';rb.onclick=function(){closeTray();spawn(null,'random')};
- function draw(){grid.textContent='';var f=q.trim().toLowerCase(),n=0;R.forEach(function(r,i){if(cat!=='all'&&r.c!==cat)return;if(f&&(r.n+' '+r.vn+' '+r.id).toLowerCase().indexOf(f)<0)return;n++;var b=D.createElement('button');b.className='ez-c';var e=D.createElement('i');e.textContent=r.e;var nm=D.createElement('b');nm.textContent=r.n;var s=D.createElement('small');s.textContent=r.vn;b.append(e,nm,s);if(seen.indexOf(r.id)>=0)b.classList.add('seen');b.onclick=function(){closeTray();setTimeout(function(){if(!spawn(i,'tray'))toast('Đang có một nhân vật bay ra, đợi chút nhé')},60)};grid.appendChild(b)});if(!n){var em=D.createElement('p');em.textContent='Không tìm thấy.';grid.appendChild(em)}}
+ var rb=D.createElement('button');rb.className='ez-r';rb.textContent='🎲 Surprise me';rb.onclick=function(){closeTray();spawn(null,'random')};
+ function draw(){grid.textContent='';var f=q.trim().toLowerCase(),n=0;R.forEach(function(r,i){if(cat!=='all'&&r.c!==cat)return;if(f&&(r.n+' '+r.vn+' '+r.id).toLowerCase().indexOf(f)<0)return;n++;var b=D.createElement('button');b.className='ez-c';var e=D.createElement('i');e.textContent=r.e;var nm=D.createElement('b');nm.textContent=r.n;var s=D.createElement('small');s.textContent=r.vn;b.append(e,nm,s);if(seen.indexOf(r.id)>=0)b.classList.add('seen');b.onclick=function(){closeTray();setTimeout(function(){if(!spawn(i,'tray'))toast('A character is flying in, hold on')},60)};grid.appendChild(b)});if(!n){var em=D.createElement('p');em.textContent='Nothing found.';grid.appendChild(em)}}
  CATS.forEach(function(c){var b=D.createElement('button');b.textContent=c[1];b.className=c[0]===cat?'on':'';b.onclick=function(){cat=c[0];[].forEach.call(tabs.children,function(y){y.className=''});b.className='on';draw()};tabs.appendChild(b)});
  inp.oninput=function(){q=inp.value;draw()};
  tray.append(h,inp,tabs,grid,rb);D.body.appendChild(tray);draw()}
 function toast(s){var o=D.getElementById('ea3t');if(o)o.remove();var e=D.createElement('div');e.id='ea3t';e.textContent=s;D.body.appendChild(e);setTimeout(function(){e.remove()},2500)}
 function giftBtn(){var b=D.getElementById('eagb');if(!b){if(!D.body)return;b=D.createElement('button');b.id='eagb';D.body.appendChild(b)}
- if(b.__z)return;b.__z=1;b.textContent='🎁';b.setAttribute('aria-label','Quà: sở thú khổng lồ và siêu anh hùng');b.onclick=openTray}
+ if(b.__z)return;b.__z=1;b.textContent='🎁';b.setAttribute('aria-label','Gifts: giant zoo and superheroes');b.onclick=openTray}
 D.querySelectorAll('#eagb').forEach(function(b,i){if(i)b.remove()});
 setInterval(function(){var all=D.querySelectorAll('#eagb');for(var i=1;i<all.length;i++)all[i].remove();giftBtn()},1200);giftBtn();
 
@@ -7301,4 +7382,171 @@ var sch=0;function scan(){sch=0;D.querySelectorAll('input[type=password]').forEa
 new MutationObserver(function(){if(!sch)sch=setTimeout(scan,400)}).observe(D.documentElement,{childList:true,subtree:true});scan();
 })();
 
+</script>
+
+<style id="la-css">
+#laRoot{--c:#141838;--c2:#1b2050;--bd:#2a3170;--t:#f4f6ff;--m:#a3abd6;position:fixed;inset:0;z-index:9400;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(700px 480px at 85% -5%,#5b45ff40,transparent 70%),radial-gradient(520px 420px at 0 100%,#ff3b5c22,transparent 70%),#0a0d24;color:var(--t);font-family:Nunito,"Segoe UI",system-ui,sans-serif;padding:calc(64px + env(safe-area-inset-top)) 14px 90px}
+html[data-theme=light] #laRoot{--c:#fff;--c2:#f2f4ff;--bd:#d9ddf5;--t:#171a3a;--m:#667099;background:#eef0fb}
+#laRoot.on{display:block;animation:laIn .3s ease both}@keyframes laIn{from{opacity:0;transform:translateY(10px)}}
+#laRoot *{box-sizing:border-box}.la-w{max-width:980px;margin:auto}
+.la-card{background:linear-gradient(160deg,var(--c),var(--c2));border:1px solid var(--bd);border-radius:22px;padding:18px;margin:12px 0}
+.la-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.la-sp{flex:1}
+.la-live{background:#ff3b5c;color:#fff;border-radius:7px;padding:3px 9px;font-weight:900;font-size:12px;letter-spacing:1px;animation:laP 1.4s infinite}@keyframes laP{50%{opacity:.45}}
+.la-h1{font-size:30px;font-weight:900;margin:0}.la-m{color:var(--m);font-size:13px}
+.la-btn{border:0;border-radius:14px;padding:11px 18px;font:800 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(90deg,#2f8bff,#8a4bff);cursor:pointer}
+.la-btn.g{background:var(--c2);border:1px solid var(--bd);color:var(--t)}.la-btn:disabled{opacity:.5}
+.la-stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.la-stats div{background:var(--c2);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center}.la-stats b{display:block;font-size:26px}
+.la-sk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.la-lv{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:10px 12px;border-radius:14px;border:2px solid var(--bd);background:var(--c2);color:inherit;font:700 14px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.la-lv.lock{opacity:.45;cursor:not-allowed}.la-lv:not(.lock):hover{border-color:#8fa0ff}
+.la-bar{height:8px;border-radius:9px;background:#8a93c933;overflow:hidden;flex:1}.la-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf5c,#ff9d3b)}
+.la-opt{display:block;width:100%;text-align:left;margin:7px 0;padding:13px 15px;border-radius:14px;border:2px solid var(--bd);background:var(--c2);color:inherit;font:700 16px inherit;font-family:inherit;cursor:pointer}
+.la-opt.ok{border-color:#3ddc84;background:#12452c;color:#fff}.la-opt.no{border-color:#ff5c6c;background:#4a1620;color:#fff}
+.la-pass{font-size:18px;line-height:1.6;white-space:pre-wrap}.la-say{font-size:22px;font-weight:800;line-height:1.5}
+.la-chip{display:inline-block;margin:4px;padding:8px 13px;border-radius:12px;border:2px solid var(--bd);background:var(--c2);color:inherit;font:700 16px inherit;font-family:inherit;cursor:pointer}
+.la-ans{min-height:52px;border:2px dashed var(--bd);border-radius:14px;padding:8px;margin:10px 0}
+.la-fb{margin-top:12px;padding:12px 14px;border-radius:14px;font-weight:700;line-height:1.5}.la-fb.ok{background:#12452c;color:#d6ffe8}.la-fb.no{background:#4a1620;color:#ffe0e4}
+#laRoot textarea{width:100%;min-height:170px;border-radius:14px;border:2px solid var(--bd);background:var(--c2);color:inherit;padding:12px;font:16px/1.5 inherit;font-family:inherit}
+.ea-side button[data-la]{position:relative}.ea-side button[data-la]::after,#sb button[data-la]::after{content:"LIVE";margin-left:auto;background:#ff3b5c;color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:900;animation:laP 1.4s infinite}
+</style>
+<script id="la-js">
+(function(){
+if(window.__la)return;window.__la=1;
+var D=document,A=Object.assign;
+var LVN=['A1 · Beginner','A2 · Elementary','B1 · Intermediate','B2 · Upper-intermediate','C1 · Advanced'];
+var SK=[['L','🎧','Listening','#2f6bff'],['S','🎤','Speaking','#1fb877'],['R','📖','Reading','#f5842f'],['W','✏️','Writing','#8a4bff']];
+function rng(s){return function(){s|=0;s=s+1831565813|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){r=r||Math.random;a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function pk(a,r){return a[Math.floor(r()*a.length)]}
+function mc(c,pool,r){var o=[c],g=0;while(o.length<4&&g++<300){var x=pk(pool,r);if(o.indexOf(x)<0)o.push(x)}o=shuf(o,r);return{o:o,a:o.indexOf(c)}}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+var NM=[['Anna','she'],['Ben','he'],['Chloe','she'],['David','he'],['Emma','she'],['Farid','he'],['Grace','she'],['Hiro','he'],['Isabel','she'],['Jack','he'],['Lina','she'],['Mark','he']];
+var FOOD=['pizza','rice','soup','apples','noodles','salad','bread','fish','cheese','pasta','eggs','chocolate'];
+var PL=['library','market','station','park','cinema','bakery','museum','pharmacy','gym','bank'];
+var DAY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var CITY=['London','Paris','Tokyo','Sydney','Toronto','Dublin','Madrid','Seoul','Berlin','Hanoi'];
+var TS=[];for(var h=6;h<20;h++)['00','30','45'].forEach(function(m){TS.push(h+':'+m)});
+var RS=['my car broke down','I have a dentist appointment','I have to finish a report','my flight was moved','I am feeling unwell','my sister is visiting'];
+var EV=['the dinner','the meeting','the football match','the concert','the study group'];
+var EFF=[['a city bike-sharing scheme','car use fell'],['free public transport','traffic congestion decreased'],['a sugar tax on drinks','soft drink sales dropped'],['longer school breaks','student concentration improved'],['remote working options','employee satisfaction rose'],['solar panel subsidies','household energy bills fell'],['mandatory recycling rules','landfill waste declined'],['night-time lighting limits','bird collisions decreased'],['green roofs on offices','cooling costs fell'],['online language courses','learner retention improved']];
+var PCT=[8,12,15,18,22,27,31,36,40,45];
+var TOP=['automation','remote work','genetically modified crops','nuclear energy','social media','online learning','tourism','video games','self-driving cars','fast fashion','artificial intelligence','space exploration','urban farming','school uniforms','plastic bans','cryptocurrency','electric vehicles','gene editing','smart cities','gig work'];
+var WT=['online learning','social media','public transport','remote work','fast fashion','tourism','video games','nuclear energy','vegetarian diets','space exploration','school uniforms','four-day work weeks','plastic bans','self-driving cars','universal basic income','homework','celebrity culture','urban farming','artificial intelligence','online privacy','zoos','taxes on junk food','robots in healthcare','long working hours','studying abroad'];
+var GEN={L:[
+ function(r){var n=pk(NM,r)[0],f=pk(FOOD,r);return A({k:n+f,say:n+' likes '+f+'.',q:'What does '+n+' like?'},mc(f,FOOD,r))},
+ function(r){var p=pk(PL,r),d=pk(DAY,r),t=pk(TS,r);return A({k:p+d+t,say:'The '+p+' opens at '+t+' on '+d+'.',q:'What time does the '+p+' open on '+d+'?'},mc(t,TS,r))},
+ function(r){var c=pk(CITY,r),t=pk(TS,r),x=pk([5,10,15,20,25,30,40,45],r),p=1+Math.floor(r()*9),ask=r()<.5,PP=[1,2,3,4,5,6,7,8,9].map(function(i){return'Platform '+i}),XX=[5,10,15,20,25,30,40,45].map(function(i){return i+' minutes'});
+  return A({k:c+t+x+p+ask,say:'Attention please. The '+t+' train to '+c+' is delayed by '+x+' minutes. Passengers should wait on platform '+p+'.',q:ask?'Which platform should passengers wait on?':'How long is the delay?'},ask?mc('Platform '+p,PP,r):mc(x+' minutes',XX,r))},
+ function(r){var a=pk(NM,r)[0],b=pk(NM,r)[0],e=pk(EV,r),d=pk(DAY,r),d2,rs=pk(RS,r),ask=r()<.5;if(a==b)b='Tom';do{d2=pk(DAY,r)}while(d2==d);
+  return A({k:a+b+e+d+d2+rs+ask,say:'Hi '+a+', it is '+b+'. I am sorry, but I cannot come to '+e+' on '+d+' because '+rs+'. Could we meet on '+d2+' instead?',q:ask?'Why can '+b+' not come?':'When does '+b+' suggest meeting?'},ask?mc(rs,RS,r):mc(d2,DAY,r))},
+ function(r){var e=pk(EFF,r),p=pk(PCT,r),ask=r()<.5,W=['The effect may be temporary.','The study was too expensive.','The media exaggerated the results.','The sample was unreliable.'],PS=PCT.map(function(i){return i+' percent'});
+  return A({k:e[0]+p+ask,say:'According to a recent study, '+e[0]+' led to a notable change: '+e[1]+' by '+p+' percent, although the researchers warn that the effect may not last.',q:ask?'What do the researchers warn about?':'By how much did things change?'},ask?(function(){var o=shuf(W,r);return{o:o,a:o.indexOf(W[0])}})():mc(p+' percent',PS,r))}
+ ],
+ S:[
+ function(r){var n=pk(NM,r)[0],c=pk(CITY,r),f=pk(FOOD,r),t=pk([0,1],r)?'My name is '+n+'. I am from '+c+'.':'I like '+f+' and I eat it every day.';return{k:t+n+c+f,say:t}},
+ function(r){var p=pk(PL,r),p2=pk(PL,r);return{k:p+p2,say:'Excuse me, how can I get to the '+p+' from the '+p2+'?'}},
+ function(r){var d=pk(DAY,r),p=pk(PL,r),n=pk(NM,r)[0],f=pk(FOOD,r);return{k:d+p+n+f,say:'Last '+d+', I went to the '+p+' with '+n+' and we had '+f+' for lunch.'}},
+ function(r){var p=pk(PL,r),t=pk(TS,r),n=pk(NM,r)[0];return{k:p+t+n,say:'Although the '+p+' was very crowded, '+n+' managed to finish everything before '+t+'.'}},
+ function(r){var X=['globalisation','social media','urbanisation','automation','climate change','tourism','migration','online education','mass media','technology'],Y=['modern education','public health','family life','global trade','political debate','city planning','the job market','cultural identity','scientific research','everyday communication'],x=pk(X,r),y=pk(Y,r);return{k:x+y,say:'It is widely acknowledged that '+x+' has profoundly influenced '+y+', yet its long-term consequences remain hotly debated.'}}
+ ],
+ R:[
+ function(r){var n=pk(NM,r),J=['nurse','teacher','baker','driver','engineer','chef','pilot','farmer'],j=pk(J,r),p=pk(PL,r),t=pk(TS,r),a=pk([0,1,2],r),H=cap(n[1]);
+  return A({k:n[0]+j+p+t+a,p:n[0]+' is a '+j+'. '+H+' works near the '+p+'. '+H+' starts work at '+t+' every day.',q:a==0?'What is '+n[0]+'’s job?':a==1?'Where does '+n[0]+' work?':'When does '+n[0]+' start work?'},a==0?mc(j,J,r):a==1?mc('Near the '+p,PL.map(function(x){return'Near the '+x}),r):mc(t,TS,r))},
+ function(r){var I=['Backpacks','Headphones','Running shoes','Notebooks','Umbrellas','Winter coats'],it=pk(I,r),pr=pk([9,12,15,19,24,35,49],r),d1=pk(DAY.slice(0,3),r),d2=pk(DAY.slice(4),r),t1=pk(['8:00','9:00','10:00'],r),t2=pk(['17:00','18:00','20:00'],r),a=pk([0,1,2],r),p=pk(PL,r);
+  var PR=[9,12,15,19,24,35,49].map(function(i){return'$'+i});
+  return A({k:it+pr+d1+d2+t1+t2+a+p,p:'BIG SALE at the '+p+'!\n'+it+' for only $'+pr+'.\nOpen from '+d1+' to '+d2+', '+t1+' to '+t2+'.',q:a==0?'How much are the '+it.toLowerCase()+'?':a==1?'When does the shop close?':'Which day does the sale start?'},a==0?mc('$'+pr,PR,r):a==1?mc(t2,['17:00','18:00','20:00','19:00','21:00'],r):mc(d1,DAY,r))},
+ function(r){var c=pk(CITY,r),R=[['banned cars from the centre','traffic had become dangerous','air quality has improved'],['limited plastic bags','rubbish was damaging rivers','the rivers are cleaner'],['opened night libraries','students needed quiet places to study','exam results have risen'],['planted trees along every street','summers were getting hotter','streets feel cooler'],['introduced cheaper bus tickets','many people could not afford travel','bus use has doubled'],['closed its largest coal plant','pollution levels were too high','people breathe more easily']],x=pk(R,r);
+  return A({k:c+x[0],p:'The city of '+c+' has '+x[0]+'. Officials say that '+x[1]+'. Since the new rule began, '+x[2]+'.',q:'Why did the city take this step?'},mc(cap(x[1]),R.map(function(i){return cap(i[1])}),r))},
+ function(r){var p=pk(PL,r),c=pk(CITY,r),y=pk([1890,1925,1950,1975,1990,2005],r),v=pk([20000,50000,120000,300000,800000],r),d=pk(DAY,r),a=pk([0,1,2],r),S=['It is closed on '+d+'s.','It was built after '+(y+20)+'.','Entry to the '+p+' is free.'];
+  return{k:p+c+y+v+d+a,p:'The '+p+' in '+c+' was built in '+y+' and attracts about '+v.toLocaleString('en-US')+' visitors every year. It is closed on '+d+'s.',q:'True, False or Not Given?  “'+S[a]+'”',o:['True','False','Not Given'],a:a==0?0:a==1?1:2}},
+ function(r){var t=pk(TOP,r),a=pk([0,1,2],r),T=[['Critics of '+t+' often overlook its benefits. While challenges certainly exist, the evidence suggests that careful regulation can turn them into real opportunities.','Cautiously optimistic'],['Supporters of '+t+' promise dramatic benefits, yet the evidence remains thin. Until rigorous studies appear, such promises deserve considerable caution.','Sceptical'],['Opinions on '+t+' are sharply divided. Some stress its potential, others its risks, and the data do not yet allow a firm conclusion.','Neutral and balanced']];
+  return A({k:t+a,p:T[a][0],q:'What is the author’s attitude towards '+t+'?'},mc(T[a][1],['Cautiously optimistic','Sceptical','Neutral and balanced','Uncritically enthusiastic'],r),{o:['Cautiously optimistic','Sceptical','Neutral and balanced','Uncritically enthusiastic'],a:['Cautiously optimistic','Sceptical','Neutral and balanced','Uncritically enthusiastic'].indexOf(T[a][1])})}
+ ],
+ W:[
+ function(r){var f=pk(['mother','father','sister','brother','uncle','aunt','friend','teacher'],r),p=pk(PL,r),s='My '+f+' works at the '+p+'.',w=s.replace('.','').split(' '),x=shuf(w,r),g=0;while(x.join(' ')==w.join(' ')&&g++<9)x=shuf(w,r);return{k:s,t:'order',q:'Put the words in the correct order.',ans:s,w:x}},
+ function(r){var n=pk(NM,r)[0],p=pk(PL,r),d=pk(DAY,r),pl=r()<.3,q=(pl?'My friends':n)+' ___ to the '+p+' every '+d+'.';return A({k:q,q:'Choose the correct word: '+q},{o:['go','goes','going','gone'],a:pl?0:1})},
+ function(r){var V=[['go','went','goed','gone','to the '],['buy','bought','buyed','buying','a ticket at the '],['see','saw','seed','seen','a film at the '],['eat','ate','eated','eaten','lunch near the '],['take','took','taked','taken','a photo at the ']],v=pk(V,r),n=pk(NM,r)[0],p=pk(PL,r),t=pk(['Yesterday','Last '+pk(DAY,r),'Two days ago','Last week'],r),ob=v[4]+p;
+  var w=t+', '+n+' '+v[0]+' '+ob+'.',c=t+', '+n+' '+v[1]+' '+ob+'.';var o=shuf([c,t+', '+n+' '+v[2]+' '+ob+'.',t+', '+n+' '+v[3]+' '+ob+'.',t+', '+n+' will '+v[0]+' '+ob+'.'],r);return{k:w,q:'Find the correct sentence. Which one fixes the mistake in: “'+w+'”?',o:o,a:o.indexOf(c)}},
+ function(r){var n=pk(NM,r)[0],p=pk(PL,r),p2=pk(PL,r),k=pk([0,1,2],r),q,c,AD=pk(['very crowded','extremely noisy','rather expensive','quite far away'],r);
+  if(k==0){q='___ the '+p+' was '+AD+', '+n+' enjoyed the visit.';c='Although'}else if(k==1){q='___ the '+p+' was closed, '+n+' went to the '+p2+' instead.';c='Because'}else{q='___ '+n+' leaves now, '+n+' will miss the bus.';c='Unless'}
+  var o=['Although','Because','Unless','However'];return{k:q+AD,q:'Choose the best linking word: '+q,o:o,a:o.indexOf(c)}},
+ function(r){var t=pk(WT,r),a=pk([0,1],r);return{k:t+a,t:'free',min:80,q:a?'Discuss both the advantages and disadvantages of '+t+', and give your own opinion.':'Some people think that '+t+' brings more benefits than drawbacks. To what extent do you agree?'}}
+ ]};
+var BANK=null;
+function build(){var B={};SK.forEach(function(k,si){B[k[0]]={};for(var lv=1;lv<=5;lv++){var r=rng(si*977+lv*131+7),seen={},out=[],g=GEN[k[0]][lv-1],tr=0;
+ while(out.length<50&&tr++<6000){var it=g(r);if(seen[it.k])continue;seen[it.k]=1;it.id=k[0]+lv+'-'+out.length;it.lv=lv;it.sk=k[0];out.push(it)}B[k[0]][lv]=out}});return B}
+function bank(){return BANK||(BANK=build())}
+window.__laBank=bank;
+/* ---------- state ---------- */
+var S={};try{S=JSON.parse(localStorage.getItem('la1'))||{}}catch(e){}S.r=S.r||{};
+function save(){try{localStorage.setItem('la1',JSON.stringify(S))}catch(e){}}
+function prog(sk,lv){var d=0,o=0;bank()[sk][lv].forEach(function(i){if(S.r[i.id]!=null){d++;o+=S.r[i.id]}});return{d:d,o:o}}
+function open_(sk,lv){return lv==1||prog(sk,lv-1).o>=15}
+var root=D.createElement('div');root.id='laRoot';root.setAttribute('translate','no');D.body.appendChild(root);
+var ses=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(t,slow){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.6:.9;var v=speechSynthesis.getVoices().filter(function(x){return/^en/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+/* ---------- screens ---------- */
+function home(){ses=null;var tot=0,ok=0,mast=0;SK.forEach(function(k){for(var l=1;l<=5;l++){var p=prog(k[0],l);tot+=p.d;ok+=p.o}});
+ var h='<div class="la-w"><div class="la-row"><button class="la-btn g" data-a="close">← Back</button><span class="la-sp"></span><span class="la-live">LIVE</span></div>'
+ +'<div class="la-card"><h1 class="la-h1">🔴 Live Academy</h1><p class="la-m" style="font-size:15px">1,000 tests · Listening · Speaking · Reading · Writing · from A1 to C1. Questions are reshuffled every time you open the academy.</p>'
+ +'<div class="la-stats"><div><b>'+tot+'/1000</b><span class="la-m">Tests answered</span></div><div><b>'+ok+'</b><span class="la-m">Correct</span></div><div><b>'+(tot?Math.round(ok/tot*100):0)+'%</b><span class="la-m">Accuracy</span></div></div>'
+ +'<div class="la-row" style="margin-top:14px"><button class="la-btn" data-a="mix">▶ Start Live Mixed Test (20 questions)</button><span class="la-m">5 questions per skill at your current level</span></div></div><div class="la-sk">';
+ SK.forEach(function(k){h+='<div class="la-card" style="border-color:'+k[3]+'88"><div class="la-row"><span style="font-size:30px">'+k[1]+'</span><b style="font-size:20px">'+k[2]+'</b><span class="la-sp"></span><span class="la-m">250 tests</span></div>';
+  for(var l=1;l<=5;l++){var p=prog(k[0],l),u=open_(k[0],l);h+='<button class="la-lv'+(u?'':' lock')+'" data-a="lv" data-s="'+k[0]+'" data-l="'+l+'"><span>'+(u?'▶':'🔒')+'</span><span style="min-width:150px">'+LVN[l-1]+'</span><span class="la-bar"><i style="width:'+p.d*2+'%"></i></span><span class="la-m">'+p.o+'/50</span></button>'}
+  h+='</div>'});
+ h+='</div><div class="la-card la-m">Roadmap rule: answer 15 questions correctly in a level to unlock the next one. Each round has 10 questions, and unseen questions come first. <button class="la-btn g" data-a="reset" style="padding:6px 12px;font-size:12px;margin-left:8px">Reset progress</button></div></div>';
+ root.innerHTML=h;root.scrollTop=0}
+function pick(a,n){var u=shuf(a.filter(function(i){return S.r[i.id]==null})),s=shuf(a.filter(function(i){return S.r[i.id]!=null}));return u.concat(s).slice(0,n)}
+function start(sk,lv){var it;if(sk=='M'){it=[];SK.forEach(function(k){var l=1;while(l<5&&open_(k[0],l+1)&&prog(k[0],l).d>=10)l++;it=it.concat(pick(bank()[k[0]][l],5))});it=shuf(it)}else it=pick(bank()[sk][lv],10);
+ ses={items:it,i:0,ok:0,bad:[],lab:sk=='M'?'Live Mixed Test':SK.filter(function(k){return k[0]==sk})[0][2]+' · '+LVN[lv-1],ans:false};q()}
+function q(){var it=ses.items[ses.i],sk=SK.filter(function(k){return k[0]==it.sk})[0];ses.ans=false;ses.cur=[];
+ var h='<div class="la-w"><div class="la-row"><button class="la-btn g" data-a="home">✕ Exit</button><b>'+esc(ses.lab)+'</b><span class="la-sp"></span><span class="la-m">'+(ses.i+1)+' / '+ses.items.length+'</span></div><div class="la-bar" style="margin:12px 0"><i style="width:'+ses.i/ses.items.length*100+'%"></i></div>'
+ +'<div class="la-card"><div class="la-m">'+sk[1]+' '+sk[2]+' · '+LVN[it.lv-1]+'</div>';
+ if(it.sk=='L')h+='<div class="la-row" style="margin:10px 0"><button class="la-btn" data-a="play">🔊 Play</button><button class="la-btn g" data-a="slow">🐢 Slow</button></div><p class="la-say">'+esc(it.q)+'</p>'+opts(it);
+ else if(it.sk=='R')h+='<div class="la-pass" style="margin:10px 0;padding:14px;border-radius:14px;background:#ffffff0d">'+esc(it.p)+'</div><p class="la-say" style="font-size:19px">'+esc(it.q)+'</p>'+opts(it);
+ else if(it.sk=='S')h+='<p class="la-m" style="margin:10px 0 4px">Read this sentence aloud:</p><p class="la-say">“'+esc(it.say)+'”</p><div class="la-row"><button class="la-btn g" data-a="play">🔊 Listen</button>'+(SR?'<button class="la-btn" data-a="mic">🎤 Speak now</button>':'')+'</div><div class="la-m" id="laHeard" style="margin-top:10px">'+(SR?'Tap Speak now and read the sentence. Your score is based on matching words.':'Speech recognition is not available in this browser. Read it aloud, then rate yourself:')+'</div>'+(SR?'':'<div class="la-row" style="margin-top:8px"><button class="la-btn" data-a="self" data-v="1">✅ I said it well</button><button class="la-btn g" data-a="self" data-v="0">🔁 Need more practice</button></div>');
+ else if(it.t=='order')h+='<p class="la-say" style="font-size:19px">'+esc(it.q)+'</p><div class="la-ans" id="laAns"></div><div id="laPool">'+it.w.map(function(w,i){return'<button class="la-chip" data-a="w" data-i="'+i+'">'+esc(w)+'</button>'}).join('')+'</div><div class="la-row" style="margin-top:10px"><button class="la-btn" data-a="chk">Check</button><button class="la-btn g" data-a="clr">Reset</button></div>';
+ else if(it.t=='free')h+='<p class="la-say" style="font-size:19px">'+esc(it.q)+'</p><p class="la-m">Write at least '+it.min+' words and use linking words such as however, moreover, although and for example.</p><textarea id="laTa" placeholder="Start writing here…"></textarea><div class="la-row" style="margin-top:8px"><button class="la-btn" data-a="free">Check my writing</button><span class="la-m" id="laWc">0 words</span></div>';
+ else h+='<p class="la-say" style="font-size:19px">'+esc(it.q)+'</p>'+opts(it);
+ h+='<div id="laFb"></div></div></div>';root.innerHTML=h;root.scrollTop=0;if(it.sk=='L')setTimeout(function(){say(it.say)},250)}
+function opts(it){return it.o.map(function(o,i){return'<button class="la-opt" data-a="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join('')}
+function fin(ok,msg){if(ses.ans)return;ses.ans=true;var it=ses.items[ses.i];if(ok)ses.ok++;else ses.bad.push(it);S.r[it.id]=Math.max(S.r[it.id]||0,ok?1:0);save();
+ var last=ses.i>=ses.items.length-1;D.getElementById('laFb').innerHTML='<div class="la-fb '+(ok?'ok':'no')+'">'+(ok?'✅ Correct! ':'❌ Not quite. ')+msg+'</div><div style="margin-top:12px"><button class="la-btn" data-a="next">'+(last?'See results':'Next →')+'</button></div>'}
+function corr(it){return it.t=='order'?it.ans:it.sk=='S'?it.say:it.o?it.o[it.a]:''}
+function result(){var n=ses.items.length,p=Math.round(ses.ok/n*100);try{if(typeof xpAdd==='function')xpAdd(ses.ok*2)}catch(e){}
+ var h='<div class="la-w"><div class="la-card" style="text-align:center"><div style="font-size:56px">'+(p>=80?'🏆':p>=50?'👏':'💪')+'</div><h1 class="la-h1">'+ses.ok+' / '+n+' correct</h1><p class="la-m">'+(p>=80?'Excellent work! Your roadmap is moving fast.':p>=50?'Good job! Review the mistakes below and try another round.':'Keep going. Every round makes you stronger.')+'</p><div class="la-row" style="justify-content:center"><button class="la-btn" data-a="again">▶ Another round</button><button class="la-btn g" data-a="home">Roadmap</button></div></div>';
+ if(ses.bad.length){h+='<div class="la-card"><b>Review your mistakes</b>';ses.bad.forEach(function(it){h+='<div style="margin:12px 0;padding-top:10px;border-top:1px solid var(--bd)"><div>'+esc(it.q||it.say||'')+'</div><div class="la-m">Answer: <b style="color:#3ddc84">'+esc(corr(it)||'—')+'</b></div></div>'});h+='</div>'}
+ root.innerHTML=h+'</div>';root.scrollTop=0}
+/* ---------- events ---------- */
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9’' ]/g,' ').replace(/\s+/g,' ').trim()}
+root.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,it=ses&&ses.items[ses.i];
+ if(a=='close'){root.classList.remove('on');try{speechSynthesis.cancel()}catch(x){}}
+ else if(a=='home')home();
+ else if(a=='mix')start('M');
+ else if(a=='lv'){if(open_(b.dataset.s,+b.dataset.l)){ses0={s:b.dataset.s,l:+b.dataset.l};start(ses0.s,ses0.l)}else{b.animate&&b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],200)}}
+ else if(a=='again'){ses0?start(ses0.s,ses0.l):start('M')}
+ else if(a=='reset'){if(confirm('Reset all Live Academy progress?')){S={r:{}};save();home()}}
+ else if(a=='play')say(it.say);else if(a=='slow')say(it.say,1);
+ else if(a=='opt'&&!ses.ans){var i=+b.dataset.i,ok=i==it.a;[].forEach.call(root.querySelectorAll('.la-opt'),function(o,j){o.classList.toggle('ok',j==it.a);if(j==i&&!ok)o.classList.add('no')});fin(ok,it.sk=='L'?'Transcript: “'+esc(it.say)+'”':'Answer: '+esc(it.o[it.a]))}
+ else if(a=='w'&&!ses.ans){ses.cur.push(b.textContent);b.style.display='none';D.getElementById('laAns').innerHTML=ses.cur.map(function(w){return'<span class="la-chip">'+esc(w)+'</span>'}).join('')}
+ else if(a=='clr'&&!ses.ans){ses.cur=[];D.getElementById('laAns').innerHTML='';[].forEach.call(root.querySelectorAll('#laPool .la-chip'),function(c){c.style.display=''})}
+ else if(a=='chk'){var s=ses.cur.join(' ')+'.';fin(s==it.ans,'Correct sentence: '+esc(it.ans))}
+ else if(a=='free'){var t=D.getElementById('laTa').value,w=t.trim().split(/\s+/).filter(Boolean).length,c=(t.match(/\b(however|moreover|furthermore|therefore|although|while|in addition|on the other hand|for example|in conclusion|consequently|despite)\b/gi)||[]).length;
+  fin(w>=it.min&&c>=2,'Words: '+w+'/'+it.min+' · Linking words: '+c+'/2. '+(w>=it.min&&c>=2?'Great structure!':'Add more ideas and linking words, then try again next round.'))}
+ else if(a=='self')fin(b.dataset.v=='1','Self-check saved. Sentence: “'+esc(it.say)+'”');
+ else if(a=='mic'){var rc=new SR();rc.lang='en-US';rc.interimResults=false;D.getElementById('laHeard').textContent='🎙️ Listening…';
+  rc.onresult=function(ev){var t=ev.results[0][0].transcript,A1=norm(it.say).split(' '),B1=norm(t).split(' '),h=0;A1.forEach(function(w){if(B1.indexOf(w)>-1)h++});var p=Math.round(h/A1.length*100);D.getElementById('laHeard').innerHTML='You said: “'+esc(t)+'”';fin(p>=70,'Pronunciation match: '+p+'%.')};
+  rc.onerror=function(){D.getElementById('laHeard').textContent='Microphone unavailable. Please allow microphone access and try again.'};try{rc.start()}catch(x){}}
+ else if(a=='next'){ses.i++;ses.i>=ses.items.length?result():q()}});
+var ses0=null;
+root.addEventListener('input',function(e){if(e.target.id=='laTa'){var n=e.target.value.trim().split(/\s+/).filter(Boolean).length;D.getElementById('laWc').textContent=n+' words'}});
+/* ---------- sidebar injection ---------- */
+function openLA(){bank();home();root.classList.add('on');try{var bd=D.getElementById('ea-rail-bd');bd&&bd.click()}catch(e){}}
+D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-la]');if(t){e.preventDefault();e.stopPropagation();openLA()}},true);
+var tm=0;function inject(){tm=0;var s=D.querySelector('#eadash .ea-side');
+ if(s&&!s.querySelector('[data-la]')){var b=D.createElement('button');b.setAttribute('data-la','1');b.innerHTML='<i>🔴</i>Live Academy';var h=s.querySelector('[data-n=home]');s.insertBefore(b,h?h.nextSibling:s.firstChild)}
+ var sb=D.getElementById('sb');if(sb&&!sb.querySelector('[data-la]')){var c=D.createElement('button');c.className='sbi';c.setAttribute('data-la','1');c.innerHTML='<span>🔴</span>Live Academy';sb.insertBefore(c,sb.children[1]||null)}var rl=D.getElementById('ea-rail');if(rl&&!rl.querySelector('[data-la]')){var d=D.createElement('button');d.className='it';d.setAttribute('data-la','1');d.style.cssText='--g:linear-gradient(135deg,#ff3d3d,#ff8a1c);--s:#ff3d3d';d.innerHTML='<i>🔴</i><span>Live Academy</span>';rl.insertBefore(d,rl.querySelector('.it'))}}
+new MutationObserver(function(){if(!tm)tm=setTimeout(inject,150)}).observe(D.body,{childList:true,subtree:true});inject();
+})();
 </script>
