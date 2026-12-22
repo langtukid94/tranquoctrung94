@@ -3677,3 +3677,155 @@ setInterval(function(){
  for(var p=t.parentElement;p&&p!==D.body;p=p.parentElement){if(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight){p.classList.add("zs-y");break}}
 },500);
 })();</script>
+
+<style id="x-css">#dlg-btn,#ea-long100-btn{display:none!important}
+#gate{flex-wrap:wrap;gap:22px;align-content:safe center;background:radial-gradient(circle at 20% 15%,#3b2a8c,#0d0b2b 70%)!important}
+.xtv{width:min(520px,100%);color:#fff;text-align:left}
+.xscr{position:relative;aspect-ratio:16/10;border:10px solid #07060f;border-radius:22px;overflow:hidden;box-shadow:0 0 50px #7c6bff88}
+.xscr span{position:absolute;bottom:18%;font-size:clamp(56px,13vw,96px);animation:xbob 1.6s ease-in-out infinite alternate}
+.xscr .xa{left:9%}.xscr .xb{right:9%;animation-delay:-.8s}.xscr .xp{top:8%;left:-20%;bottom:auto;font-size:44px;animation:xfly 9s linear infinite}
+.xscr p{position:absolute;left:8px;right:8px;bottom:0;margin:8px;padding:6px 12px;border-radius:12px;background:#fff;color:#17123a;font-weight:700;text-align:center}
+.xch{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.xch button{flex:none;border:2px solid #fff3;border-radius:12px;padding:10px;color:#fff;background:#262052;cursor:pointer}.xch button[aria-pressed=true]{border-color:#fff}
+.xpane{position:fixed;top:0;right:0;bottom:0;left:var(--rail,0px);z-index:9300;display:flex;flex-direction:column;background:#100d26;color:#f4f3ff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px env(safe-area-inset-bottom,10px);font:16px/1.5 system-ui}
+.xpane header{display:flex;justify-content:space-between;align-items:center;gap:8px}.xpane h2{margin:4px 0;font-size:20px}
+.xpane button,.xpane input,.xpane select{font:inherit;color:#fff;background:#2b2560;border:0;border-radius:12px;padding:9px 13px;margin:3px;cursor:pointer}
+.xpane input[type=checkbox]{margin-right:4px}.xpane .xgo{background:#d9366f}
+.xsplit{flex:1;min-height:0;display:grid;grid-template-columns:minmax(200px,290px) 1fr;gap:14px}.xlist,.xview{overflow:auto;min-height:0}
+.xpane .xrow{display:block;width:100%;text-align:left}
+.xline{display:flex;gap:8px;align-items:center;margin:8px 0}.xline.r{flex-direction:row-reverse}.xline i{font:30px/1 system-ui}.xline button{text-align:left;max-width:80%}.xline.on button{background:#6b4ee6}.xline.on i{animation:xbob .4s infinite alternate}
+.xchat{flex:1;min-height:0;display:flex;flex-direction:column;width:min(720px,100%);margin:auto}.xav{font-size:64px;text-align:center;animation:xbob 2s infinite alternate}.xav.talk{animation-duration:.25s}
+.xlog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}.xmsg{padding:10px 14px;border-radius:16px;background:#2b2560;align-self:flex-start;max-width:85%}.xmsg.me{align-self:flex-end;background:#3457c9}.xmsg.tip{background:#5a4310;font-size:14px}
+.xsend{display:flex}.xsend input{flex:1;min-width:0}.xpane .live{animation:xbob .4s infinite alternate}.xlock{margin:auto;max-width:360px;text-align:center}
+@keyframes xbob{to{transform:translateY(-10px) rotate(3deg)}}@keyframes xfly{to{left:110%}}
+@media(max-width:759px){.xsplit{display:block;overflow:auto}.xlist{max-height:40%}}
+@media(prefers-reduced-motion:reduce){.xscr span,.xav,.xline i,.xpane .live{animation:none!important}}
+</style>
+<script id="x-live-js">(function(){
+var D=document;
+var C="https://commons.wikimedia.org/wiki/";
+var V=[["Sam · Cape Town","WIKITONGUES- Sam speaking English.webm","Bogreudell, CC BY-SA 4.0"],["Sandra · New York","WIKITONGUES- Sandra speaking English and Guyanese Creole.webm","Wikitongues, Elise Lieberman, CC BY-SA 4.0"],["Kangkana · India","WIKITONGUES- Kangkana speaking Assamese and English.webm","Wikitongues, Kangkana Kuwali Brahma, CC BY-SA 4.0"],["Musuweu · Namibia","WIKITONGUES- Musuweu speaking English and Subiya.webm","Wikitongues, Musuweu Theron Kolokwe, Creative Commons"],["Meetup","WikipediaMeetup.webm","Wikimedia Commons, CC BY-SA 3.0"],["Wiki Minute","How can you join the Wikimedia free knowledge movement – A WIKI MINUTE 16-9.webm","Wikimedia Foundation, CC BY-SA 3.0"]].map(function(v){var f=encodeURIComponent(v[1].replace(/ /g,"_"));return{n:v[0],src:C+"Special:FilePath/"+f,page:C+"File:"+f,by:v[2]}});
+function db(mode,fn){return new Promise(function(ok,no){var o=indexedDB.open("x_media",1);o.onupgradeneeded=function(){o.result.createObjectStore("v",{autoIncrement:true})};o.onerror=no;o.onsuccess=function(){var t=o.result.transaction("v",mode),r=fn(t.objectStore("v"));t.oncomplete=function(){ok(r.result)};t.onerror=t.onabort=no}})}
+function mk(t,c){var e=D.createElement(t);if(c)e.className=c;return e}
+window.xStage=function(){
+ var box=mk("div","xst"),hero=mk("div","xhero"),v=mk("video"),cap=mk("div","xcap"),wall=mk("div","xwall"),bar=mk("div","xbar"),file=mk("input"),cur=0,list=[],auto=false;
+ v.controls=true;v.preload="none";v.playsInline=true;hero.append(v,cap);
+ function play(i,go){cur=(i+list.length)%list.length;var m=list[cur];v.pause();v.src=m.src;if(go)v.play().catch(function(){});
+  cap.textContent="";var b=mk("b");b.textContent=m.n;cap.append(b," "+m.by+" ");if(m.page){var a=mk("a");a.href=m.page;a.target="_blank";a.rel="noopener";a.textContent="Source and license";cap.append(a)}
+  [].forEach.call(wall.children,function(t,j){t.classList.toggle("on",j===cur)})}
+ function tile(m){var i=list.push(m)-1,t=mk("button");t.type="button";t.textContent="▶ "+m.n;t.onclick=function(){play(i,true)};wall.appendChild(t)}
+ function mine(f){tile({n:"My video "+(list.length-V.length+1),src:URL.createObjectURL(f),by:"Your own file"})}
+ v.onerror=function(){cap.textContent="This video could not load. Check the internet connection, pick another one, or add your own."};
+ v.onended=function(){play(cur+1,true)};
+ function ctl(x,f){var b=mk("button");b.type="button";b.textContent=x;b.onclick=f;bar.appendChild(b)}
+ ctl("🔊 Sound",function(){v.muted=!v.muted});ctl("🐢 Slow",function(){v.playbackRate=v.playbackRate<1?1:.75;this.textContent=v.playbackRate<1?"🐇 Normal":"🐢 Slow"});ctl("⛶ Full screen",function(){(v.requestFullscreen||v.webkitEnterFullscreen).call(v)});ctl("＋ Add my videos",function(){file.click()});
+ file.type="file";file.accept="video/*";file.multiple=true;file.hidden=true;
+ file.onchange=function(){[].forEach.call(file.files,function(f){mine(f);db("readwrite",function(s){return s.add(f)}).catch(function(){cap.textContent="Added for now, but this browser could not save it."})});play(list.length-1,true)};
+ V.forEach(tile);box.append(hero,bar,wall,file);play(0);
+ db("readonly",function(s){return s.getAll()}).then(function(a){a.forEach(mine)}).catch(function(){});
+ 
+ return box};
+})();
+</script>
+<script id="x-js">(function(){
+var D=document,W=window,$=function(s){return D.querySelector(s)};
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,f,c){var b=el("button",c,x);b.type="button";b.onclick=f;return b}
+function say(t,p,end){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.pitch=p||1;u.rate=+(($("#rate")||{}).value||.9);u.onend=end||null;speechSynthesis.speak(u)}catch(e){}}
+var run=0,rec=null;
+function hush(){run++;try{speechSynthesis.cancel()}catch(e){}if(rec){try{rec.abort()}catch(e){}rec=null}}
+
+/* TV on the welcome screen */
+var CH=[["Café","☕","👩‍🍳","🧑","A latte, please!","#ffb457,#e8527a"],["Airport","✈️","👨‍✈️","🧳","Where is gate twelve?","#46c2ff,#4b53d6"],["Office","💡","👩‍💼","👨‍💻","Let’s start the meeting.","#43d9a3,#12708a"],["Park","🎈","🧒","🐕","What a lovely day!","#b98cff,#5b2bb5"]],photos=[],n=0;
+function tv(){
+ var box=el("div","xtv");box.innerHTML='<div class="xscr"><span class="xp"></span><span class="xa"></span><span class="xb"></span><p></p></div><div class="xch"></div><div class="xinfo"><b>Guest:</b> explore freely, nothing is saved.<br><b>👑 VIP:</b> saved progress and Speaking Chat AI.</div>';
+ var scr=box.firstChild,bar=box.children[1];
+ function show(i){n=i%(CH.length+photos.length);var c=CH[n],s=scr.children;scr.style.background=c?"linear-gradient(160deg,"+c[5]+")":"center/cover url("+photos[n-CH.length]+")";s[0].textContent=c?c[1]:"";s[1].textContent=c?c[2]:"";s[2].textContent=c?c[3]:"";s[3].textContent=c?c[4]:"Your photo";[].forEach.call(bar.children,function(b,j){b.setAttribute("aria-pressed",j===n)})}
+ CH.forEach(function(c,i){var b=btn(c[2]+" "+c[0],function(){show(i)});b.style.background="linear-gradient(160deg,"+c[5]+")";bar.appendChild(b)});
+ var f=el("input");f.type="file";f.accept="image/*";f.multiple=true;f.hidden=true;
+ f.onchange=function(){[].forEach.call(f.files,function(x){photos.push(URL.createObjectURL(x));var j=CH.length+photos.length-1,b=btn("🖼 Photo "+photos.length,function(){show(j)});bar.insertBefore(b,add)});show(CH.length)};
+ var add=btn("＋ My photos",function(){f.click()});bar.appendChild(add);box.appendChild(f);
+ var t=setInterval(function(){if(!box.isConnected)return clearInterval(t);if(!D.hidden&&!matchMedia("(prefers-reduced-motion:reduce)").matches)show(n+1)},4000);
+ show(0);return box}
+function gate(){var g=$("#gate");if(!g||g.querySelector(".xst"))return;g.insertBefore(window.xStage(),g.firstChild);var b=g.querySelector("#gg");if(b)b.textContent="🎒 Play as a guest";b=g.querySelector("#go");if(b&&/Sign|Đăng nhập/.test(b.textContent))b.textContent="👑 Sign in to VIP account"}
+
+/* Full-screen section beside the left bar */
+var pane;
+function close(){hush();if(pane){pane.querySelectorAll("video").forEach(function(v){v.pause();v.removeAttribute("src");v.load()});pane.remove();pane=null}}
+function open(title){close();pane=el("div","xpane keepvi");pane.translate=false;var h=el("header");h.append(el("h2",null,title),btn("✕ Close",close));pane.appendChild(h);D.body.appendChild(pane);var bd=$("#ea-rail-bd");bd&&bd.click();return pane}
+
+function dialogues(){
+ var p=open("💬 100 long dialogues"),L=W.__dlg||[],wrap=el("div","xsplit"),list=el("div","xlist"),view=el("div","xview"),s=el("input"),sel=el("select");
+ s.placeholder="Search dialogues";sel.add(new Option("All topics",""));
+ var topic=function(d){return d.t.replace(/ \d+:.*$/,"")};
+ L.map(topic).filter(function(x,i,a){return a.indexOf(x)===i}).forEach(function(x){sel.add(new Option(x,x))});
+ var items=el("div");list.append(s,sel,items);wrap.append(list,view);p.appendChild(wrap);
+ function fill(){items.textContent="";L.forEach(function(d){if((!sel.value||topic(d)===sel.value)&&d.t.toLowerCase().indexOf(s.value.toLowerCase())>=0)items.appendChild(btn(d.t,function(){show(d)},"xrow"))})}
+ function show(d){hush();view.textContent="";var rows=[];
+  function play(i){var id=run;(function next(i){if(id!==run||i>=d.l.length)return;rows.forEach(function(r,j){r.classList.toggle("on",i===j)});rows[i].scrollIntoView({block:"nearest"});say(d.l[i],i%2?.85:1.2,function(){next(i+1)})})(i)}
+  view.append(el("h3",null,d.t),btn("▶ Play all",function(){hush();play(0)},"xgo"),btn("⏹ Stop",hush));
+  d.l.forEach(function(x,i){var r=el("div","xline"+(i%2?" r":""));r.append(el("i",null,i%2?"🧑":"👩"),btn((i%2?d.b:d.a)+": "+x,function(){hush();say(x,i%2?.85:1.2)}));rows.push(r);view.appendChild(r)});view.scrollTop=0;if(innerWidth<760)view.scrollIntoView()}
+ s.oninput=sel.onchange=fill;fill();if(L[0])show(L[0]);else view.textContent="Dialogues are still loading. Close this and open it again."}
+
+/* VIP speaking coach */
+var SC={"Free talk":["Hi! How was your day?","What did you enjoy most?","Why do you like that?","What will you do tomorrow?"],"Job interview":["Welcome. Please tell me about yourself.","What are your strengths?","Tell me about a problem you solved.","Why should we hire you?"],"Restaurant":["Good evening! Do you have a reservation?","What would you like to drink?","Are you ready to order?","How was your meal?"],"Travel":["Hello! Where are you flying today?","How many bags do you have?","Would you like a window or an aisle seat?","What will you do there?"]};
+function tips(t){var r=[];[[/\bi am agree\b/i,"Say “I agree”."],[/\b(he|she|it) (don't|have|go|like|want)\b/i,"After he, she or it use doesn’t, has, goes, likes, wants."],[/\byesterday\b.*\b(go|eat|see|buy)\b/i,"Use the past: went, ate, saw, bought."],[/\bmore (better|bigger|easier)\b/i,"Drop “more”."],[/\bpeople is\b/i,"Say “people are”."]].forEach(function(x){if(x[0].test(t))r.push(x[1])});if(t.split(/\s+/).length<5)r.push("Try a longer sentence with “because…”.");return r.join(" ")}
+function uid(){return W.__uid||"guest"}
+function load(k){var v=localStorage.getItem(k);if(v==null&&W.__mode==="vip"&&W.__R)try{v=W.__R.g.call(localStorage,k+"@"+uid())}catch(e){}return v}
+function save(k,v){localStorage.setItem(k,v);if(W.__mode==="vip"&&W.__R)try{W.__R.s.call(localStorage,k+"@"+uid(),v)}catch(e){return false}return true}
+var restored=false,lastTh=null;
+function keepTeddy(){if(W.__mode!=="vip")return;
+ if(!restored){restored=true;var v=load("th");if(v){localStorage.setItem("th",v);try{if(typeof hist!=="undefined"&&!hist.length)JSON.parse(v).forEach(function(m){hist.push(m)})}catch(e){}}}
+ var t=localStorage.getItem("th");if(t&&t!==lastTh){lastTh=t;save("th",t)}}
+function download(name,msgs){var a=el("a");a.href=URL.createObjectURL(new Blob([msgs.map(function(m){return (m.role==="user"?"You: ":"AI: ")+m.content}).join("\n\n")],{type:"text/plain"}));a.download=name+".txt";D.body.appendChild(a);a.click();a.remove()}
+function chat(){
+ var p=open("🎙 Speaking Chat");
+ if(W.__mode!=="vip"){p.appendChild(el("p","xlock","👑 This is a VIP feature. Exit guest mode and sign in to your VIP account to use it."));return}
+ keepTeddy();
+ var all=[];try{all=JSON.parse(load("x_chats"))||[]}catch(e){}
+ var wrap=el("div","xgpt"),side=el("div","xside"),list=el("div"),main=el("div","xchat"),log=el("div","xlog"),row=el("div","xsend"),inp=el("textarea"),sel=el("select"),smart=el("input"),lab=el("label"),av=el("div","xav","🤖"),cur=null,busy=false;
+ Object.keys(SC).forEach(function(k){sel.add(new Option(k,k))});smart.type="checkbox";lab.append(smart," Smart AI (online: messages go to Puter; sign-in may be asked)");
+ function persist(){if(!save("x_chats",JSON.stringify(all.slice(0,40))))add("tip","Storage is full, so this chat may not be kept. Delete old chats or download them.")}
+ function add(who,t){var m=el("div","xmsg "+who,t);log.appendChild(m);log.scrollTop=1e9;return m}
+ function draw(){list.textContent="";all.forEach(function(c){var r=el("div","xitem");r.append(btn(c.title,function(){show(c)},c===cur?"on":""),btn("🗑",function(){if(this.dataset.sure){all.splice(all.indexOf(c),1);persist();if(c===cur)cur=null;all[0]?show(cur||all[0]):fresh()}else{this.dataset.sure=1;this.textContent="Delete?"}}));list.appendChild(r)})}
+ function show(c){hush();busy=false;cur=c;sel.value=c.s;log.textContent="";c.m.forEach(function(m){add(m.role==="user"?"me":"ai",m.content)});draw()}
+ function fresh(){var c={title:"New chat",s:sel.value,m:[{role:"assistant",content:SC[sel.value][0]}]};all.unshift(c);show(c);persist()}
+ function teddy(){hush();cur=null;draw();log.textContent="";var h=[];try{h=JSON.parse(load("th"))||[]}catch(e){}
+  if(!h.length)return add("tip","No Teddy AI messages saved yet.");log.appendChild(btn("⬇ Download Teddy chat",function(){download("teddy-chat",h)},"xgo"));h.forEach(function(m){add(m.role==="user"?"me":"ai",m.content)})}
+ function speak(t){av.classList.add("talk");say(t,1.1,function(){av.classList.remove("talk")})}
+ async function send(){var t=inp.value.trim();if(!t||busy)return;if(!cur)fresh();var c=cur;busy=true;inp.value="";
+  if(c.title==="New chat")c.title=t.slice(0,32);c.m.push({role:"user",content:t});add("me",t);persist();draw();var m=add("ai","…"),a="";
+  if(smart.checked&&W.puterChat){try{a=await W.puterChat([{role:"system",content:"You are a friendly English speaking coach. Role-play: "+c.s+". Reply in simple English, max 60 words. Correct one mistake if any, then ask one question."}].concat(c.m),function(x){m.textContent=x})}catch(e){add("tip","Smart AI is unavailable here, so the offline coach replied.")}}
+  if(!a){var f=tips(t),n=c.m.filter(function(x){return x.role==="user"}).length;a=(f?"Tip: "+f+" ":"Nice answer! ")+(SC[c.s][n]||"Great practice! Can you tell me more?")}
+  c.m.push({role:"assistant",content:a});persist();if(c===cur&&p.isConnected){m.textContent=a;speak(a);busy=false}}
+ var mic=btn("🎤",function(){var R=W.SpeechRecognition||W.webkitSpeechRecognition;if(!R)return add("tip","This browser has no speech recognition. Try Chrome, or type below.");hush();rec=new R();rec.lang="en-US";mic.classList.add("live");rec.onresult=function(e){inp.value=e.results[0][0].transcript;send()};rec.onerror=function(e){add("tip","Microphone problem ("+e.error+"). Allow the mic or type instead.")};rec.onend=function(){mic.classList.remove("live")};rec.start()},"xgo");
+ inp.rows=1;inp.placeholder="Message Speaking Chat";inp.onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};sel.onchange=fresh;
+ side.append(btn("＋ New chat",fresh,"xgo"),sel,btn("🧸 Teddy AI history",teddy),list);
+ row.append(mic,inp,btn("➤",send));main.append(av,lab,log,row);wrap.append(side,main);p.appendChild(wrap);all[0]?show(all[0]):fresh()}
+function item(id,ic,label,c1,c2,f){var x=btn("",function(e){e.stopPropagation();f()},"it");x.id=id;x.style.cssText="--g:linear-gradient(135deg,"+c1+","+c2+");--s:"+c1;x.innerHTML='<i><span class="e3d" data-e="'+ic+'">'+ic+'</span></i><span>'+label+'</span>';return x}
+function rail(){var r=$("#ea-rail");if(!r||$("#x-dlg"))return;var at=r.querySelector("[data-v=liveacademy]")||r.children[2]||null,box=at?at.parentNode:r;box.insertBefore(item("x-live","🎬","Real People TV","#f97316","#e11d48",function(){open("🎬 Real People TV").appendChild(window.xStage())}),at);box.insertBefore(item("x-chat","🎙","Speaking Chat","#d946ef","#7c3aed",chat),at);box.insertBefore(item("x-dlg","💬","100 Dialogues","#06b6d4","#3b82f6",dialogues),at)}
+D.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#ea-rail button");if(t&&!/^x-/.test(t.id))close()},true);
+setInterval(function(){gate();rail();keepTeddy()},600);
+})();
+</script>
+<style id="x-fix">
+.xgpt{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr;gap:12px}.xside{overflow:auto;background:#09071a;border-radius:14px;padding:8px}.xside>button,.xside>select{width:calc(100% - 6px)}
+.xitem{display:flex}.xitem button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.xitem button.on{background:#6b4ee6}
+.xgpt .xchat{min-width:0;min-height:0}.xmsg{white-space:pre-wrap}.xsend textarea{flex:1;min-width:0;resize:none;font:inherit;color:#fff;background:#2b2560;border:0;border-radius:18px;padding:12px}
+@media(max-width:759px){.xgpt{grid-template-columns:1fr;grid-template-rows:35% 1fr}}
+/* keep the crown and purple fire moving, even when system animations are off */
+html body #lx-card#lx-card{animation:v2run 4s linear infinite!important;animation-play-state:running!important}
+html body #lx-card#lx-card svg{animation:v2crown 1.4s ease-in-out infinite!important;animation-play-state:running!important}
+html body #lx-card#lx-card .v2fire{display:block!important}
+html body #lx-card#lx-card .v2fire i{animation-name:v2flame!important;animation-duration:1.3s!important;animation-timing-function:ease-out!important;animation-iteration-count:infinite!important;animation-play-state:running!important}
+</style>
+<style>html body #ea-rail button#dlg-btn,html body button#ea-long100-btn{display:none!important}</style>
+<style id="x-live-css">
+.xst{width:min(1100px,100%);margin:0 auto;color:#fff;text-align:left;font:15px/1.45 system-ui}.xpane .xst{flex:1;min-height:0;overflow:auto}
+.xhero{position:relative;border-radius:20px;overflow:hidden;background:#000;border:2px solid #ffffff30;box-shadow:0 0 70px #a855f7aa}.xhero video{display:block;width:100%;aspect-ratio:16/9;max-height:56vh;object-fit:contain}
+.xcap{padding:8px 14px;background:linear-gradient(90deg,#3b0764,#831843)}.xcap a{color:#fde68a}
+.xbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.xst .xbar button{font:inherit;color:#fff;background:#2b2560;border:0;border-radius:12px;padding:9px 14px;cursor:pointer}
+.xwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.xst .xwall button{position:relative;padding:0;margin:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:#171334;color:#fff;cursor:pointer;transition:transform .2s}
+.xwall button:hover{transform:scale(1.05)}.xst .xwall button.on{border-color:#fde047}.xwall video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;pointer-events:none}.xwall span{position:absolute;left:0;right:0;bottom:0;padding:4px 8px;background:#000b;font-size:13px}
+#gate .xst{width:min(680px,100%)}#gate .xhero video{max-height:38vh}
+</style>
+<style>html body .xst .xwall button{min-height:74px;padding:10px;font:600 15px system-ui;background:linear-gradient(135deg,#4c1d95,#9d174d)}</style>
