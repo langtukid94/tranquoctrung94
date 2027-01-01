@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apps - Trần Quốc Trung</title>
+<style>body{margin:0 auto;max-width:640px;padding:16px;background:#070a10;color:#eee;font:15px/1.6 system-ui,sans-serif}a{color:#ffd54a}
+nav{display:flex;flex-wrap:wrap;gap:12px}section{display:none}section.on{display:block}
+input,textarea,select,button{box-sizing:border-box;width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #384052;background:#121826;color:#eee;font:inherit}
+button{cursor:pointer;border-color:#ff3b3b}output{display:block;margin:8px 0;white-space:pre-line}</style></head><body>
+<a href="index.html">Back to home</a>
+<nav><a href="#dose">Dose</a><a href="#case">Cases</a><a href="#study">English log</a><a href="#prompt">Prompt</a><a href="#check">Checklist</a><a href="#cards">Cards</a><a href="#drip">Drip rate</a><a href="#vax">Schedule</a><a href="#pets">Pets</a><a href="#quiz">Quiz</a><a href="#bmi">BMI</a><a href="#bcs">Body condition</a></nav>
+<section id="dose"><h2>Vet dose calculator</h2>
+<label>Weight (kg)<input id="w" type="number" min="0" step="any"></label>
+<label>Prescribed dose (mg/kg)<input id="d" type="number" min="0" step="any"></label>
+<label>Drug concentration (mg/ml)<input id="c" type="number" min="0" step="any"></label>
+<output id="r"></output><small>This tool only does the arithmetic. Take dose and route from a veterinarian or a standard reference for that species.</small></section>
+<section id="case"><h2>Case record</h2><textarea id="cs" rows="16"></textarea><button data-copy="cs">Copy</button></section>
+<section id="study"><h2>English practice log</h2><label>Minutes today<input id="m" type="number" min="1"></label><button id="add">Save</button><output id="log"></output></section>
+<section id="prompt"><h2>Prompt templates</h2><select id="ps"></select><textarea id="pt" rows="6"></textarea><button data-copy="pt">Copy</button></section>
+<section id="check"><h2>Clinic visit checklist</h2><div id="ck"></div><button id="ckr">New visit</button></section>
+<section id="cards"><h2>Vet vocabulary cards</h2><button id="card"></button><button id="next">Next word</button></section>
+<section id="drip"><h2>Drip rate calculator</h2>
+<label>Volume (ml)<input id="v" type="number" min="0" step="any"></label>
+<label>Time (hours)<input id="t" type="number" min="0" step="any"></label>
+<label>Drop factor on the giving set (drops/ml)<input id="f" type="number" min="0" step="any"></label>
+<output id="dr"></output><small>Arithmetic only. Fluid type, volume and time must be prescribed by a veterinarian.</small></section>
+<section id="vax"><h2>Vaccine &amp; deworming schedule</h2>
+<input id="vn" placeholder="Pet name"><input id="vw" placeholder="Vaccine or dewormer"><label>Due date (set by your veterinarian)<input id="vd" type="date"></label><button id="va">Add</button><div id="vl"></div>
+<small>Open this page to check due dates. It does not send notifications.</small></section>
+<section id="pets"><h2>Pet records</h2>
+<input id="pn" placeholder="Pet name"><input id="pw" type="number" min="0" step="any" placeholder="Weight (kg)"><textarea id="pv" rows="3" placeholder="Visit notes"></textarea><button id="pa">Save visit</button><input id="pq" type="search" placeholder="Search by name"><div id="pl"></div></section>
+<section id="quiz"><h2>Vet English quiz</h2><output id="qq"></output><div id="qa"></div><button id="qn">Next question</button></section>
+<section id="bmi"><h2>Human BMI calculator</h2><label>Height (cm)<input id="bh" type="number" min="0"></label><label>Weight (kg)<input id="bw" type="number" min="0" step="any"></label><output id="bo"></output>
+<small>For adults, not for pregnancy. BMI is a screening number, not a diagnosis. In Asian populations, health risk rises from about 23.</small></section>
+<section id="bcs"><h2>Dog &amp; cat body condition</h2><label>Weight (kg)<input id="aw" type="number" min="0" step="any"></label><label>Body condition score (1–9)<select id="as"></select></label><output id="ao"></output>
+<small>Score by looking and feeling with a WSAVA chart. Estimates only: your veterinarian should set target weight and feeding.</small></section>
+<script>
+const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function show(){const h=location.hash.slice(1)||"dose";document.querySelectorAll("section").forEach(x=>x.classList.toggle("on",x.id===h))}
+onhashchange=show;show();
+["w","d","c"].forEach(i=>$(i).oninput=()=>{const w=+$("w").value,d=+$("d").value,c=+$("c").value;
+$("r").textContent=w>0&&d>0&&c>0?`Total dose: ${+(w*d).toFixed(3)} mg\nVolume: ${+(w*d/c).toFixed(3)} ml`:""});
+$("cs").value=get("case")||"Species, breed, age, weight:\n\nHistory:\n\nClinical exam:\n\nDifferential diagnosis:\n\nTests:\n\nTreatment:\n\nFollow-up:\n";
+$("cs").oninput=()=>set("case",$("cs").value);
+let L=[];try{L=JSON.parse(get("study"))||[]}catch(e){}
+const draw=()=>$("log").textContent=`Total: ${L.reduce((a,x)=>a+x[1],0)} min\n`+L.slice(-14).reverse().map(x=>x[0]+": "+x[1]+" min").join("\n");
+$("add").onclick=()=>{const m=+$("m").value;if(m>0){L.push([new Date().toLocaleDateString("en-GB"),m]);set("study",JSON.stringify(L));$("m").value="";draw()}};draw();
+const P={"Summarise a lesson":"Summarise this into key points and 5 review questions:\n","Fix my English":"Correct this English and explain each mistake:\n","Analyse a case":"For this case, suggest differentials and missing information. State what is uncertain:\n"};
+for(const k in P)$("ps").add(new Option(k));
+($("ps").onchange=()=>$("pt").value=P[$("ps").value])();
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).value);b.textContent="Copied"}catch(e){b.textContent="Copy failed"}});
+
+["Confirm owner and patient","Record main complaint and history","Weigh and take vital signs","Physical exam","Explain plan and get consent","Book follow-up"].forEach(x=>$("ck").insertAdjacentHTML("beforeend",`<label style="display:block"><input type="checkbox" style="width:auto"> ${x}</label>`));
+$("ckr").onclick=()=>$("ck").querySelectorAll("input").forEach(x=>x.checked=false);
+const W=[["Anamnesis","The patient's history"],["Auscultation","Listening with a stethoscope"],["Palpation","Examining by touch"],["Prognosis","Expected outcome"],["Zoonosis","Disease passed from animals to people"],["Dyspnea","Difficulty breathing"],["Pruritus","Itching"],["Emesis","Vomiting"]];
+let n=0,back=false;const card=()=>$("card").textContent=W[n][back?1:0];
+$("card").onclick=()=>{back=!back;card()};$("next").onclick=()=>{n=(n+1)%W.length;back=false;card()};card();
+["v","t","f"].forEach(i=>$(i).oninput=()=>{const v=+$("v").value,t=+$("t").value,f=+$("f").value;
+$("dr").textContent=v>0&&t>0&&f>0?`${+(v/t).toFixed(1)} ml/hour\n${Math.round(v*f/(t*60))} drops/min`:""});
+
+const load=k=>{try{return JSON.parse(get(k))||[]}catch(e){return[]}};
+function list(box,key,arr,items,draw){box.textContent="";items.forEach(([x,t])=>{const d=document.createElement("output"),b=document.createElement("button");d.textContent=t;b.textContent="Delete";let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent="Tap again to delete";return}arr.splice(arr.indexOf(x),1);set(key,JSON.stringify(arr));draw()};box.append(d,b)})}
+const today=()=>new Date().toLocaleDateString("en-CA");
+const V=load("vax"),R=load("pets");
+function dv(){V.sort((a,b)=>a.d.localeCompare(b.d));list($("vl"),"vax",V,V.map(x=>[x,`${x.d<today()?"OVERDUE":x.d===today()?"TODAY":"Due"} ${x.d}\n${x.n}: ${x.w}`]),dv)}
+$("va").onclick=()=>{const n=$("vn").value.trim(),w=$("vw").value.trim(),d=$("vd").value;if(n&&w&&d){V.push({n,w,d});set("vax",JSON.stringify(V));$("vw").value=$("vd").value="";dv()}};
+function dp(){const q=$("pq").value.toLowerCase();list($("pl"),"pets",R,R.filter(x=>x.n.toLowerCase().includes(q)).reverse().map(x=>[x,`${x.n} • ${x.d}${x.w?" • "+x.w+" kg":""}\n${x.v}`]),dp)}
+$("pa").onclick=()=>{const n=$("pn").value.trim();if(n){R.push({n,w:$("pw").value,v:$("pv").value.trim(),d:today()});set("pets",JSON.stringify(R));$("pw").value=$("pv").value="";dp()}};
+$("pq").oninput=dp;dv();dp();
+let qi=0,ok=0,done=0;
+function ask(){const [term,right]=W[qi];$("qq").textContent=`What does “${term}” mean?\nScore: ${ok}/${done}`;$("qa").textContent="";let answered=false;
+[right,W[(qi+2)%W.length][1],W[(qi+5)%W.length][1]].sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;done++;if(o===right){ok++;b.textContent="✅ "+o}else b.textContent="❌ "+o+" (correct: "+right+")";$("qq").textContent=`What does “${term}” mean?\nScore: ${ok}/${done}`};$("qa").append(b)})}
+$("qn").onclick=()=>{qi=(qi+1)%W.length;ask()};ask();
+
+["bh","bw"].forEach(i=>$(i).oninput=()=>{const h=+$("bh").value/100,w=+$("bw").value;
+if(!(h>0.5&&h<2.5&&w>0)){$("bo").textContent="";return}const b=+(w/h/h).toFixed(1);
+$("bo").textContent=`BMI: ${b}\nWHO category: ${b<18.5?"Underweight":b<25?"Normal range":b<30?"Overweight":"Obesity"}`});
+for(let i=1;i<=9;i++)$("as").add(new Option(i,i));$("as").value=5;
+const bc=()=>{const w=+$("aw").value,s=+$("as").value;if(!(w>0)){$("ao").textContent="";return}
+let t=s<4?"Too thin: see a veterinarian":s<6?"Ideal range":s<8?"Overweight":"Obese";
+if(s>5)t+=`\nEstimated ideal weight: ${(w/(1+.15*(s-5))).toFixed(1)}–${(w/(1+.1*(s-5))).toFixed(1)} kg`;
+$("ao").textContent=t+`\nResting energy requirement: ${Math.round(70*w**.75)} kcal/day (not a feeding plan)`};
+$("aw").oninput=bc;$("as").onchange=bc;
+</script></body></html>
